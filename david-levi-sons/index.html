@@ -39,7 +39,7 @@
 html,body{overflow-x:clip}
 html{scroll-behavior:smooth}
 body{margin:0;background:var(--color-paper);color:var(--color-ink-2);font:400 var(--text-m)/1.55 var(--font-body);-webkit-font-smoothing:antialiased}
-img{max-width:100%;display:block}
+img{max-width:100%;height:auto;display:block}
 h1,h2,h3{font-family:var(--font-display);font-weight:500;color:var(--color-ink);margin:0;letter-spacing:-0.02em;line-height:1.04;overflow-wrap:break-word;min-width:0}
 h3{font-size:var(--text-l);line-height:1.2;letter-spacing:-0.01em}
 p{margin:0}
@@ -58,32 +58,32 @@ a{color:inherit}
 
 /* banner and nav */
 .banner{background:var(--color-banner);color:var(--color-banner-ink);font-size:var(--text-s);text-align:center;padding:var(--space-2) var(--space-4)}
-.top{position:absolute;inset-inline:0;z-index:3}
-.nav{display:grid;grid-template-columns:minmax(0,1fr) auto minmax(0,1fr);align-items:center;gap:var(--space-6);padding-block:var(--space-6)}
-.nav ul{display:flex;gap:var(--space-8);list-style:none;margin:0;padding:0;font-size:var(--text-s);font-weight:500}
+.nav{position:absolute;inset:0 0 auto 0;z-index:2;display:grid;grid-template-columns:minmax(0,1fr) auto minmax(0,1fr);align-items:center;gap:var(--space-6);padding:var(--space-6) clamp(20px,3vw,40px)}
+.nav ul{display:flex;gap:var(--space-6);list-style:none;margin:0;padding:0;font-size:var(--text-s);font-weight:500}
 .nav ul a{text-decoration:none;color:var(--color-ink);transition:color var(--dur-short) var(--ease-out)}
 .nav ul a:hover{color:var(--color-accent)}
-.wordmark{font-family:var(--font-display);font-weight:500;font-size:1.625rem;color:var(--color-ink);text-decoration:none;letter-spacing:-0.01em;white-space:nowrap}
+.wordmark{font-family:var(--font-display);font-weight:500;font-size:1.5rem;color:var(--color-ink);text-decoration:none;letter-spacing:-0.01em;white-space:nowrap}
 .nav .right{justify-self:end}
 .nav .call{font-size:var(--text-s);font-weight:500;text-decoration:none;color:var(--color-ink);white-space:nowrap}
 
-/* hero */
-.hero{position:relative;min-height:min(100svh,920px);display:flex;align-items:flex-end;isolation:isolate}
-.hero img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:100% 50%;transform:scaleX(-1);z-index:-2}
-.hero::before{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(90deg,oklch(10% 0.01 40 / 0.72) 0%,oklch(10% 0.01 40 / 0.35) 48%,oklch(10% 0.01 40 / 0) 72%),linear-gradient(0deg,oklch(10% 0.01 40 / 0.6) 0%,oklch(10% 0.01 40 / 0) 45%),linear-gradient(180deg,oklch(10% 0.01 40 / 0.55) 0%,oklch(10% 0.01 40 / 0) 22%)}
-.hero .wrap{width:100%;padding-block:var(--space-32) var(--space-16)}
-.hero h1{font-size:var(--text-display);max-width:12ch}
-.hero .lede{margin-top:var(--space-6);font-size:var(--text-l);line-height:1.45;max-width:30ch;color:var(--color-ink-2)}
-.actions{display:flex;flex-wrap:wrap;gap:var(--space-3);margin-top:var(--space-8)}
+/* hero: the photograph at its own size, matted with a hairline frame */
+.hero-wrap{padding:clamp(16px,2.4vw,32px) var(--gutter) 0}
+.hero{position:relative;isolation:isolate;width:min(100%,1170px,max(70vw,900px));margin-inline:auto;aspect-ratio:16/9;min-height:560px;max-height:calc(100svh - 96px);display:flex;align-items:flex-end;overflow:hidden;border-radius:var(--radius);outline:1px solid var(--color-rule-strong);outline-offset:10px}
+.hero>img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:100% 50%;transform:scaleX(-1);z-index:-2}
+.hero::before{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(90deg,oklch(10% 0.01 40 / 0.78) 0%,oklch(10% 0.01 40 / 0.4) 45%,oklch(10% 0.01 40 / 0) 68%),linear-gradient(0deg,oklch(10% 0.01 40 / 0.55) 0%,oklch(10% 0.01 40 / 0) 40%),linear-gradient(180deg,oklch(10% 0.01 40 / 0.6) 0%,oklch(10% 0.01 40 / 0) 24%)}
+.hero .copy{padding:0 clamp(20px,3vw,40px) clamp(28px,3.4vw,48px)}
+.hero h1{font-size:clamp(2.5rem,1.2rem + 3.3vw,4.5rem);max-width:11ch}
+.hero .lede{margin-top:var(--space-4);font-size:var(--text-m);line-height:1.5;max-width:32ch;color:var(--color-ink-2)}
+.actions{display:flex;flex-wrap:wrap;gap:var(--space-3);margin-top:var(--space-6)}
 
 /* collections */
 .collections{padding-block:var(--space-24)}
 .head{display:flex;justify-content:space-between;align-items:end;gap:var(--space-8);flex-wrap:wrap}
 .head h2{font-size:var(--text-display-s);max-width:16ch}
-.tiles{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,1fr) minmax(0,1fr);gap:var(--space-4);margin-top:var(--space-12)}
+.tiles{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));align-items:start;gap:var(--space-4);margin-top:var(--space-12)}
 .tile{text-decoration:none;display:block}
 .tile .ph{overflow:hidden;border-radius:var(--radius);background:var(--color-paper-2)}
-.tile img{width:100%;aspect-ratio:4/5;object-fit:cover;transition:transform var(--dur-long) var(--ease-out),opacity var(--dur-long) var(--ease-out);opacity:.92}
+.tile img{width:100%;height:auto;aspect-ratio:4/5;object-fit:cover;transition:transform var(--dur-long) var(--ease-out),opacity var(--dur-long) var(--ease-out);opacity:.92}
 .tile:hover img{transform:scale(1.03);opacity:1}
 .tile h3{margin-top:var(--space-4)}
 .tile p{margin-top:var(--space-2);color:var(--color-muted);font-size:var(--text-s);max-width:34ch}
@@ -99,7 +99,7 @@ a{color:inherit}
 .bench{padding-block:var(--space-24)}
 .bench .grid{display:grid;grid-template-columns:minmax(0,7fr) minmax(0,5fr);gap:var(--space-16);align-items:center}
 .bench figure{margin:0}
-.bench figure img{width:100%;aspect-ratio:16/10;object-fit:cover;border-radius:var(--radius);box-shadow:var(--shadow-card)}
+.bench figure img{width:100%;height:auto;aspect-ratio:16/10;object-fit:cover;border-radius:var(--radius);box-shadow:var(--shadow-card)}
 .bench h2{font-size:var(--text-display-s)}
 .bench ol{list-style:none;margin:var(--space-8) 0 0;padding:0;border-top:1px solid var(--color-rule)}
 .bench li{padding-block:var(--space-4);border-bottom:1px solid var(--color-rule);display:grid;grid-template-columns:minmax(0,9fr) minmax(0,10fr);gap:var(--space-4)}
@@ -125,8 +125,9 @@ blockquote footer{margin-top:var(--space-4)}
 /* stores */
 .stores{padding-block:var(--space-24)}
 .stores h2{font-size:var(--text-display-s)}
-.store-grid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:var(--space-8);margin-top:var(--space-12)}
-.store img{width:100%;aspect-ratio:3/2;object-fit:cover;border-radius:var(--radius)}
+.store-grid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:var(--space-8);margin-top:var(--space-12);align-items:start}
+.store address{min-height:3.1em}
+.store img{width:100%;height:auto;aspect-ratio:4/3;object-fit:cover;border-radius:var(--radius)}
 .store h3{margin-top:var(--space-6);font-size:1.75rem}
 .store address{font-style:normal;margin-top:var(--space-3)}
 table{width:100%;border-collapse:collapse;margin-top:var(--space-6);font-variant-numeric:tabular-nums}
@@ -165,15 +166,14 @@ details p{padding-bottom:var(--space-6);max-width:58ch}
 @media (prefers-reduced-motion:reduce){.rise{animation:none}html{scroll-behavior:auto}.tile img,summary::after{transition:none}}
 
 @media (max-width:900px){
-  .nav{grid-template-columns:minmax(0,1fr) auto}
+  .nav{grid-template-columns:minmax(0,1fr) auto;padding:var(--space-4)}
   .nav ul{display:none}
-  .wordmark{font-size:1.375rem}
-  .hero{display:block;min-height:0}
-  .hero img{position:relative;height:58svh;object-position:36% 50%}
-  .hero::before{bottom:auto;height:58svh;background:linear-gradient(180deg,oklch(10% 0.01 40 / 0.6) 0%,oklch(10% 0.01 40 / 0) 30%,oklch(10% 0.01 40 / 0) 70%,var(--color-paper) 100%)}
-  .hero .wrap{padding-block:var(--space-6) var(--space-12)}
-  .hero h1{font-size:2.625rem}
-  .hero .lede{font-size:var(--text-m)}
+  .wordmark{font-size:1.25rem}
+  .hero{display:block;aspect-ratio:auto;min-height:0;max-height:none;outline-offset:6px;overflow:visible}
+  .hero>img{position:relative;height:56svh;object-position:36% 50%}
+  .hero::before{bottom:auto;height:56svh;background:linear-gradient(180deg,oklch(10% 0.01 40 / 0.6) 0%,oklch(10% 0.01 40 / 0) 30%,oklch(10% 0.01 40 / 0) 70%,var(--color-paper) 100%)}
+  .hero .copy{padding:var(--space-4) var(--space-4) var(--space-8)}
+  .hero h1{font-size:2.5rem}
   .actions .btn{flex:1 1 100%}
   .tiles{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}
   .tiles .tile:first-child{grid-column:1/-1}
@@ -191,31 +191,30 @@ details p{padding-bottom:var(--space-6);max-width:58ch}
 <body>
 <div class="banner">Preview by Pickard Studio · not yet live</div>
 
-<header class="top">
-  <nav class="nav wrap" aria-label="Main">
-    <ul>
-      <li><a href="#collections">Engagement</a></li>
-      <li><a href="#made">Custom</a></li>
-      <li><a href="#case">In the case</a></li>
-      <li><a href="#stores">Stores</a></li>
-    </ul>
-    <a class="wordmark" href="#top">David Levi &amp; Sons</a>
-    <a class="call right" href="tel:+16192389100">619.238.9100</a>
-  </nav>
-</header>
-
 <main id="top">
-  <section class="hero">
-    <img src="https://davidleviandsonsjewelers.com/img/ring-box.jpg" alt="A diamond engagement ring held out in an open ring box" width="1170" height="600" fetchpriority="high">
-    <div class="wrap rise">
-      <h1>Made on site, priced without a middleman</h1>
-      <p class="lede">Engagement rings from a family in the jewelry trade since 1926.</p>
-      <div class="actions">
-        <a class="btn btn-primary" href="tel:+16192389100">Call to book a visit</a>
-        <a class="btn btn-ghost" href="sms:+16198469899">Text David a photo</a>
+  <div class="hero-wrap">
+    <section class="hero">
+      <img src="https://davidleviandsonsjewelers.com/img/ring-box.jpg" alt="A diamond engagement ring held out in an open ring box" width="1170" height="600" fetchpriority="high">
+      <nav class="nav" aria-label="Main">
+        <ul>
+          <li><a href="#collections">Engagement</a></li>
+          <li><a href="#made">Custom</a></li>
+          <li><a href="#case">In the case</a></li>
+          <li><a href="#stores">Stores</a></li>
+        </ul>
+        <a class="wordmark" href="#top">David Levi &amp; Sons</a>
+        <a class="call right" href="tel:+16192389100">619.238.9100</a>
+      </nav>
+      <div class="copy rise">
+        <h1>Buy your ring from the jeweler who makes it</h1>
+        <p class="lede">A family jeweler since 1926, downtown and in La Jolla.</p>
+        <div class="actions">
+          <a class="btn btn-primary" href="tel:+16192389100">Call to book a visit</a>
+          <a class="btn btn-ghost" href="sms:+16198469899">Text David a photo</a>
+        </div>
       </div>
-    </div>
-  </section>
+    </section>
+  </div>
 
   <section class="wrap collections" id="collections">
     <div class="head">
