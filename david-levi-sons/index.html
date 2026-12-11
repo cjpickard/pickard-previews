@@ -20,7 +20,7 @@
 <style>
 /* Hallmark · v2.0.0 · theme: Kiln (dealt: manual, colourway ember with a champagne signal) · genre: atmospheric · brand: David Levi & Sons (gold read from their own site's buttons) · shape: Photographic, Stage hero over a full-bleed photograph · job: book (call or text David) · signature: the ring in its box, in low light, as the whole first screen · redesign: full, content kept */
 /* Hallmark · pre-emit critique: P4 H5 E4 S4 R4 V5 · weakest: S, dark luxury can be any jeweler; anchored on 1926, the Jewelers Exchange and Prospect Street, and David's own photographs */
-/* Hallmark · waive Kiln radius 28px: the owner's reference (Clairamor) is square-cut, and the user's words beat the theme · waive heat ramp: nothing on this page has a temperature · waive 63 (banner): "Preview by Pickard Studio · not yet live" is required wording */
+/* Hallmark · waive Kiln radius 28px: the owner's reference (Clairamor) is square-cut, and the user's words beat the theme · waive heat ramp: nothing on this page has a temperature · waive Kiln no-blur: the owner asked for a frosted header like his current site, kept to the header, menu and call tabs · waive 63 (banner): "Preview by Pickard Studio · not yet live" is required wording */
 /* unslop pass by Damir Sokolovsky's unslop (CC BY 4.0): 4px grid, one accent, sentence case, no italic, no glows, no trailing periods on short strings */
 :root{
   --color-paper:oklch(13% 0.012 40);--color-paper-2:oklch(17.5% 0.016 40);--color-paper-3:oklch(22% 0.018 40);
@@ -58,13 +58,32 @@ a{color:inherit}
 
 /* banner and nav */
 .banner{background:var(--color-banner);color:var(--color-banner-ink);font-size:var(--text-s);text-align:center;padding:var(--space-2) var(--space-4)}
-.nav{position:absolute;inset:0 0 auto 0;z-index:2;display:grid;grid-template-columns:minmax(0,1fr) auto minmax(0,1fr);align-items:center;gap:var(--space-6);padding:var(--space-6) clamp(20px,3vw,40px)}
-.nav ul{display:flex;gap:var(--space-6);white-space:nowrap;list-style:none;margin:0;padding:0;font-size:var(--text-s);font-weight:500}
-.nav ul a{text-decoration:none;color:var(--color-ink);transition:color var(--dur-short) var(--ease-out)}
-.nav ul a:hover{color:var(--color-accent)}
+/* sticky glass header: floats inside the hero frame, then pins to the top */
+.site-head{position:sticky;top:-40px;z-index:50;height:0}
+.bar{position:relative;top:52px;margin-inline:12px;display:grid;grid-template-columns:minmax(0,1fr) auto minmax(0,1fr);align-items:center;gap:var(--space-6);padding:var(--space-3) var(--space-4) var(--space-3) var(--space-6);border-radius:var(--radius);background:oklch(13% 0.012 40 / 0.38);-webkit-backdrop-filter:blur(16px) saturate(140%);backdrop-filter:blur(16px) saturate(140%);border:1px solid oklch(96% 0.01 80 / 0.14)}
+.bar .links{display:flex;gap:var(--space-6);list-style:none;margin:0;padding:0;font-size:var(--text-s);font-weight:500;white-space:nowrap}
+.bar a{text-decoration:none;color:var(--color-ink);transition:color var(--dur-short) var(--ease-out)}
+.bar .links a:hover,.bar .call:hover{color:var(--color-accent)}
 .wordmark{font-family:var(--font-display);font-weight:500;font-size:1.5rem;color:var(--color-ink);text-decoration:none;letter-spacing:-0.01em;white-space:nowrap}
-.nav .right{justify-self:end}
-.nav .call{font-size:var(--text-s);font-weight:500;text-decoration:none;color:var(--color-ink);white-space:nowrap}
+.bar .right{justify-self:end;display:flex;align-items:center;gap:var(--space-4)}
+.bar .call{font-size:var(--text-s);font-weight:500;white-space:nowrap}
+.btn-small{min-height:40px;padding:0 var(--space-4);font-size:var(--text-s);background:var(--color-ink);color:var(--color-accent-ink)}
+.bar .btn-small{color:var(--color-accent-ink)}
+.btn-small:hover{background:var(--color-accent)}
+.menu{display:none;position:relative}
+.menu summary{list-style:none;cursor:pointer;width:44px;height:44px;display:grid;place-content:center;gap:6px;border:1px solid oklch(96% 0.01 80 / 0.2);border-radius:var(--radius)}
+.menu summary::-webkit-details-marker{display:none}
+.menu summary span{display:block;width:18px;height:1px;background:var(--color-ink)}
+.menu ul{position:absolute;right:0;top:calc(100% + 12px);min-width:230px;list-style:none;margin:0;padding:var(--space-2);background:oklch(17.5% 0.016 40 / 0.92);-webkit-backdrop-filter:blur(16px);backdrop-filter:blur(16px);border:1px solid var(--color-rule);border-radius:var(--radius)}
+.menu ul a{display:block;padding:var(--space-3) var(--space-4)}
+.callbar{display:none}
+
+/* recognition */
+.proof{display:flex;gap:var(--space-4);list-style:none;margin:var(--space-8) 0 0;padding:0;overflow-x:auto;scroll-snap-type:x mandatory}
+.proof li{flex:none;scroll-snap-align:start;height:96px;padding:var(--space-3) var(--space-6);display:grid;place-items:center;background:oklch(98% 0.006 85);border-radius:16px}
+.proof li.round{width:96px;padding:var(--space-2);border-radius:50%}
+.proof img{max-height:72px;width:auto}
+.proof li.round img{max-height:80px}
 
 /* hero: the photograph at its own size, matted with a hairline frame */
 .hero-wrap{padding-top:clamp(24px,2.8vw,40px)}
@@ -166,9 +185,17 @@ details p{padding-bottom:var(--space-6);max-width:58ch}
 @media (prefers-reduced-motion:reduce){.rise{animation:none}html{scroll-behavior:auto}.tile img,summary::after{transition:none}}
 
 @media (max-width:900px){
-  .nav{grid-template-columns:minmax(0,1fr) auto;padding:var(--space-4)}
-  .nav ul{display:none}
+  .site-head{top:-32px}
+  .bar{top:40px;margin-inline:8px;grid-template-columns:minmax(0,1fr) auto;padding:var(--space-2) var(--space-2) var(--space-2) var(--space-4)}
+  .bar .links,.bar .call,.bar .btn-small{display:none}
+  .menu{display:block}
   .wordmark{font-size:1.25rem}
+  body{padding-bottom:64px}
+  .callbar{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));position:fixed;inset:auto 0 0 0;z-index:60;background:oklch(13% 0.012 40 / 0.82);-webkit-backdrop-filter:blur(16px) saturate(140%);backdrop-filter:blur(16px) saturate(140%);border-top:1px solid var(--color-rule-strong);padding-bottom:env(safe-area-inset-bottom)}
+  .callbar a{min-height:60px;display:grid;place-items:center;text-align:center;text-decoration:none;color:var(--color-ink);font-size:var(--text-s);font-weight:500;padding:0 var(--space-2)}
+  .callbar a+a{border-left:1px solid var(--color-rule)}
+  .callbar a:active{background:var(--color-paper-3)}
+  .proof li{height:84px}.proof li.round{width:84px}
   .hero{display:block;aspect-ratio:auto;min-height:0;max-height:none;outline-offset:6px;overflow:visible}
   .hero>img{position:relative;height:56svh;object-position:36% 50%}
   .hero::before{bottom:auto;height:56svh;background:linear-gradient(180deg,oklch(10% 0.01 40 / 0.6) 0%,oklch(10% 0.01 40 / 0) 30%,oklch(10% 0.01 40 / 0) 70%,var(--color-paper) 100%)}
@@ -191,20 +218,38 @@ details p{padding-bottom:var(--space-6);max-width:58ch}
 <body>
 <div class="banner">Preview by Pickard Studio · not yet live</div>
 
+<header class="site-head">
+  <div class="wrap">
+    <nav class="bar" aria-label="Main">
+      <ul class="links">
+        <li><a href="#collections">Engagement</a></li>
+        <li><a href="#made">Custom</a></li>
+        <li><a href="#case">In the case</a></li>
+        <li><a href="#stores">Stores</a></li>
+      </ul>
+      <a class="wordmark" href="#top">David Levi &amp; Sons</a>
+      <div class="right">
+        <a class="call" href="tel:+16192389100">619.238.9100</a>
+        <a class="btn btn-small" href="#stores">Book a visit</a>
+        <details class="menu">
+          <summary aria-label="Menu"><span></span><span></span></summary>
+          <ul>
+            <li><a href="#collections">Engagement</a></li>
+            <li><a href="#made">Custom</a></li>
+            <li><a href="#case">In the case</a></li>
+            <li><a href="#sell">Selling gold or a watch</a></li>
+            <li><a href="#stores">Stores and hours</a></li>
+          </ul>
+        </details>
+      </div>
+    </nav>
+  </div>
+</header>
+
 <main id="top">
   <div class="hero-wrap wrap">
     <section class="hero">
       <img src="https://davidleviandsonsjewelers.com/img/ring-box.jpg" alt="A diamond engagement ring held out in an open ring box" width="1170" height="600" fetchpriority="high">
-      <nav class="nav" aria-label="Main">
-        <ul>
-          <li><a href="#collections">Engagement</a></li>
-          <li><a href="#made">Custom</a></li>
-          <li><a href="#case">In the case</a></li>
-          <li><a href="#stores">Stores</a></li>
-        </ul>
-        <a class="wordmark" href="#top">David Levi &amp; Sons</a>
-        <a class="call right" href="tel:+16192389100">619.238.9100</a>
-      </nav>
       <div class="copy rise">
         <h1>A trusted family jeweler since 1926</h1>
         <p class="lede">Made on site, priced without a middleman. Downtown and in La Jolla.</p>
@@ -275,6 +320,12 @@ details p{padding-bottom:var(--space-6);max-width:58ch}
         <p class="score"><b>4.9</b><span class="label">on Yelp, from 1,225 reviews</span></p>
         <p class="score"><b>172</b><span class="label">reviews on Google</span></p>
       </div>
+      <ul class="proof" aria-label="Recognition">
+        <li class="round"><img src="https://davidleviandsonsjewelers.com/img/badge-yelp-rings.png" alt="#1 rated engagement ring designer on Yelp" width="603" height="602" loading="lazy"></li>
+        <li><img src="https://davidleviandsonsjewelers.com/img/badge-fox5.png" alt="Fox 5 San Diego jewelry expert" width="677" height="402" loading="lazy"></li>
+        <li class="round"><img src="https://davidleviandsonsjewelers.com/img/badge-yelp-buyer.png" alt="#1 rated jewelry buyer on Yelp" width="603" height="602" loading="lazy"></li>
+        <li><img src="https://davidleviandsonsjewelers.com/img/badge-kusi.png" alt="KUSI News San Diego" width="805" height="227" loading="lazy"></li>
+      </ul>
       <div class="quotes">
         <blockquote><p>David is an amazing person who's accommodating and is constantly working to ensure that the ring is perfect.</p><footer class="label">Alicia C., on Yelp</footer></blockquote>
         <blockquote><p>What made me finally decide to choose David was his warranty. Free resizing and fixing anything that goes wrong with the ring for a lifetime.</p><footer class="label">David E., on Yelp</footer></blockquote>
@@ -340,5 +391,11 @@ details p{padding-bottom:var(--space-6);max-width:58ch}
   <div><p class="label">La Jolla</p><p><a href="tel:+18585679100">858.567.9100</a></p></div>
   <div><p class="label">Email</p><p><a href="mailto:davidlevi858@aol.com">davidlevi858@aol.com</a></p></div>
 </footer>
+
+<nav class="callbar" aria-label="Call or text">
+  <a href="tel:+16192389100">Call downtown</a>
+  <a href="tel:+18585679100">Call La Jolla</a>
+  <a href="sms:+16198469899">Text</a>
+</nav>
 </body>
 </html>
