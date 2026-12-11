@@ -59,7 +59,7 @@ a{color:inherit}
 /* banner and nav */
 .banner{background:var(--color-banner);color:var(--color-banner-ink);font-size:var(--text-s);text-align:center;padding:var(--space-2) var(--space-4)}
 .nav{position:absolute;inset:0 0 auto 0;z-index:2;display:grid;grid-template-columns:minmax(0,1fr) auto minmax(0,1fr);align-items:center;gap:var(--space-6);padding:var(--space-6) clamp(20px,3vw,40px)}
-.nav ul{display:flex;gap:var(--space-6);list-style:none;margin:0;padding:0;font-size:var(--text-s);font-weight:500}
+.nav ul{display:flex;gap:var(--space-6);white-space:nowrap;list-style:none;margin:0;padding:0;font-size:var(--text-s);font-weight:500}
 .nav ul a{text-decoration:none;color:var(--color-ink);transition:color var(--dur-short) var(--ease-out)}
 .nav ul a:hover{color:var(--color-accent)}
 .wordmark{font-family:var(--font-display);font-weight:500;font-size:1.5rem;color:var(--color-ink);text-decoration:none;letter-spacing:-0.01em;white-space:nowrap}
@@ -67,8 +67,8 @@ a{color:inherit}
 .nav .call{font-size:var(--text-s);font-weight:500;text-decoration:none;color:var(--color-ink);white-space:nowrap}
 
 /* hero: the photograph at its own size, matted with a hairline frame */
-.hero-wrap{padding:clamp(16px,2.4vw,32px) var(--gutter) 0}
-.hero{position:relative;isolation:isolate;width:min(100%,1170px,max(70vw,900px));margin-inline:auto;aspect-ratio:16/9;min-height:560px;max-height:calc(100svh - 96px);display:flex;align-items:flex-end;overflow:hidden;border-radius:var(--radius);outline:1px solid var(--color-rule-strong);outline-offset:10px}
+.hero-wrap{padding-top:clamp(24px,2.8vw,40px)}
+.hero{position:relative;isolation:isolate;width:100%;aspect-ratio:16/9;min-height:560px;max-height:calc(100svh - 96px);display:flex;align-items:flex-end;overflow:hidden;border-radius:var(--radius);outline:1px solid var(--color-rule-strong);outline-offset:10px}
 .hero>img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:100% 50%;transform:scaleX(-1);z-index:-2}
 .hero::before{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(90deg,oklch(10% 0.01 40 / 0.78) 0%,oklch(10% 0.01 40 / 0.4) 45%,oklch(10% 0.01 40 / 0) 68%),linear-gradient(0deg,oklch(10% 0.01 40 / 0.55) 0%,oklch(10% 0.01 40 / 0) 40%),linear-gradient(180deg,oklch(10% 0.01 40 / 0.6) 0%,oklch(10% 0.01 40 / 0) 24%)}
 .hero .copy{padding:0 clamp(20px,3vw,40px) clamp(28px,3.4vw,48px)}
@@ -192,7 +192,7 @@ details p{padding-bottom:var(--space-6);max-width:58ch}
 <div class="banner">Preview by Pickard Studio · not yet live</div>
 
 <main id="top">
-  <div class="hero-wrap">
+  <div class="hero-wrap wrap">
     <section class="hero">
       <img src="https://davidleviandsonsjewelers.com/img/ring-box.jpg" alt="A diamond engagement ring held out in an open ring box" width="1170" height="600" fetchpriority="high">
       <nav class="nav" aria-label="Main">
