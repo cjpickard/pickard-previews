@@ -1,0 +1,4 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="robots" content="noindex,nofollow"><title>Phone check</title>
+<style>body{margin:0;background:#888;display:flex;gap:24px;padding:16px;align-items:flex-start;font:12px system-ui}iframe{border:0;background:#fff;width:375px}</style></head>
+<body><iframe id="a" style="height:812px"></iframe><iframe id="b" style="height:3600px"></iframe><iframe id="c" style="height:812px"></iframe>
+<script>const u=new URLSearchParams(location.search).get('u')||'';if(/^[a-z0-9-]+\/$/.test(u)){a.src='../'+u+'?f=1';b.src='../'+u+'?f=2';c.src='../'+u+'?f=3';c.onload=()=>{setTimeout(()=>c.contentWindow.scrollTo(0,700),400)}}</script></body></html>
