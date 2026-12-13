@@ -3,19 +3,19 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>Ministry Strategist | Staff assessment for elders and executive pastors</title>
-<meta name="description" content="A cooperative, confidential staff assessment for church leadership teams. Clarity, not condemnation. Created by Dr. Christopher Hilken.">
+<title>Ministry Strategist | A confidential staff assessment for church leaders</title>
+<meta name="description" content="A confidential staff assessment for elders and executive pastors, built by Dr. Christopher Hilken.">
 <meta name="robots" content="noindex, nofollow">
 <link rel="canonical" href="https://ministrystrategist.com/">
-<meta property="og:title" content="Ministry Strategist | An honest, prayerful look at your staff">
-<meta property="og:description" content="Clarity, not condemnation. For elders and executive pastors.">
+<meta property="og:title" content="Ministry Strategist">
+<meta property="og:description" content="An honest, prayerful look at the people you lead.">
 <meta property="og:image" content="https://ministrystrategist.com/og-image.png">
 <meta name="twitter:card" content="summary_large_image">
-<meta name="theme-color" content="#5a1f25">
+<meta name="theme-color" content="#15110f">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Source+Serif+4:ital,opsz,wght@0,8..60,400;0,8..60,600;1,8..60,400;1,8..60,600&family=IBM+Plex+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:wght@400;500;600&display=swap" rel="stylesheet">
 <script type="application/ld+json">
-{"@context":"https://schema.org","@type":"SoftwareApplication","name":"Ministry Strategist","applicationCategory":"BusinessApplication","operatingSystem":"Web","url":"https://ministrystrategist.com/","image":"https://ministrystrategist.com/og-image.png","description":"A cooperative, confidential staff assessment for church leadership teams.","creator":{"@type":"Person","name":"Dr. Christopher Hilken"}}
+{"@context":"https://schema.org","@type":"SoftwareApplication","name":"Ministry Strategist","applicationCategory":"BusinessApplication","operatingSystem":"Web","url":"https://ministrystrategist.com/","description":"A confidential staff assessment for elders and executive pastors.","creator":{"@type":"Person","name":"Dr. Christopher Hilken"}}
 </script>
 <script>
 (function(){
@@ -26,283 +26,189 @@
 })();
 </script>
 <style>
-/* website-design-principles · Ministry Strategist · idea: the plumb line (their own mark), a true and steady measure · look: warm field-manual paper, near-black ink, oxblood from their theme colour, Source Serif 4 + IBM Plex Sans */
+/* website-design-principles · Ministry Strategist · idea: the plumb line, one true vertical the whole page hangs from · look: dark walnut paper, bone ink, oxblood only on the line and the one button, Hanken Grotesk */
 /* Rules adapted from Hallmark (MIT) and unslop by Damir Sokolovsky (CC BY 4.0). */
 :root{
-  color-scheme:light;
-  --paper:#f3eee5; --paper-2:#e9e1d3; --paper-3:#ddd3c2; --ink:#1c1a16; --ink-2:#3b372f; --muted:#5d574c;
-  --rule:rgb(28 26 22 / .13); --rule-strong:rgb(28 26 22 / .3);
-  --accent:#5a1f25; --accent-2:#7a2c2a; --accent-ink:#f6f1e8; --focus:#5a1f25;
-  --glass:rgb(243 238 229 / .66); --glass-firm:rgb(243 238 229 / .88); --glass-solid:rgb(243 238 229 / .96);
-  --edge:rgb(255 252 245 / .7); --sheen:rgb(255 252 245 / .5); --drop:rgb(60 30 20 / .22);
-  --font-display:"Source Serif 4",Georgia,serif;
-  --font-body:"IBM Plex Sans",system-ui,-apple-system,sans-serif;
-  --radius:6px; --radius-s:4px;
-  --container:1160px; --gutter:clamp(18px,4vw,48px);
-  --bar-h:62px; --top:max(10px,env(safe-area-inset-top)); --bot:max(10px,env(safe-area-inset-bottom));
+  color-scheme:dark;
+  --paper:#15110f; --mat:#e9ddd0; --mat-ink:#4d443b;
+  --ink:#efe8de; --ink-2:#cfc6b9; --muted:#a89d8f; --ink-dark:#15110f;
+  --rule:rgb(239 232 222 / .14); --rule-strong:rgb(239 232 222 / .3);
+  --accent:#8f2f37; --accent-hover:#a1363f; --accent-ink:#f6efe6; --line:#a8434b; --focus:#efe8de;
+  --glass:rgb(21 17 15 / .62); --glass-solid:rgb(21 17 15 / .95); --edge:rgb(239 232 222 / .16); --drop:rgb(0 0 0 / .5);
+  --font:"Hanken Grotesk",system-ui,-apple-system,sans-serif;
+  --radius:4px; --container:1120px; --gutter:clamp(20px,4vw,48px);
+  --bar-h:60px; --bot:max(10px,env(safe-area-inset-bottom));
   --ease:cubic-bezier(.2,.8,.2,1);
-  --text-display:clamp(2.6rem,1.4rem + 4vw,4.6rem); --text-h2:clamp(1.9rem,1.3rem + 2.2vw,3rem);
 }
 *,*::before,*::after{box-sizing:border-box}
-html{overflow-x:clip;scroll-behavior:smooth;scroll-padding-top:calc(var(--top) + var(--bar-h) + 18px);-webkit-text-size-adjust:100%}
-body{margin:0;overflow-x:clip;background:var(--paper);color:var(--ink);font:17px/1.6 var(--font-body);-webkit-font-smoothing:antialiased}
+html{overflow-x:clip;scroll-behavior:smooth;scroll-padding-top:calc(var(--bar-h) + 24px);-webkit-text-size-adjust:100%}
+body{margin:0;overflow-x:clip;background:var(--paper);color:var(--ink);font:17px/1.6 var(--font);-webkit-font-smoothing:antialiased}
 img{display:block;max-width:100%;height:auto}
-h1,h2,h3{font-family:var(--font-display);font-weight:600;margin:0;line-height:1.05;letter-spacing:-.02em;overflow-wrap:break-word;min-width:0;text-wrap:balance}
-h1{font-size:var(--text-display)} h2{font-size:var(--text-h2)} h3{font-size:1.3rem;line-height:1.2;letter-spacing:-.01em}
-h1 em,h2 em{font-style:italic;color:var(--accent)}
-p{margin:0;text-wrap:pretty} a{color:inherit} button{font:inherit;color:inherit}
+h1,h2{font-weight:500;margin:0;letter-spacing:-.025em;overflow-wrap:break-word;min-width:0;text-wrap:balance}
+h1{font-size:clamp(2.6rem,1.5rem + 3.6vw,4.4rem);line-height:1.02}
+h2{font-size:clamp(1.7rem,1.3rem + 1.4vw,2.4rem);line-height:1.1}
+p{margin:0;text-wrap:pretty} a{color:inherit}
 :focus-visible{outline:2px solid var(--focus);outline-offset:3px}
 .wrap{max-width:var(--container);margin-inline:auto;padding-inline:var(--gutter)}
-.label{font-size:.9375rem;font-weight:500;color:var(--muted)}
-.lede{font-family:var(--font-display);font-size:clamp(1.15rem,1.05rem + .45vw,1.4rem);line-height:1.5;color:var(--ink-2);max-width:36ch}
-section{padding-block:clamp(64px,9vw,120px)}
-.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:50px;padding:0 22px;border-radius:var(--radius);border:1px solid var(--rule-strong);background:none;font-weight:500;text-decoration:none;cursor:pointer;white-space:nowrap;transition:background-color .2s var(--ease),color .2s var(--ease),border-color .2s var(--ease),transform .12s}
-.btn.primary{background:var(--accent);border-color:var(--accent);color:var(--accent-ink)}
-.btn.primary:hover{background:var(--ink);border-color:var(--ink)}
-.btn:not(.primary):hover{border-color:var(--ink);background:var(--paper-2)}
-.btn:active{transform:scale(.98)}
-.banner{background:var(--ink);color:var(--paper);font-size:.8125rem;text-align:center;padding:6px 12px}
+.banner{background:var(--mat);color:var(--ink-dark);font-size:.8125rem;text-align:center;padding:6px 12px}
 
-/* top bar: solid paper (no photo behind, so no glass) */
+/* the plumb line: one hairline on the shared left edge, from the top bar to the footer */
+.page{position:relative}
+.page::before{content:"";position:absolute;top:0;bottom:0;left:max(var(--gutter),calc((100% - var(--container)) / 2 + var(--gutter)));width:1px;background:linear-gradient(to bottom,rgb(168 67 75 / 1) 0%,rgb(168 67 75 / .7) 20%,rgb(168 67 75 / .4) 55%,rgb(168 67 75 / .15) 85%,rgb(168 67 75 / 0) 100%);pointer-events:none}
+.indent{padding-left:28px}
+
 .top{position:sticky;top:0;z-index:30;background:var(--glass-solid);border-bottom:1px solid var(--rule)}
-.top .in{height:var(--bar-h);display:flex;align-items:center;gap:20px}
-.wordmark{display:flex;align-items:center;gap:10px;font-family:var(--font-display);font-weight:600;font-size:1.2rem;line-height:1;text-decoration:none;white-space:nowrap}
-.wordmark svg{width:14px;height:30px;color:var(--accent)}
-.top nav{display:flex;gap:2px;margin-left:auto;font-size:.9375rem;font-weight:500}
-.top nav a{padding:8px 12px;border-radius:var(--radius);text-decoration:none;white-space:nowrap;border:1px solid transparent}
-.top nav a:hover{background:var(--paper-2)}
-.top nav a[aria-current=true]{border-color:var(--rule-strong)}
-.top .btn{min-height:42px;padding:0 18px;font-size:.9375rem}
-.menu-btn{display:none;margin-left:auto;width:44px;height:44px;border:0;border-radius:50%;background:var(--paper-2);cursor:pointer;place-items:center}
-.menu-btn span,.menu-btn span::before,.menu-btn span::after{display:block;width:18px;height:1.5px;background:var(--ink);transition:transform .2s,background-color .2s}
-.menu-btn span{position:relative}
-.menu-btn span::before,.menu-btn span::after{content:"";position:absolute;left:0}
-.menu-btn span::before{top:-6px}.menu-btn span::after{top:6px}
-.menu-btn[aria-expanded=true] span{background:transparent}
-.menu-btn[aria-expanded=true] span::before{transform:translateY(6px) rotate(45deg)}
-.menu-btn[aria-expanded=true] span::after{transform:translateY(-6px) rotate(-45deg)}
-.sheet{position:fixed;z-index:29;top:calc(var(--bar-h) + 40px);left:var(--gutter);right:var(--gutter);border-radius:var(--radius);padding:8px;display:none;background:var(--glass-solid);border:1px solid var(--rule);box-shadow:0 18px 40px -20px var(--drop)}
-.sheet.open{display:block;animation:drop .18s var(--ease)}
-.sheet a{display:flex;align-items:center;min-height:50px;padding:0 14px;border-radius:var(--radius-s);text-decoration:none;font-weight:500;font-size:1.0625rem}
-.sheet a:hover{background:var(--paper-2)}
-@keyframes drop{from{opacity:0;transform:translateY(-6px)}}
+.top .in{height:var(--bar-h);display:flex;align-items:center;gap:24px}
+.mark{display:flex;align-items:center;gap:10px;font-weight:600;letter-spacing:-.01em;text-decoration:none;white-space:nowrap}
+.mark svg{width:12px;height:26px;color:var(--line)}
+.top nav{display:flex;gap:4px;margin-left:auto;font-size:.9375rem}
+.top nav a{padding:8px 12px;text-decoration:none;color:var(--ink-2);border-bottom:1px solid transparent}
+.top nav a:hover,.top nav a[aria-current=true]{color:var(--ink);border-bottom-color:var(--rule-strong)}
+.btn{display:inline-flex;align-items:center;justify-content:center;min-height:48px;padding:0 22px;border-radius:var(--radius);border:1px solid var(--rule-strong);font-weight:500;text-decoration:none;white-space:nowrap;transition:background-color .18s var(--ease),border-color .18s var(--ease),transform .12s}
+.btn.primary{background:var(--accent);border-color:var(--accent);color:var(--accent-ink)}
+.btn.primary:hover{background:var(--accent-hover);border-color:var(--accent-hover)}
+.btn:not(.primary):hover{border-color:var(--ink)}
+.btn:active{transform:scale(.98)}
+.top .btn{min-height:40px;padding:0 16px;font-size:.9375rem}
+.textlink{color:var(--ink-2);text-underline-offset:4px;text-decoration-color:var(--rule-strong)}
+.textlink:hover{color:var(--ink);text-decoration-color:var(--ink)}
 
-/* hero: type on the left with the plumb line, their real culture map framed on the right */
-.hero{padding-top:clamp(40px,6vw,88px);padding-bottom:clamp(56px,7vw,104px)}
-.hero .grid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.05fr);gap:clamp(32px,5vw,72px);align-items:center}
-.hero .copy{position:relative;display:flex;flex-direction:column;gap:22px;padding-left:44px}
-.plumb{position:absolute;left:0;top:-14px;width:18px;height:150px;color:var(--accent);transform-origin:9px 0}
-.for{font-size:.9375rem;font-weight:500;color:var(--accent-2)}
-.byline{font-size:.9375rem;color:var(--muted);padding-top:18px;border-top:1px dashed var(--rule-strong)}
-.byline b{font-family:var(--font-display);font-style:italic;font-weight:600;color:var(--ink);font-size:1.05rem}
-.actions{display:flex;flex-wrap:wrap;gap:12px}
-.plate{margin:0;background:var(--paper-2);border:1px solid var(--rule-strong);border-radius:var(--radius);padding:clamp(10px,1.4vw,16px);box-shadow:0 30px 60px -38px var(--drop);max-width:1072px}
-.plate img{border-radius:var(--radius-s);width:100%;aspect-ratio:1072/903;object-fit:cover}
-.plate figcaption{display:flex;justify-content:space-between;gap:12px;font-size:.875rem;color:var(--muted);padding:12px 2px 0}
+/* hero: words hang from the line; their real culture map matted like a printed report */
+.hero{padding-block:clamp(64px,8vw,112px) clamp(64px,8vw,120px)}
+.hero .grid{display:grid;grid-template-columns:minmax(0,.85fr) minmax(0,1.15fr);gap:clamp(32px,5vw,72px);align-items:center}
+.hero .copy{position:relative;display:flex;flex-direction:column;gap:22px}
+.bob{position:absolute;left:-6px;top:-44px;width:13px;height:30px;color:var(--line);transform-origin:6.5px 0}
+.sub{font-size:1.1875rem;color:var(--ink-2);max-width:30ch}
+.row{display:flex;flex-wrap:wrap;align-items:center;gap:14px 22px}
+.plate{margin:0;background:var(--mat);padding:clamp(10px,1.2vw,14px);border-radius:var(--radius);box-shadow:0 40px 80px -40px var(--drop);max-width:1072px}
+.plate img{width:100%;aspect-ratio:1072/903;object-fit:cover}
+.plate figcaption{font-size:.875rem;color:var(--mat-ink);padding:10px 2px 0}
 
-/* steps: aligned rows */
-.split{display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr);gap:clamp(28px,5vw,72px);align-items:end}
-.split p{color:var(--ink-2);max-width:56ch}
-.steps{list-style:none;padding:0;margin:clamp(36px,4vw,52px) 0 0;border-top:1px solid var(--rule-strong)}
-.steps li{display:grid;grid-template-columns:72px minmax(0,.9fr) minmax(0,1.6fr);gap:20px;align-items:baseline;padding:22px 0;border-bottom:1px solid var(--rule)}
-.steps .n{font-family:var(--font-display);font-style:italic;font-size:1.25rem;color:var(--accent)}
-.steps p{color:var(--ink-2)}
+section{padding-block:clamp(64px,8vw,112px)}
+.steps{list-style:none;margin:32px 0 0;padding:0;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:24px;border-top:1px solid var(--rule)}
+.steps li{padding-top:18px;color:var(--ink-2)}
+.steps b{display:block;color:var(--ink);font-weight:500;margin-bottom:4px}
 
-/* sample reports: two the same size */
-.samples{background:var(--paper-2);border-block:1px solid var(--rule)}
-.pair{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:clamp(18px,2.4vw,32px);margin-top:clamp(32px,4vw,48px);align-items:start}
-.pair figure{margin:0}
-.pair .shot{background:var(--paper);border:1px solid var(--rule-strong);border-radius:var(--radius);padding:10px;overflow:hidden}
-.pair img{width:100%;aspect-ratio:8/6;object-fit:cover;object-position:top center;border-radius:var(--radius-s);transition:scale 1.2s var(--ease)}
-.pair figure:hover img{scale:1.03}
-.pair figcaption{margin-top:16px}
-.pair figcaption p{color:var(--muted);margin-top:6px;max-width:48ch}
-.note{margin-top:24px;font-size:.9375rem;color:var(--muted)}
+.ledger{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,.8fr);gap:clamp(32px,5vw,72px);align-items:center}
+.ledger .plate{max-width:1152px}
+.ledger .plate img{aspect-ratio:1152/1003}
+.ledger .copy{display:flex;flex-direction:column;gap:18px;color:var(--ink-2)}
+.ledger .copy h2{color:var(--ink)}
 
-/* confidentiality */
-.trust{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(18px,2.4vw,32px);margin-top:clamp(32px,4vw,48px)}
-.trust div{border-top:2px solid var(--accent);padding-top:18px}
-.trust p{color:var(--ink-2);margin-top:8px}
+.close{border-top:1px solid var(--rule)}
+.close .copy{display:flex;flex-direction:column;gap:20px;max-width:640px}
+.close p{color:var(--ink-2)}
+.blank{color:var(--muted);font-size:.875rem}
 
-/* creator */
-.creator{display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr);gap:clamp(28px,5vw,72px);align-items:start}
-.creator .body{display:flex;flex-direction:column;gap:16px;color:var(--ink-2);max-width:58ch}
-.creator .body a{color:var(--accent);text-underline-offset:3px}
-
-/* access */
-.access{background:var(--ink);color:var(--paper)}
-.access .split p{color:rgb(243 238 229 / .82)}
-.access h2 em{color:#e7b9a6}
-.access .btn{border-color:rgb(243 238 229 / .4);color:var(--paper)}
-.access .btn:hover{background:rgb(243 238 229 / .1);border-color:var(--paper)}
-.access .btn.primary{background:var(--paper);color:var(--accent);border-color:var(--paper)}
-.access .btn.primary:hover{background:#fff}
-.access :focus-visible{outline-color:var(--paper)}
-.todo{display:inline-block;margin-top:14px;font-size:.875rem;color:rgb(243 238 229 / .72)}
-
-footer{padding-block:48px 40px;font-size:.9375rem;color:var(--muted)}
-footer .in{display:flex;flex-wrap:wrap;justify-content:space-between;gap:16px 32px;align-items:center}
+footer{padding-block:40px 48px;font-size:.9375rem;color:var(--muted);border-top:1px solid var(--rule)}
+footer .in{display:flex;flex-wrap:wrap;justify-content:space-between;gap:12px 32px}
 footer nav{display:flex;flex-wrap:wrap;gap:6px 22px}
 footer a{text-decoration:none}
-footer a:hover{text-decoration:underline;text-underline-offset:3px}
+footer a:hover{color:var(--ink)}
 
 .dock{display:none}
 
-/* motion: the plumb bob swings once and settles; sections fade up */
-.rise{opacity:0;translate:0 28px;transition:opacity .9s var(--ease),translate .9s var(--ease)}
+.rise{opacity:0;translate:0 24px;transition:opacity .8s var(--ease),translate .8s var(--ease)}
 .rise.shown{opacity:1;translate:0 0}
-.rise .st{opacity:0;translate:0 18px;transition:opacity .7s var(--ease),translate .9s var(--ease);transition-delay:calc(var(--i,0) * 90ms + 120ms)}
-.rise.shown .st{opacity:1;translate:0 0}
 html.prerise main>section:not(.hero),html.prerise footer{opacity:0}
 @media(prefers-reduced-motion:no-preference){
-  .plumb{animation:swing 3.2s cubic-bezier(.3,.6,.3,1) both}
-  .hero .copy>:not(.plumb){animation:lift .9s var(--ease) both}
-  .hero .copy>:nth-child(3){animation-delay:.1s}.hero .copy>:nth-child(4){animation-delay:.2s}.hero .copy>:nth-child(5){animation-delay:.3s}.hero .copy>:nth-child(6){animation-delay:.4s}
-  .plate{animation:lift 1.2s .25s var(--ease) both}
+  .bob{animation:swing 3s cubic-bezier(.3,.6,.3,1) both}
+  .hero .copy>:not(.bob){animation:lift .8s var(--ease) both}
+  .hero .copy>:nth-child(3){animation-delay:.08s}.hero .copy>:nth-child(4){animation-delay:.16s}
+  .hero .plate{animation:lift 1s .2s var(--ease) both}
 }
-@keyframes swing{0%{rotate:9deg}22%{rotate:-6deg}42%{rotate:3.5deg}60%{rotate:-1.8deg}78%{rotate:.7deg}100%{rotate:0deg}}
-@keyframes lift{from{opacity:0;translate:0 16px}}
+@keyframes swing{0%{rotate:14deg}25%{rotate:-9deg}48%{rotate:5deg}70%{rotate:-2deg}100%{rotate:0deg}}
+@keyframes lift{from{opacity:0;translate:0 14px}}
 @media(prefers-reduced-motion:reduce){
   html{scroll-behavior:auto}
-  .rise,.rise .st{opacity:1;translate:none}
+  .rise{opacity:1;translate:none}
   *,*::before,*::after{animation:none!important;transition:none!important}
 }
-
 @media(max-width:900px){
-  :root{--bar-h:56px}
+  :root{--bar-h:54px}
   .top nav,.top .btn{display:none}
-  .menu-btn{display:grid}
   body{padding-bottom:calc(var(--bot) + 76px)}
-  .hero{padding-top:28px}
-  .hero .grid,.split,.creator{grid-template-columns:minmax(0,1fr)}
-  .hero .copy{padding-left:34px;gap:18px}
-  .plumb{height:120px}
-  .hero .actions .btn{flex:1 1 auto}
-  .steps li{grid-template-columns:44px minmax(0,1fr);row-gap:6px}
-  .steps li p{grid-column:2}
-  .pair{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;margin-inline:calc(-1 * var(--gutter));padding-inline:var(--gutter);scroll-padding-inline:var(--gutter);scrollbar-width:none}
-  .pair::-webkit-scrollbar{display:none}
-  .pair figure{flex:0 0 84%;scroll-snap-align:start}
-  .trust{grid-template-columns:minmax(0,1fr)}
-  .dock{display:flex;position:fixed;z-index:30;left:0;right:0;bottom:var(--bot);margin-inline:auto;width:min(calc(100% - 2 * var(--gutter)),460px);border-radius:14px;padding:7px;gap:7px;translate:0 var(--dock-y,0px);transition:opacity .2s,translate .2s;background:var(--glass);-webkit-backdrop-filter:blur(20px) saturate(150%);backdrop-filter:blur(20px) saturate(150%);border:1px solid var(--edge);box-shadow:0 14px 34px -18px var(--drop),inset 0 1px 0 var(--sheen)}
-  .dock.away{opacity:0;pointer-events:none;translate:0 calc(100% + 24px)}
-  .dock .btn{flex:1;min-height:50px;padding:0 10px;font-size:.9375rem;border-color:var(--rule);background:var(--sheen)}
-  .dock .btn.primary{background:var(--accent);color:var(--accent-ink);border-color:var(--accent)}
+  .hero .grid,.ledger{grid-template-columns:minmax(0,1fr)}
+  .steps{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}
+  .ledger .copy{order:-1}
+  .dock{display:flex;position:fixed;z-index:30;left:0;right:0;bottom:var(--bot);margin-inline:auto;width:min(calc(100% - 2 * var(--gutter)),460px);border-radius:10px;padding:7px;gap:7px;background:var(--glass);-webkit-backdrop-filter:blur(20px) saturate(140%);backdrop-filter:blur(20px) saturate(140%);border:1px solid var(--edge);box-shadow:0 14px 34px -16px var(--drop)}
+  .dock .btn{flex:1;min-height:48px;padding:0 10px}
 }
+@media(max-width:520px){.steps{grid-template-columns:minmax(0,1fr)}}
 @supports not ((backdrop-filter:blur(1px)) or (-webkit-backdrop-filter:blur(1px))){.dock{background:var(--glass-solid)}}
 </style>
 </head>
 <body>
 <div class="banner">Preview by Pickard Sites · not yet live</div>
-
-<header class="top" id="top">
+<header class="top">
   <div class="wrap in">
-    <a class="wordmark" href="#" aria-label="Ministry Strategist, back to top">
-      <svg viewBox="0 0 14 30" aria-hidden="true"><circle cx="7" cy="2.5" r="2.2" fill="currentColor"/><line x1="7" y1="3" x2="7" y2="18" stroke="currentColor" stroke-width="1.4"/><path d="M7 17 L12 23 L7 29 L2 23 Z" fill="currentColor"/></svg>
+    <a class="mark" href="#" aria-label="Ministry Strategist, back to top">
+      <svg viewBox="0 0 12 26" aria-hidden="true"><line x1="6" y1="0" x2="6" y2="15" stroke="currentColor" stroke-width="1.2"/><path d="M6 13 L10.5 19.5 L6 26 L1.5 19.5 Z" fill="currentColor"/></svg>
       Ministry Strategist
     </a>
-    <nav id="nav" aria-label="Main">
+    <nav aria-label="Main">
       <a href="#how" data-s="how">How it works</a>
-      <a href="#samples" data-s="samples">Sample reports</a>
-      <a href="#confidential" data-s="confidential">Confidentiality</a>
-      <a href="#creator" data-s="creator">Who built it</a>
+      <a href="#report" data-s="report">The report</a>
+      <a href="#start" data-s="start">Get started</a>
     </nav>
     <a class="btn" href="https://ministrystrategist.com/#/">Sign in</a>
-    <button class="menu-btn" id="menuBtn" type="button" aria-expanded="false" aria-controls="sheet" aria-label="Open menu"><span></span></button>
   </div>
 </header>
-<div class="sheet" id="sheet">
-  <a href="#how">How it works</a>
-  <a href="#samples">Sample reports</a>
-  <a href="#confidential">Confidentiality</a>
-  <a href="#creator">Who built it</a>
-  <a href="#access">Request access</a>
-  <a href="https://ministrystrategist.com/#/">Sign in</a>
-</div>
 
+<div class="page">
 <main>
   <section class="hero wrap" aria-labelledby="h1">
     <div class="grid">
-      <div class="copy">
-        <svg class="plumb" viewBox="0 0 18 150" aria-hidden="true"><line x1="9" y1="0" x2="9" y2="128" stroke="currentColor" stroke-width="1.2"/><path d="M9 122 L16 136 L9 150 L2 136 Z" fill="currentColor"/></svg>
-        <p class="for">A staff assessment for elders and executive pastors</p>
-        <h1 id="h1">An honest, prayerful look at <em>your staff</em></h1>
-        <p class="lede">Clarity, not condemnation. Invite the leaders who know your team, gather their views independently, and see where you agree.</p>
-        <div class="actions">
-          <a class="btn primary" href="#access">Request access</a>
-          <a class="btn" href="#samples">See a sample report</a>
+      <div class="copy indent">
+        <svg class="bob" viewBox="0 0 13 30" aria-hidden="true"><line x1="6.5" y1="0" x2="6.5" y2="14" stroke="currentColor" stroke-width="1.2"/><path d="M6.5 12 L12 21 L6.5 30 L1 21 Z" fill="currentColor"/></svg>
+        <h1 id="h1">An honest look at your staff</h1>
+        <p class="sub">A confidential assessment for elders and executive pastors.</p>
+        <div class="row">
+          <a class="btn primary" href="#start">Request access</a>
+          <a class="textlink" href="https://ministrystrategist.com/#/">Already invited? Sign in</a>
         </div>
-        <p class="byline"><b>Dr. Christopher Hilken</b><br>Creator of the Ministry Strategist Assessment</p>
       </div>
       <figure class="plate">
-        <img src="https://ministrystrategist.com/samples/culture-map.webp" width="1072" height="903" alt="Sample culture map plotting six fictional staff members by cultural alignment and by competency and contribution." fetchpriority="high">
-        <figcaption><span>Culture map</span><span>Fictional staff and ratings</span></figcaption>
+        <img src="https://ministrystrategist.com/samples/culture-map.webp" width="1072" height="903" alt="A sample culture map plotting six fictional staff members by cultural alignment and contribution." fetchpriority="high">
+        <figcaption>Culture map, shown with fictional staff</figcaption>
       </figure>
     </div>
   </section>
 
   <section id="how" class="wrap">
-    <div class="split">
-      <h2 class="st" style="--i:0">Four steps to one <em>honest</em> conversation</h2>
-      <p class="st" style="--i:1">The results show each person's strengths, areas for growth and place within the team, including where your leaders agree and where a closer conversation is needed.</p>
+    <div class="indent">
+      <h2>Clarity, not condemnation</h2>
+      <ol class="steps">
+        <li><b>Prepare</b>Add your staff and invite the leaders who know their work.</li>
+        <li><b>Assess</b>Each leader rates the people they know, on their own.</li>
+        <li><b>Review</b>See where your leaders agree and where they differ.</li>
+        <li><b>Decide</b>Affirm good work and plan the conversations that are needed.</li>
+      </ol>
     </div>
-    <ol class="steps st" style="--i:2">
-      <li><span class="n">01</span><h3>Prepare the assessment</h3><p>Open an assessment session, add your staff, and invite the leaders who know their work well.</p></li>
-      <li><span class="n">02</span><h3>Assess independently</h3><p>Raters select the staff they know and answer structured questions, adding observations about strengths, concerns and growth.</p></li>
-      <li><span class="n">03</span><h3>Review the results</h3><p>Bring the completed assessments together to see individual insights, a team culture map, and areas of agreement or difference.</p></li>
-      <li><span class="n">04</span><h3>Decide the next steps</h3><p>Use the results in your leadership meeting to affirm good work, set development goals, and follow through on needed conversations.</p></li>
-    </ol>
   </section>
 
-  <section id="samples" class="samples">
+  <section id="report" class="wrap">
+    <div class="ledger indent">
+      <figure class="plate">
+        <img src="https://ministrystrategist.com/samples/team-ledger.webp" width="1152" height="1003" alt="A sample team ledger comparing six fictional staff side by side." loading="lazy">
+        <figcaption>Team ledger, shown with fictional staff</figcaption>
+      </figure>
+      <div class="copy">
+        <h2>Kept within your senior team</h2>
+        <p>Each person's strengths, growth areas and place on the team, side by side. Ratings and notes are visible only to the senior team they're submitted to.</p>
+      </div>
+    </div>
+  </section>
+
+  <section id="start" class="close">
     <div class="wrap">
-      <div class="split">
-        <h2 class="st" style="--i:0">What your leadership team will see</h2>
-        <p class="st" style="--i:1">Visual reports and individual insights that turn an assessment into a productive conversation. These are actual report views.</p>
-      </div>
-      <div class="pair">
-        <figure class="st" style="--i:2"><div class="shot"><img src="https://ministrystrategist.com/samples/culture-map.webp" width="1072" height="903" alt="Culture map with six fictional staff plotted across alignment and contribution zones." loading="lazy"></div>
-          <figcaption><h3>See the whole team</h3><p>How cultural alignment and contribution come together across your staff, and where support or a closer conversation may be needed.</p></figcaption></figure>
-        <figure class="st" style="--i:3"><div class="shot"><img src="https://ministrystrategist.com/samples/team-ledger.webp" width="1152" height="1003" alt="Team ledger listing six fictional staff with net contribution, replaceability and a verdict for each." loading="lazy"></div>
-          <figcaption><h3>Compare the perspectives</h3><p>Each person's contribution, costs and recommendation side by side, with the detail behind the scores.</p></figcaption></figure>
-      </div>
-      <p class="note st" style="--i:4">Illustrated with fictional staff and ratings. No real assessment data is shown.</p>
-    </div>
-  </section>
-
-  <section id="confidential" class="wrap">
-    <div class="split">
-      <h2 class="st" style="--i:0">Kept within your <em>senior team</em></h2>
-      <p class="st" style="--i:1">You are trusting this with what leaders think of real people. Here is exactly how it is handled.</p>
-    </div>
-    <div class="trust">
-      <div class="st" style="--i:2"><h3>No passwords</h3><p>Raters sign in with a one-time link sent to their email, opened on the same device.</p></div>
-      <div class="st" style="--i:3"><h3>Seen by your senior team only</h3><p>Ratings and notes are visible only to the senior team they are submitted to.</p></div>
-      <div class="st" style="--i:4"><h3>Written down plainly</h3><p>A privacy policy explains what is stored, who can see it, and how to have it deleted.</p></div>
-    </div>
-  </section>
-
-  <section id="creator" class="wrap">
-    <div class="creator">
-      <h2 class="st" style="--i:0">Built by a pastor who leads a church staff</h2>
-      <div class="body st" style="--i:1">
-        <p>Dr. Christopher Hilken serves as senior pastor of College Avenue Church in San Diego, and he built this assessment for leadership teams like his own.</p>
-        <p>Bring what you know about each person, their responsibilities and your church's mission to the conversation, and use the results to guide prayerful discussion and practical next steps.</p>
-        <p>Chris also created <a href="https://take139.com/">Take 139</a>, a premarital assessment for couples.</p>
-      </div>
-    </div>
-  </section>
-
-  <section id="access" class="access">
-    <div class="wrap split">
-      <h2 class="st" style="--i:0">Start an assessment for <em>your team</em></h2>
-      <div class="st" style="--i:1">
-        <p>Already invited? Sign in with your church email and a one-time link will arrive in your inbox. New to Ministry Strategist? Ask for access and we'll help you set up your first session.</p>
-        <div class="actions" style="margin-top:24px">
-          <a class="btn primary" href="#access">Request access</a>
-          <a class="btn" href="https://ministrystrategist.com/#/">Sign in</a>
+      <div class="copy indent">
+        <h2>Built by a senior pastor</h2>
+        <p>Dr. Christopher Hilken leads College Avenue Church in San Diego. Ask for access to set up your church's first assessment.</p>
+        <div class="row">
+          <a class="btn primary" href="#start">Request access</a>
+          <span class="blank">Preview note: this needs a contact email or form.</span>
         </div>
-        <span class="todo">Preview note: the request button needs a contact email or form.</span>
       </div>
     </div>
   </section>
@@ -310,43 +216,32 @@ html.prerise main>section:not(.hero),html.prerise footer{opacity:0}
 
 <footer>
   <div class="wrap in">
-    <p>Ministry Strategist · Dr. Christopher Hilken · San Diego, California</p>
+    <p class="indent">Ministry Strategist, San Diego</p>
     <nav aria-label="Footer">
-      <a href="#confidential" title="Page to be written">Privacy</a>
-      <a href="#access" title="Page to be written">Terms</a>
-      <a href="#access">Contact</a>
-      <a href="https://ministrystrategist.com/#/">Combine team CSVs</a>
+      <a href="#start" title="To be written">Privacy</a>
+      <a href="#start" title="To be written">Terms</a>
+      <a href="#start">Contact</a>
     </nav>
   </div>
 </footer>
+</div>
 
 <nav class="dock" aria-label="Quick actions">
   <a class="btn" href="https://ministrystrategist.com/#/">Sign in</a>
-  <a class="btn primary" href="#access">Request access</a>
+  <a class="btn primary" href="#start">Request access</a>
 </nav>
 
 <script>
 {
-const sheet=document.getElementById('sheet'),menuBtn=document.getElementById('menuBtn');
 const still=matchMedia('(prefers-reduced-motion: reduce)').matches;
-const setMenu=open=>{sheet.classList.toggle('open',open);menuBtn.setAttribute('aria-expanded',open);menuBtn.setAttribute('aria-label',open?'Close menu':'Open menu')};
-menuBtn.addEventListener('click',()=>setMenu(!sheet.classList.contains('open')));
-sheet.addEventListener('click',e=>{if(e.target.closest('a'))setMenu(false)});
-document.addEventListener('keydown',e=>{if(e.key==='Escape')setMenu(false)});
-document.addEventListener('click',e=>{if(!sheet.contains(e.target)&&!menuBtn.contains(e.target))setMenu(false)});
 const links=[...document.querySelectorAll('[data-s]')];
 const spy=new IntersectionObserver(es=>{for(const e of es)if(e.isIntersecting)for(const a of links)a.setAttribute('aria-current',a.dataset.s===e.target.id)},{rootMargin:'-45% 0px -50% 0px'});
-for(const id of new Set(links.map(a=>a.dataset.s))){const el=document.getElementById(id);if(el)spy.observe(el)}
+for(const a of links){const el=document.getElementById(a.dataset.s);if(el)spy.observe(el)}
 if(!still&&'IntersectionObserver' in window){
   const rise=new IntersectionObserver(es=>{for(const e of es)if(e.isIntersecting){e.target.classList.add('shown');rise.unobserve(e.target)}},{rootMargin:'0px 0px -6% 0px'});
   for(const el of document.querySelectorAll('main>section:not(.hero),footer')){el.classList.add('rise');rise.observe(el)}
 }
 document.documentElement.classList.remove('prerise');
-const dock=document.querySelector('.dock'),vv=window.visualViewport;
-const typing=()=>{const a=document.activeElement;return !!(a&&a.matches('input,textarea,select'))};
-const placeDock=()=>{let y=0;if(vv&&vv.scale<1.02){const gap=Math.round(innerHeight-vv.height-vv.offsetTop);if(Math.abs(gap)>2&&Math.abs(gap)<innerHeight/2)y=-gap}dock.style.setProperty('--dock-y',y+'px');dock.classList.toggle('away',typing())};
-if(vv){vv.addEventListener('resize',placeDock);vv.addEventListener('scroll',placeDock)}
-addEventListener('scroll',placeDock,{passive:true});addEventListener('focusin',placeDock);addEventListener('focusout',()=>setTimeout(placeDock,260));placeDock();
 }
 </script>
 </body>
