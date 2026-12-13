@@ -82,6 +82,7 @@ p{margin:0;text-wrap:pretty} a{color:inherit}
 .row{display:flex;flex-wrap:wrap;align-items:center;gap:14px 22px}
 .plate{margin:0;background:var(--mat);padding:clamp(10px,1.2vw,14px);border-radius:var(--radius);box-shadow:0 40px 80px -40px var(--drop);max-width:1072px}
 .plate img{width:100%;aspect-ratio:1072/903;object-fit:cover}
+.crop{display:block}
 .plate figcaption{font-size:.875rem;color:var(--mat-ink);padding:10px 2px 0}
 
 section{padding-block:clamp(64px,8vw,112px)}
@@ -107,6 +108,14 @@ footer nav{display:flex;flex-wrap:wrap;gap:6px 22px}
 footer a{text-decoration:none}
 footer a:hover{color:var(--ink)}
 
+/* phones: a menu button opens a glass sheet with the links */
+.menu-btn{display:none}
+.sheet{position:fixed;left:12px;right:12px;z-index:40;border-radius:14px;padding:6px;display:flex;flex-direction:column;background:var(--glass);-webkit-backdrop-filter:blur(24px) saturate(150%);backdrop-filter:blur(24px) saturate(150%);border:1px solid var(--edge);box-shadow:0 24px 48px -20px var(--drop),inset 0 1px 0 var(--sheen)}
+.sheet[hidden]{display:none}
+.sheet a{display:flex;align-items:center;min-height:50px;padding:0 14px;text-decoration:none;font-size:1.0625rem;color:var(--ink)}
+.sheet a+a{border-top:1px solid var(--rule)}
+@media(max-width:900px){.menu-btn{display:inline-flex;margin-left:auto;align-items:center;justify-content:center;min-height:44px;min-width:72px;padding:0 14px;border:1px solid var(--rule-strong);border-radius:var(--radius);background:transparent;color:var(--ink);font:inherit;font-size:.9375rem;cursor:pointer}}
+@supports not ((backdrop-filter:blur(1px)) or (-webkit-backdrop-filter:blur(1px))){.sheet{background:var(--glass-solid)}}
 .dock{display:none}
 
 .rise{opacity:0;translate:0 24px;transition:opacity .8s var(--ease),translate .8s var(--ease)}
@@ -134,6 +143,9 @@ html.prerise main>section:not(.hero),html.prerise footer{opacity:0}
   .ledger{display:flex;flex-direction:column}
   .ledger .copy{order:-1;position:relative;z-index:2;right:auto;bottom:auto;max-width:none;margin:0 14px -72px;padding:22px 22px 24px}
   .hero .plate{margin-left:34px}
+  /* phones see the plot itself, larger, instead of the whole report page */
+  .hero .crop{display:block;overflow:hidden;aspect-ratio:1.46}
+  .hero .crop img{width:127%;max-width:none;aspect-ratio:auto;margin:-23.5% 0 0 -17.7%}
   .dock{display:flex;position:fixed;z-index:30;left:0;right:0;bottom:var(--bot);margin-inline:auto;width:min(calc(100% - 2 * var(--gutter)),460px);border-radius:10px;padding:7px;gap:7px;background:var(--glass);-webkit-backdrop-filter:blur(20px) saturate(140%);backdrop-filter:blur(20px) saturate(140%);border:1px solid var(--edge);box-shadow:0 14px 34px -16px var(--drop)}
   .dock{transition:opacity .25s var(--ease),translate .25s var(--ease)}
   .dock.away{opacity:0;translate:0 calc(100% + 24px);pointer-events:none}
@@ -157,8 +169,15 @@ html.prerise main>section:not(.hero),html.prerise footer{opacity:0}
       <a href="#start" data-s="start">Get started</a>
     </nav>
     <a class="btn" href="https://ministrystrategist.com/#/">Sign in</a>
+    <button class="menu-btn" type="button" aria-expanded="false" aria-controls="sheet">Menu</button>
   </div>
 </header>
+<nav id="sheet" class="sheet" aria-label="Menu" hidden>
+    <a href="#how">How it works</a>
+    <a href="#report">The report</a>
+    <a href="#start">Get started</a>
+    <a href="https://ministrystrategist.com/#/">Sign in</a>
+</nav>
 
 <div class="page">
 <main>
@@ -174,7 +193,7 @@ html.prerise main>section:not(.hero),html.prerise footer{opacity:0}
         </div>
       </div>
       <figure class="plate">
-        <img src="https://ministrystrategist.com/samples/culture-map.webp" width="1072" height="903" alt="A sample culture map plotting six fictional staff members by cultural alignment and contribution." fetchpriority="high">
+        <span class="crop"><img src="https://ministrystrategist.com/samples/culture-map.webp" width="1072" height="903" alt="A sample culture map plotting six fictional staff members by cultural alignment and contribution." fetchpriority="high"></span>
         <figcaption>Culture map, shown with fictional staff</figcaption>
       </figure>
     </div>
@@ -246,6 +265,12 @@ if(!still&&'IntersectionObserver' in window){
   const rise=new IntersectionObserver(es=>{for(const e of es)if(e.isIntersecting){e.target.classList.add('shown');rise.unobserve(e.target)}},{rootMargin:'0px 0px -6% 0px'});
   for(const el of document.querySelectorAll('main>section:not(.hero),footer')){el.classList.add('rise');rise.observe(el)}
 }
+const mb=document.querySelector('.menu-btn'),sh=document.getElementById('sheet'),bar=document.querySelector('.top');
+const setMenu=o=>{mb.setAttribute('aria-expanded',o);mb.textContent=o?'Close':'Menu';sh.hidden=!o;if(o){sh.style.top=(bar.getBoundingClientRect().bottom+8)+'px';sh.querySelector('a').focus({preventScroll:true})}};
+mb.addEventListener('click',()=>setMenu(sh.hidden));
+sh.addEventListener('click',e=>{if(e.target.closest('a'))setMenu(false)});
+addEventListener('keydown',e=>{if(e.key==='Escape'&&!sh.hidden){setMenu(false);mb.focus()}});
+let y0=0;addEventListener('scroll',()=>{if(sh.hidden){y0=scrollY}else if(Math.abs(scrollY-y0)>40)setMenu(false)},{passive:true});
 const dock=document.querySelector('.dock'),heroRow=document.querySelector('.hero .row');
 if('IntersectionObserver' in window&&heroRow){new IntersectionObserver(es=>{for(const e of es)dock.classList.toggle('away',e.isIntersecting)}).observe(heroRow)}else dock.classList.remove('away');
 document.documentElement.classList.remove('prerise');

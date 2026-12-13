@@ -124,6 +124,14 @@ footer nav{display:flex;flex-wrap:wrap;gap:6px 22px}
 footer a{text-decoration:none}
 footer a:hover{color:var(--ink)}
 
+/* phones: a menu button opens a glass sheet with the links */
+.menu-btn{display:none}
+.sheet{position:fixed;left:12px;right:12px;z-index:40;border-radius:14px;padding:6px;display:flex;flex-direction:column;background:var(--glass);-webkit-backdrop-filter:blur(24px) saturate(150%);backdrop-filter:blur(24px) saturate(150%);border:1px solid var(--edge);box-shadow:0 24px 48px -20px var(--drop),inset 0 1px 0 var(--sheen)}
+.sheet[hidden]{display:none}
+.sheet a{display:flex;align-items:center;min-height:50px;padding:0 14px;text-decoration:none;font-size:1.0625rem;color:var(--ink)}
+.sheet a+a{border-top:1px solid var(--rule)}
+@media(max-width:900px){.menu-btn{display:inline-flex;margin-left:auto;align-items:center;justify-content:center;min-height:44px;min-width:72px;padding:0 14px;border:1px solid var(--rule-strong);border-radius:var(--radius);background:transparent;color:var(--ink);font:inherit;font-size:.9375rem;cursor:pointer}}
+@supports not ((backdrop-filter:blur(1px)) or (-webkit-backdrop-filter:blur(1px))){.sheet{background:var(--glass-solid)}}
 .dock{display:none}
 .rise{opacity:0;translate:0 24px;transition:opacity .8s var(--ease),translate .8s var(--ease)}
 .rise.shown{opacity:1;translate:0 0}
@@ -172,8 +180,15 @@ html.prerise main>section:not(.hero),html.prerise footer{opacity:0}
       <a href="#chris" data-s="chris">About Chris</a>
     </nav>
     <a class="btn" href="https://take139.com/sign-in.html">Sign in</a>
+    <button class="menu-btn" type="button" aria-expanded="false" aria-controls="sheet">Menu</button>
   </div>
 </header>
+<nav id="sheet" class="sheet" aria-label="Menu" hidden>
+    <a href="#how">How it works</a>
+    <a href="#pricing">Pricing</a>
+    <a href="#chris">About Chris</a>
+    <a href="https://take139.com/sign-in.html">Sign in</a>
+</nav>
 
 <main>
   <section class="hero wrap" aria-labelledby="h1">
@@ -259,6 +274,12 @@ if(!still&&'IntersectionObserver' in window){
   const rise=new IntersectionObserver(es=>{for(const e of es)if(e.isIntersecting){e.target.classList.add('shown');rise.unobserve(e.target)}},{rootMargin:'0px 0px -6% 0px'});
   for(const el of document.querySelectorAll('main>section:not(.hero),footer')){el.classList.add('rise');rise.observe(el)}
 }
+const mb=document.querySelector('.menu-btn'),sh=document.getElementById('sheet'),bar=document.querySelector('.top');
+const setMenu=o=>{mb.setAttribute('aria-expanded',o);mb.textContent=o?'Close':'Menu';sh.hidden=!o;if(o){sh.style.top=(bar.getBoundingClientRect().bottom+8)+'px';sh.querySelector('a').focus({preventScroll:true})}};
+mb.addEventListener('click',()=>setMenu(sh.hidden));
+sh.addEventListener('click',e=>{if(e.target.closest('a'))setMenu(false)});
+addEventListener('keydown',e=>{if(e.key==='Escape'&&!sh.hidden){setMenu(false);mb.focus()}});
+let y0=0;addEventListener('scroll',()=>{if(sh.hidden){y0=scrollY}else if(Math.abs(scrollY-y0)>40)setMenu(false)},{passive:true});
 const dock=document.querySelector('.dock'),heroRow=document.querySelector('.hero .row');
 if('IntersectionObserver' in window&&heroRow){new IntersectionObserver(es=>{for(const e of es)dock.classList.toggle('away',e.isIntersecting)}).observe(heroRow)}else dock.classList.remove('away');
 document.documentElement.classList.remove('prerise');
