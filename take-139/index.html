@@ -165,7 +165,15 @@ html.prerise main>section:not(.hero),html.prerise footer{opacity:0}
   .dock .btn{flex:1;min-height:48px;padding:0 10px;background:var(--sheen)}
   .dock .btn.primary{background:var(--accent)}
 }
-@media(max-width:520px){.layers{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:520px){
+  /* phones: the four layers read down the page, each with its colour as a left rule */
+  .layers{grid-template-columns:minmax(0,1fr);gap:22px;margin-top:28px}
+  .deep .layers li{border-top:0;border-left:2px solid var(--t1);padding:2px 0 2px 16px}
+  .deep .layers li:nth-child(2){border-left-color:var(--t2)}.deep .layers li:nth-child(3){border-left-color:var(--t3)}.deep .layers li:nth-child(4){border-left-color:var(--t4)}
+  /* phones: Chris's photo smaller, so the words come sooner */
+  .chris figure{max-width:220px}
+  .sentence p.big{font-size:1.5rem}
+}
 @supports not ((backdrop-filter:blur(1px)) or (-webkit-backdrop-filter:blur(1px))){.dock{background:var(--glass-solid)}}
 </style>
 </head>
