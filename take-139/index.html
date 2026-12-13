@@ -136,6 +136,8 @@ html.prerise main>section:not(.hero),html.prerise footer{opacity:0}
   .price .amt{grid-column:2;grid-row:1}
   .price .go{grid-column:2;grid-row:2;justify-self:end}
   .dock{display:flex;position:fixed;z-index:30;left:0;right:0;bottom:var(--bot);margin-inline:auto;width:min(calc(100% - 2 * var(--gutter)),460px);border-radius:10px;padding:7px;gap:7px;background:var(--glass);-webkit-backdrop-filter:blur(20px) saturate(140%);backdrop-filter:blur(20px) saturate(140%);border:1px solid var(--edge);box-shadow:0 14px 34px -16px var(--drop),inset 0 1px 0 var(--sheen)}
+  .dock{transition:opacity .25s var(--ease),translate .25s var(--ease)}
+  .dock.away{opacity:0;translate:0 calc(100% + 24px);pointer-events:none}
   .dock .btn{flex:1;min-height:48px;padding:0 10px;background:var(--sheen)}
   .dock .btn.primary{background:var(--accent)}
 }
@@ -222,7 +224,7 @@ html.prerise main>section:not(.hero),html.prerise footer{opacity:0}
   </div>
 </footer>
 
-<nav class="dock" aria-label="Quick actions">
+<nav class="dock away" aria-label="Quick actions">
   <a class="btn" href="https://take139.com/sign-in.html">Sign in</a>
   <a class="btn primary" href="#pricing">Take the assessment</a>
 </nav>
@@ -238,6 +240,8 @@ if(!still&&'IntersectionObserver' in window){
   const rise=new IntersectionObserver(es=>{for(const e of es)if(e.isIntersecting){e.target.classList.add('shown');rise.unobserve(e.target)}},{rootMargin:'0px 0px -6% 0px'});
   for(const el of document.querySelectorAll('main>section:not(.hero),footer')){el.classList.add('rise');rise.observe(el)}
 }
+const dock=document.querySelector('.dock'),heroRow=document.querySelector('.hero .row');
+if('IntersectionObserver' in window&&heroRow){new IntersectionObserver(es=>{for(const e of es)dock.classList.toggle('away',e.isIntersecting)}).observe(heroRow)}else dock.classList.remove('away');
 document.documentElement.classList.remove('prerise');
 }
 </script>
