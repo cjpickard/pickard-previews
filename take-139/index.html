@@ -26,12 +26,14 @@
 })();
 </script>
 <style>
-/* website-design-principles · Take 139 · idea: the one sentence you hand your partner, written in as you watch · look: cool stone paper, graphite ink, rust only on the one button, Newsreader + Public Sans */
+/* website-design-principles · Take 139 · idea: the one sentence you hand your partner, written in as you watch · look: cool stone paper, graphite ink, a dusk-blue band and a warm sand band, rust on the button and the 139, Newsreader + Public Sans */
 /* Rules adapted from Hallmark (MIT) and unslop by Damir Sokolovsky (CC BY 4.0). */
 :root{
   color-scheme:light;
   --paper:#f1f0eb; --paper-2:#e7e5de; --ink:#1b1d1f; --ink-2:#3b3e41; --muted:#55585b;
   --rule:rgb(27 29 31 / .12); --rule-strong:rgb(27 29 31 / .3);
+  --deep:#233543; --on-deep:#f1efe9; --on-deep-2:#c9d0d5; --rule-deep:rgb(241 239 233 / .16);
+  --t1:#d9895f; --t2:#d8b26a; --t3:#a7c49d; --t4:#93b7d3; --sand:#ece3d6;
   --accent:#8a3a1d; --accent-hover:#1b1d1f; --accent-ink:#faf7f2; --focus:#1b1d1f;
   --glass:rgb(241 240 235 / .66); --glass-solid:rgb(241 240 235 / .95); --edge:rgb(255 255 255 / .7); --sheen:rgb(255 255 255 / .45); --drop:rgb(40 38 32 / .22);
   --display:"Newsreader",Georgia,serif; --body:"Public Sans",system-ui,-apple-system,sans-serif;
@@ -55,7 +57,14 @@ p{margin:0;text-wrap:pretty} a{color:inherit}
 
 .top{position:sticky;top:0;z-index:30;background:var(--glass-solid);border-bottom:1px solid var(--rule)}
 .top .in{height:var(--bar-h);display:flex;align-items:center;gap:24px}
-.name{font-family:var(--display);font-size:1.3rem;font-weight:500;text-decoration:none;white-space:nowrap}
+.name{font-family:var(--display);font-size:1.3rem;font-weight:500;text-decoration:none;white-space:nowrap;display:inline-flex;align-items:baseline;gap:.28em}
+/* the 139 rolls up like a counter once on load, and again on hover */
+.num{display:inline-flex;color:var(--accent);font-variant-numeric:tabular-nums}
+.num .d{display:inline-block;height:1.2em;line-height:1.2em;overflow:hidden;vertical-align:bottom}
+.num .s{display:flex;flex-direction:column;translate:0 calc(var(--to) * -1.2em);transition:translate 1.3s var(--ease)}
+.num .s span{display:block;height:1.2em}
+.num .d:nth-child(2) .s{transition-delay:.12s}.num .d:nth-child(3) .s{transition-delay:.24s}
+.num.reset .s{translate:0 0;transition:none}
 .top nav{display:flex;gap:4px;margin-left:auto;font-size:.9375rem}
 .top nav a{padding:8px 12px;text-decoration:none;color:var(--ink-2);border-bottom:1px solid transparent}
 .top nav a:hover,.top nav a[aria-current=true]{color:var(--ink);border-bottom-color:var(--rule-strong)}
@@ -76,14 +85,20 @@ p{margin:0;text-wrap:pretty} a{color:inherit}
 .row{display:flex;flex-wrap:wrap;align-items:center;gap:14px 22px}
 .sentence{border-left:1px solid var(--rule-strong);padding:6px 0 6px clamp(20px,3vw,40px);display:flex;flex-direction:column;gap:18px}
 .sentence p.big{font-family:var(--display);font-size:clamp(1.6rem,1.2rem + 1.4vw,2.3rem);line-height:1.5;letter-spacing:-.01em}
-.blank{display:inline-block;width:4.6em;height:1em;vertical-align:-.22em;border-bottom:1px solid var(--rule-strong);background:linear-gradient(var(--ink),var(--ink)) left bottom/0 1.5px no-repeat}
-.drawn .blank{background-size:100% 1.5px;transition:background-size 1s var(--ease)}
+.blank{display:inline-block;width:4.6em;height:1em;vertical-align:-.22em;border-bottom:1px solid var(--rule-strong);background:linear-gradient(var(--accent),var(--accent)) left bottom/0 2px no-repeat}
+.drawn .blank{background-size:100% 2px;transition:background-size 1s var(--ease)}
 .drawn .blank:nth-of-type(2){transition-delay:.3s}.drawn .blank:nth-of-type(3){transition-delay:.6s}
 .sentence .note{font-size:.9375rem;color:var(--muted);max-width:40ch}
 .sr{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
 
 section{padding-block:clamp(64px,8vw,112px)}
 .band{background:var(--paper-2)}
+.deep{background:var(--deep);color:var(--on-deep)}
+.deep .layers li{color:var(--on-deep-2);border-top:2px solid var(--t1)}
+.deep .layers li:nth-child(2){border-top-color:var(--t2)}.deep .layers li:nth-child(3){border-top-color:var(--t3)}.deep .layers li:nth-child(4){border-top-color:var(--t4)}
+.deep .layers h3{color:var(--on-deep)}
+.deep :focus-visible{outline-color:var(--on-deep)}
+.sand{background:var(--sand)}
 .layers{list-style:none;margin:36px 0 0;padding:0;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:28px}
 .layers li{border-top:1px solid var(--rule-strong);padding-top:18px;display:flex;flex-direction:column;gap:8px;color:var(--ink-2)}
 .layers h3{color:var(--ink)}
@@ -122,7 +137,7 @@ html.prerise main>section:not(.hero),html.prerise footer{opacity:0}
 @media(prefers-reduced-motion:reduce){
   html{scroll-behavior:auto}
   .rise{opacity:1;translate:none}
-  .blank{background-size:100% 1.5px}
+  .blank{background-size:100% 2px}
   *,*::before,*::after{animation:none!important;transition:none!important}
 }
 @media(max-width:900px){
@@ -150,7 +165,7 @@ html.prerise main>section:not(.hero),html.prerise footer{opacity:0}
 <div class="banner">Preview by Pickard Sites · not yet live</div>
 <header class="top">
   <div class="wrap in">
-    <a class="name" href="#" aria-label="Take 139, back to top">Take 139</a>
+    <a class="name" href="#" aria-label="Take 139, back to top"><span aria-hidden="true">Take</span><span class="num" aria-hidden="true"><span class="d"><span class="s" style="--to:11"><span>0</span><span>1</span><span>2</span><span>3</span><span>4</span><span>5</span><span>6</span><span>7</span><span>8</span><span>9</span><span>0</span><span>1</span><span>2</span><span>3</span><span>4</span><span>5</span><span>6</span><span>7</span><span>8</span><span>9</span></span></span><span class="d"><span class="s" style="--to:13"><span>0</span><span>1</span><span>2</span><span>3</span><span>4</span><span>5</span><span>6</span><span>7</span><span>8</span><span>9</span><span>0</span><span>1</span><span>2</span><span>3</span><span>4</span><span>5</span><span>6</span><span>7</span><span>8</span><span>9</span></span></span><span class="d"><span class="s" style="--to:19"><span>0</span><span>1</span><span>2</span><span>3</span><span>4</span><span>5</span><span>6</span><span>7</span><span>8</span><span>9</span><span>0</span><span>1</span><span>2</span><span>3</span><span>4</span><span>5</span><span>6</span><span>7</span><span>8</span><span>9</span></span></span></span></a>
     <nav aria-label="Main">
       <a href="#how" data-s="how">How it works</a>
       <a href="#pricing" data-s="pricing">Pricing</a>
@@ -178,7 +193,7 @@ html.prerise main>section:not(.hero),html.prerise footer{opacity:0}
     </div>
   </section>
 
-  <section id="how" class="band">
+  <section id="how" class="deep">
     <div class="wrap">
       <h2>Four layers under every fight</h2>
       <ol class="layers">
@@ -200,7 +215,7 @@ html.prerise main>section:not(.hero),html.prerise footer{opacity:0}
     <p class="fine">Reports stay in your account to download again. See the <a class="textlink" href="https://take139.com/terms.html">terms</a> for refunds.</p>
   </section>
 
-  <section id="chris" class="band">
+  <section id="chris" class="sand">
     <div class="wrap chris">
       <figure><img src="https://take139.com/images/chris-carolyn-wedding.jpg" width="1100" height="1020" alt="Chris and Carolyn Hilken on their wedding day, in black and white." loading="lazy"><figcaption>Chris and Carolyn</figcaption></figure>
       <div class="copy">
@@ -237,6 +252,9 @@ const links=[...document.querySelectorAll('[data-s]')];
 const spy=new IntersectionObserver(es=>{for(const e of es)if(e.isIntersecting)for(const a of links)a.setAttribute('aria-current',a.dataset.s===e.target.id)},{rootMargin:'-45% 0px -50% 0px'});
 for(const a of links){const el=document.getElementById(a.dataset.s);if(el)spy.observe(el)}
 setTimeout(()=>document.getElementById('sentence').classList.add('drawn'),still?0:900);
+const num=document.querySelector('.num');
+const roll=()=>{num.classList.add('reset');void num.offsetWidth;num.classList.remove('reset')};
+if(!still){setTimeout(roll,250);num.closest('a').addEventListener('mouseenter',()=>{if(!num.matches('.rolling')){num.classList.add('rolling');roll();setTimeout(()=>num.classList.remove('rolling'),1700)}})}
 if(!still&&'IntersectionObserver' in window){
   const rise=new IntersectionObserver(es=>{for(const e of es)if(e.isIntersecting){e.target.classList.add('shown');rise.unobserve(e.target)}},{rootMargin:'0px 0px -6% 0px'});
   for(const el of document.querySelectorAll('main>section:not(.hero),footer')){el.classList.add('rise');rise.observe(el)}

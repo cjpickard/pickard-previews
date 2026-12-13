@@ -34,7 +34,7 @@
   --ink:#efe8de; --ink-2:#cfc6b9; --muted:#a89d8f; --ink-dark:#15110f;
   --rule:rgb(239 232 222 / .14); --rule-strong:rgb(239 232 222 / .3);
   --accent:#8f2f37; --accent-hover:#a1363f; --accent-ink:#f6efe6; --line:#a8434b; --focus:#efe8de;
-  --glass:rgb(21 17 15 / .62); --glass-solid:rgb(21 17 15 / .95); --edge:rgb(239 232 222 / .16); --drop:rgb(0 0 0 / .5);
+  --glass:rgb(21 17 15 / .62); --glass-deep:rgb(21 17 15 / .74); --glass-solid:rgb(21 17 15 / .95); --edge:rgb(239 232 222 / .16); --sheen:rgb(239 232 222 / .08); --drop:rgb(0 0 0 / .5);
   --font:"Hanken Grotesk",system-ui,-apple-system,sans-serif;
   --radius:4px; --container:1120px; --gutter:clamp(20px,4vw,48px);
   --bar-h:60px; --bot:max(10px,env(safe-area-inset-bottom));
@@ -57,7 +57,7 @@ p{margin:0;text-wrap:pretty} a{color:inherit}
 .page::before{content:"";position:absolute;top:0;bottom:0;left:calc(max(var(--gutter),calc((100% - var(--container)) / 2 + var(--gutter))) + 6px);width:1px;background:linear-gradient(to bottom,rgb(168 67 75 / 1) 0%,rgb(168 67 75 / .7) 20%,rgb(168 67 75 / .4) 55%,rgb(168 67 75 / .15) 85%,rgb(168 67 75 / 0) 100%);pointer-events:none}
 .indent{padding-left:34px}
 
-.top{position:sticky;top:0;z-index:30;background:var(--glass-solid);border-bottom:1px solid var(--rule)}
+.top{position:sticky;top:0;z-index:30;background:var(--glass);-webkit-backdrop-filter:blur(18px) saturate(140%);backdrop-filter:blur(18px) saturate(140%);border-bottom:1px solid var(--edge);box-shadow:inset 0 -1px 0 var(--sheen)}
 .top .in{height:var(--bar-h);display:flex;align-items:center;gap:24px}
 .mark{display:flex;align-items:center;gap:10px;font-weight:600;letter-spacing:-.01em;text-decoration:none;white-space:nowrap}
 .mark svg{width:12px;height:26px;color:var(--line)}
@@ -89,10 +89,11 @@ section{padding-block:clamp(64px,8vw,112px)}
 .steps li{padding-top:18px;color:var(--ink-2)}
 .steps b{display:block;color:var(--ink);font-weight:500;margin-bottom:4px}
 
-.ledger{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,.8fr);gap:clamp(32px,5vw,72px);align-items:center}
+/* report: the ledger fills the plate, the words sit on dark glass over it */
+.ledger{position:relative}
 .ledger .plate{max-width:1152px}
 .ledger .plate img{aspect-ratio:1152/1003}
-.ledger .copy{display:flex;flex-direction:column;gap:18px;color:var(--ink-2)}
+.ledger .copy{position:absolute;right:clamp(28px,4vw,56px);bottom:clamp(72px,8vw,104px);max-width:400px;display:flex;flex-direction:column;gap:14px;color:var(--ink-2);padding:28px 30px 30px;border-radius:14px;background:var(--glass-deep);-webkit-backdrop-filter:blur(18px) saturate(150%);backdrop-filter:blur(18px) saturate(150%);border:1px solid var(--edge);box-shadow:0 24px 48px -24px var(--drop),inset 0 1px 0 var(--sheen)}
 .ledger .copy h2{color:var(--ink)}
 
 .close{border-top:1px solid var(--rule)}
@@ -128,9 +129,10 @@ html.prerise main>section:not(.hero),html.prerise footer{opacity:0}
   :root{--bar-h:54px}
   .top nav,.top .btn{display:none}
   body{padding-bottom:calc(var(--bot) + 76px)}
-  .hero .grid,.ledger{grid-template-columns:minmax(0,1fr)}
+  .hero .grid{grid-template-columns:minmax(0,1fr)}
   .steps{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}
-  .ledger .copy{order:-1}
+  .ledger{display:flex;flex-direction:column}
+  .ledger .copy{order:-1;position:relative;z-index:2;right:auto;bottom:auto;max-width:none;margin:0 14px -72px;padding:22px 22px 24px}
   .hero .plate{margin-left:34px}
   .dock{display:flex;position:fixed;z-index:30;left:0;right:0;bottom:var(--bot);margin-inline:auto;width:min(calc(100% - 2 * var(--gutter)),460px);border-radius:10px;padding:7px;gap:7px;background:var(--glass);-webkit-backdrop-filter:blur(20px) saturate(140%);backdrop-filter:blur(20px) saturate(140%);border:1px solid var(--edge);box-shadow:0 14px 34px -16px var(--drop)}
   .dock{transition:opacity .25s var(--ease),translate .25s var(--ease)}
@@ -138,7 +140,7 @@ html.prerise main>section:not(.hero),html.prerise footer{opacity:0}
   .dock .btn{flex:1;min-height:48px;padding:0 10px}
 }
 @media(max-width:520px){.steps{grid-template-columns:minmax(0,1fr)}}
-@supports not ((backdrop-filter:blur(1px)) or (-webkit-backdrop-filter:blur(1px))){.dock{background:var(--glass-solid)}}
+@supports not ((backdrop-filter:blur(1px)) or (-webkit-backdrop-filter:blur(1px))){.dock,.top,.ledger .copy{background:var(--glass-solid)}}
 </style>
 </head>
 <body>
