@@ -311,9 +311,9 @@ footer .sig b{display:block;font-family:var(--serif);font-weight:400;font-size:2
   -webkit-mask:radial-gradient(80% 70% at 50% 40%,#000 0%,rgb(0 0 0 / .7) 45%,rgb(0 0 0 / .25) 70%,transparent 92%);mask:radial-gradient(80% 70% at 50% 40%,#000 0%,rgb(0 0 0 / .7) 45%,rgb(0 0 0 / .25) 70%,transparent 92%)}
 
 /* the price, held in a design tool's selection frame */
-.sel{position:relative;white-space:nowrap;display:inline-block;padding:0 .07em;margin:0 .02em}
+.sel{position:relative;isolation:isolate;white-space:nowrap;display:inline-block;padding:0 .07em;margin:0 .02em}
 .sel::before,.sel::after{content:"";position:absolute;pointer-events:none;inset:.16em -.04em .04em}
-.sel::before{border:1.5px solid var(--gold);background:color-mix(in srgb,var(--gold) 9%,transparent);border-radius:2px}
+.sel::before{z-index:-1;border:1.5px solid var(--gold);background:color-mix(in srgb,var(--gold) 9%,transparent);border-radius:2px}
 .sel::after{--h:7px;inset:calc(.16em - 3.5px) calc(-.04em - 3.5px) calc(.04em - 3.5px);
   background:
     linear-gradient(var(--card),var(--card)) 1.5px 1.5px/4px 4px no-repeat,
@@ -357,11 +357,11 @@ footer .sig b{display:block;font-family:var(--serif);font-weight:400;font-size:2
 
 /* what's included: the cells become glass over a slow band of colour that moves with the page */
 .sea{isolation:isolate}
-.ribbon{position:absolute;z-index:-1;left:-20%;right:-20%;top:58%;height:300px;pointer-events:none;translate:var(--rib,0px) -50%;rotate:-6deg;filter:blur(46px);opacity:.75;
+.ribbon{position:absolute;z-index:-1;left:-15%;right:-15%;top:60%;height:280px;pointer-events:none;translate:var(--rib,0px) -50%;rotate:-7deg;filter:blur(38px);opacity:.9;
   background:
-    radial-gradient(28% 60% at 22% 55%,rgb(226 193 140 / .55),rgb(226 193 140 / .18) 55%,transparent 80%),
-    radial-gradient(30% 55% at 52% 45%,rgb(95 140 150 / .6),rgb(95 140 150 / .2) 55%,transparent 82%),
-    radial-gradient(26% 62% at 80% 55%,rgb(214 160 96 / .5),rgb(214 160 96 / .16) 55%,transparent 80%)}
+    radial-gradient(24% 56% at 16% 52%,rgb(232 186 122 / .62),rgb(232 186 122 / .22) 50%,rgb(232 186 122 / .06) 72%,transparent 86%),
+    radial-gradient(26% 50% at 50% 46%,rgb(112 164 180 / .58),rgb(112 164 180 / .2) 50%,rgb(112 164 180 / .05) 72%,transparent 86%),
+    radial-gradient(22% 58% at 84% 56%,rgb(222 160 92 / .58),rgb(222 160 92 / .2) 50%,rgb(222 160 92 / .05) 72%,transparent 86%)}
 .sea .grid{background:none;gap:0}
 .sea .grid>div{background:color-mix(in srgb,var(--dusk) 60%,transparent);-webkit-backdrop-filter:blur(18px) saturate(140%);backdrop-filter:blur(18px) saturate(140%)}
 @media(min-width:821px){.sea .grid>div{border-right:1px solid rgb(241 232 217 / .16);border-bottom:1px solid rgb(241 232 217 / .16)}.sea .grid>div:nth-child(2n){border-right:0}.sea .grid>div:nth-child(n+7){border-bottom:0}}
@@ -382,7 +382,7 @@ footer .sig b{display:block;font-family:var(--serif);font-weight:400;font-size:2
 @media(max-width:999px){
   .inc-head{grid-template-columns:minmax(0,1fr);gap:14px}
   .probs{height:150px;margin-inline:-4px}
-  .probs li{font-size:13.5px;padding:7px 11px 7px 7px}
+  .probs li{font-size:13.5px;padding:7px 11px 7px 7px;left:var(--mx,0);top:var(--my,0)}
   .probs li svg{width:23px;height:23px;padding:4px}
   .probs .m-hide{display:none}
 }
@@ -482,7 +482,7 @@ details.hit summary{color:var(--accent)}
         <span class="kicker"><svg class="pm pm-k" viewBox="0 0 28 28" aria-hidden="true"><use href="#pmk" filter="url(#pmS)"/></svg>What you get</span>
         <h2 id="inc-h">What's included</h2>
       </div>
-      <ul class="probs" id="probs" aria-label="Problems I often find on small business sites"><li class="  style="--x:4%;--y:6%;--r:-2deg" data-depth="0"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="8"/><path d="M12 8v4l3 2"/></svg>Old hours</li><li class="d1  style="--x:46%;--y:0%;--r:1.5deg" data-depth="1"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="7" y="3" width="10" height="18" rx="2"/><path d="M11 17h2"/></svg>Two phone numbers</li><li class="  style="--x:30%;--y:30%;--r:1deg" data-depth="0"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 16a8 8 0 1 1 16 0"/><path d="M12 16l4-5"/></svg>Slow on phones</li><li class="d2 m-hide style="--x:72%;--y:26%;--r:-2deg" data-depth="2"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M10 14a4 4 0 0 0 5.7 0l3-3a4 4 0 0 0-5.7-5.7l-1 1"/><path d="M14 10a4 4 0 0 0-5.7 0l-3 3a4 4 0 0 0 5.7 5.7l1-1"/></svg>Broken links</li><li class="d1  style="--x:0%;--y:48%;--r:2deg" data-depth="1"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21s-6-5.5-6-10a6 6 0 0 1 12 0c0 4.5-6 10-6 10z"/><circle cx="12" cy="11" r="2"/></svg>Missing from Maps</li><li class="  style="--x:48%;--y:58%;--r:-1.5deg" data-depth="0"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 3h7l4 4v14H7z"/><path d="M10 12h5M10 16h5"/></svg>No privacy policy</li><li class="d2 m-hide style="--x:22%;--y:80%;--r:-1deg" data-depth="2"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="5" width="16" height="14" rx="2"/><path d="M4 16l5-5 4 4 3-3 4 4"/></svg>Stretched photos</li><li class="d1 m-hide style="--x:62%;--y:84%;--r:2deg" data-depth="1"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12V4h8l8 8-8 8z"/><circle cx="8" cy="8" r="1.2"/></svg>Prices out of date</li><li class="d2 m-hide style="--x:74%;--y:2%;--r:2deg" data-depth="2"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2 12s4-7 10-7 10 7 10 7-4 7-10 7S2 12 2 12z"/><circle cx="12" cy="12" r="3"/></svg>Hard to read</li></ul>
+      <ul class="probs" id="probs" aria-label="Problems I often find on small business sites"><li class="" style="--x:4%;--y:6%;--r:-2deg;--mx:0%;--my:0%" data-depth="0"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="8"/><path d="M12 8v4l3 2"/></svg>Old hours</li><li class="d1" style="--x:46%;--y:0%;--r:1.5deg;--mx:40%;--my:6%" data-depth="1"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="7" y="3" width="10" height="18" rx="2"/><path d="M11 17h2"/></svg>Two phone numbers</li><li class="" style="--x:30%;--y:30%;--r:1deg;--mx:8%;--my:36%" data-depth="0"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 16a8 8 0 1 1 16 0"/><path d="M12 16l4-5"/></svg>Slow on phones</li><li class="d2 m-hide" style="--x:72%;--y:26%;--r:-2deg" data-depth="2"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M10 14a4 4 0 0 0 5.7 0l3-3a4 4 0 0 0-5.7-5.7l-1 1"/><path d="M14 10a4 4 0 0 0-5.7 0l-3 3a4 4 0 0 0 5.7 5.7l1-1"/></svg>Broken links</li><li class="d1" style="--x:0%;--y:48%;--r:2deg;--mx:50%;--my:44%" data-depth="1"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21s-6-5.5-6-10a6 6 0 0 1 12 0c0 4.5-6 10-6 10z"/><circle cx="12" cy="11" r="2"/></svg>Missing from Maps</li><li class="" style="--x:48%;--y:58%;--r:-1.5deg;--mx:20%;--my:74%" data-depth="0"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 3h7l4 4v14H7z"/><path d="M10 12h5M10 16h5"/></svg>No privacy policy</li><li class="d2 m-hide" style="--x:22%;--y:80%;--r:-1deg" data-depth="2"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="5" width="16" height="14" rx="2"/><path d="M4 16l5-5 4 4 3-3 4 4"/></svg>Stretched photos</li><li class="d1 m-hide" style="--x:62%;--y:84%;--r:2deg" data-depth="1"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12V4h8l8 8-8 8z"/><circle cx="8" cy="8" r="1.2"/></svg>Prices out of date</li><li class="d2 m-hide" style="--x:74%;--y:2%;--r:2deg" data-depth="2"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2 12s4-7 10-7 10 7 10 7-4 7-10 7S2 12 2 12z"/><circle cx="12" cy="12" r="3"/></svg>Hard to read</li></ul>
     </div>
     <div class="grid" id="inc" tabindex="0" aria-label="What's included"></div>
     <div class="ctrl"><output id="incCount" aria-live="polite">1 of 8</output><button id="incPrev" aria-label="Previous">&#8592;</button><button id="incNext" aria-label="Next">&#8594;</button></div>
