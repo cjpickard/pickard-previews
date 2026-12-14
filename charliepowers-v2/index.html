@@ -112,6 +112,10 @@ p{margin:0;text-wrap:pretty} a{color:inherit} button{font:inherit;color:inherit}
 .sleeve{position:absolute;z-index:2;left:0;top:0;width:var(--s);height:var(--s);margin:0;box-shadow:0 1px 0 rgb(255 255 255 / .1) inset,0 30px 60px -24px rgb(0 0 0 / .85),0 8px 18px -8px rgb(0 0 0 / .6)}
 .sleeve img{width:100%;height:100%;object-fit:cover}
 .sleeve::after{content:"";position:absolute;inset:auto 0 0;height:40%;pointer-events:none;background:linear-gradient(transparent,rgb(6 9 8 / .18) 40%,rgb(6 9 8 / .52))}
+/* the cover comes alive: a muted loop from the "conversation" video, his green jacket in the same redwoods, over the still art */
+.cover-vid{position:absolute;inset:0;overflow:hidden;opacity:0;pointer-events:none;transition:opacity 1.1s var(--soft);background:transparent}
+.cover-vid.on{opacity:1}
+.cover-vid iframe,.cover-vid>div{position:absolute;top:50%;left:50%;width:177.78%;height:100%;translate:-50% -50%;scale:1.22;border:0}
 .sleeve .actions{position:absolute;z-index:2;left:0;right:0;bottom:clamp(16px,2.2vw,26px);display:flex;justify-content:center;padding-inline:14px}
 .deck .disc{position:absolute;z-index:1;top:3%;left:calc(var(--s) * var(--out));width:calc(var(--s) * .94);box-shadow:0 26px 50px -24px rgb(0 0 0 / .9)}
 .sheen{position:absolute;inset:0;pointer-events:none;opacity:0;-webkit-mask:url(logo.png) center/contain no-repeat;mask:url(logo.png) center/contain no-repeat;background:linear-gradient(110deg,transparent 38%,rgb(214 236 196 / .95) 50%,transparent 62%);background-size:320% 100%;background-position:130% 0}
@@ -298,6 +302,7 @@ html.prerise .record,html.prerise .back{opacity:0}
     <div class="deck">
       <figure class="sleeve">
         <img src="https://charliepowers.net/_assets/15F893FF-AAB8-4891-8ED1-BF6959BB39AB?fit=clip&amp;q=78&amp;w=1000&amp;auto=compress,format" srcset="https://charliepowers.net/_assets/15F893FF-AAB8-4891-8ED1-BF6959BB39AB?fit=clip&amp;q=78&amp;w=600&amp;auto=compress,format 600w, https://charliepowers.net/_assets/15F893FF-AAB8-4891-8ED1-BF6959BB39AB?fit=clip&amp;q=78&amp;w=1000&amp;auto=compress,format 1000w, https://charliepowers.net/_assets/15F893FF-AAB8-4891-8ED1-BF6959BB39AB?fit=clip&amp;q=78&amp;w=1400&amp;auto=compress,format 1400w" sizes="(max-width:760px) 76vw, 480px" width="1400" height="1400" alt="The 1 delicate 0 cover: Charlie stands in a redwood forest as a bird of white light flies above his head." fetchpriority="high">
+        <div class="cover-vid" id="coverVid" aria-hidden="true"><div id="coverYT"></div></div>
         <div class="actions" id="heroActions"><a class="btn glass" href="https://venice.lnk.to/1-delicate-0">Listen to the album</a></div>
       </figure>
       <div class="disc" aria-hidden="true">
@@ -522,6 +527,23 @@ let early=true,atBack=false;const setC=()=>corner.classList.toggle('away',early|
 if('IntersectionObserver' in window){new IntersectionObserver(es=>{for(const e of es){early=e.isIntersecting||e.boundingClientRect.top>0;setC()}}).observe(ha);
   new IntersectionObserver(es=>{for(const e of es){atBack=e.isIntersecting||e.boundingClientRect.top<0;setC()}},{rootMargin:'0px 0px -35% 0px'}).observe(document.getElementById('back'))}else corner.classList.remove('away');
 }
+</script>
+<script>
+/* the cover as a video: only with motion allowed and data not limited; the still art shows until it plays, between loops, and if it never loads */
+(()=>{
+  if(matchMedia('(prefers-reduced-motion: reduce)').matches||(navigator.connection&&navigator.connection.saveData))return;
+  const box=document.getElementById('coverVid');let p=null,start=0,ready=false,seen=true,loopT=null;
+  window.onYouTubeIframeAPIReady=()=>{p=new YT.Player('coverYT',{host:'https://www.youtube-nocookie.com',videoId:'T2tS87vV-zQ',
+    playerVars:{autoplay:0,mute:1,controls:0,playsinline:1,rel:0,disablekb:1,iv_load_policy:3,fs:0,modestbranding:1},
+    events:{onReady:e=>{e.target.mute();const d=e.target.getDuration()||200;start=Math.round(d*.3);ready=true;e.target.seekTo(start,true);if(seen)e.target.playVideo()},
+      onStateChange:e=>{if(e.data===YT.PlayerState.PLAYING){setTimeout(()=>box.classList.add('on'),500)}else if(e.data===YT.PlayerState.ENDED){p.seekTo(start,true);p.playVideo()}},
+      onError:()=>{box.remove()}}});
+    clearInterval(loopT);loopT=setInterval(()=>{if(!ready||!seen)return;const t=p.getCurrentTime();
+      if(t>start+13&&t<start+14)box.classList.remove('on');
+      else if(t>=start+14){p.seekTo(start,true)}},250)};
+  new IntersectionObserver(es=>{for(const e of es){seen=e.isIntersecting;if(ready){seen?p.playVideo():p.pauseVideo()}}}).observe(box);
+  setTimeout(()=>{const s=document.createElement('script');s.src='https://www.youtube.com/iframe_api';document.head.appendChild(s)},2400);
+})();
 </script>
 </body>
 </html>
