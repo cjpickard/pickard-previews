@@ -256,10 +256,11 @@ dialog[open] .pc{animation:pcin .35s var(--ease)}
   .work .d{grid-column:1 / -1;grid-row:span 1}
   .about{grid-template-columns:1fr;gap:28px}
   .gift{grid-template-columns:1fr;gap:28px;border-radius:14px}
-  .amounts{gap:6px}
-  .amt{padding:10px 8px;aspect-ratio:3/4.2}
-  .amt b{font-size:1.25rem}
-  .amt small{font-size:.625rem;letter-spacing:.04em}
+  .amounts{grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+  .amt{aspect-ratio:auto;flex-direction:row;align-items:center;padding:14px 16px;min-height:56px}
+  .amt:last-child{grid-column:1 / -1}
+  .amt b{font-size:1.5rem}
+  .amt small{font-size:.6875rem}
   .visit{padding-block:8px calc(110px + env(safe-area-inset-bottom))}
   .vcard{grid-template-columns:1fr;gap:28px}
   .vcard dl div{grid-template-columns:88px 1fr}
