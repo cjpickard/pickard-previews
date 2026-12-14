@@ -314,7 +314,7 @@ if(screen&&!still&&!(navigator.connection&&navigator.connection.saveData)){
   const f=document.createElement('iframe');
   f.className='film';f.title='Little Drummer Boy, playing without sound';f.setAttribute('aria-hidden','true');f.tabIndex=-1;
   f.allow='autoplay; fullscreen; picture-in-picture';
-  const fit=()=>{const W=screen.clientWidth,H=screen.clientHeight,band=.5625*.744;const vw=Math.max(W,H/band),vh=vw*.5625;const px=matchMedia('(max-width:600px)').matches?.56:.5;f.style.width=vw+'px';f.style.height=vh+'px';f.style.left=((W-vw)*px)+'px';f.style.top=((H-vh)/2)+'px'};
+  const fit=()=>{const W=screen.clientWidth,H=screen.clientHeight,band=.5625*.744;const vw=Math.max(W,H/band)*1.03,vh=vw*.5625;const px=matchMedia('(max-width:600px)').matches?.56:.5;f.style.width=vw+'px';f.style.height=vh+'px';f.style.left=((W-vw)*px)+'px';f.style.top=((H-vh)/2)+'px'};
   fit();addEventListener('resize',fit,{passive:true});
   const start=()=>{
     f.src='https://player.vimeo.com/video/505828480?background=1&autoplay=1&loop=1&muted=1&autopause=0&playsinline=1&dnt=1&quality=1080p';
