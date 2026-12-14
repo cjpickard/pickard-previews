@@ -101,7 +101,7 @@ p{margin:0;text-wrap:pretty} a{color:inherit} button{font:inherit;color:inherit}
 .disc .shine{position:absolute;inset:0;border-radius:50%;pointer-events:none;background:conic-gradient(from 25deg,transparent 0deg,rgb(235 232 222 / .1) 28deg,transparent 64deg,transparent 180deg,rgb(235 232 222 / .07) 212deg,transparent 246deg);mix-blend-mode:screen}
 .label{position:absolute;inset:33%;border-radius:50%;display:grid;place-items:center;background:radial-gradient(circle at 40% 35%,var(--label),var(--label-2));box-shadow:0 0 0 1px rgb(169 201 143 / .28),inset 0 0 0 1px rgb(0 0 0 / .3)}
 .label::after{content:"";position:absolute;inset:47.5%;border-radius:50%;background:var(--vinyl)}
-.label .logo{position:relative;height:56%;width:auto}
+.label .logo{position:relative;width:27%;height:auto}
 .label .ring{position:absolute;inset:4%;width:92%;height:92%;rotate:var(--rot,0deg)}
 .label .ring text{fill:var(--fern);font:500 7.4px var(--font);letter-spacing:.14em;text-transform:lowercase}
 
@@ -114,10 +114,9 @@ p{margin:0;text-wrap:pretty} a{color:inherit} button{font:inherit;color:inherit}
 .sleeve::after{content:"";position:absolute;inset:auto 0 0;height:40%;pointer-events:none;background:linear-gradient(transparent,rgb(6 9 8 / .18) 40%,rgb(6 9 8 / .52))}
 .sleeve .actions{position:absolute;z-index:2;left:0;right:0;bottom:clamp(16px,2.2vw,26px);display:flex;justify-content:center;padding-inline:14px}
 .deck .disc{position:absolute;z-index:1;top:3%;left:calc(var(--s) * var(--out));width:calc(var(--s) * .94);box-shadow:0 26px 50px -24px rgb(0 0 0 / .9)}
-.deck .label .logo{height:52%}
 .sheen{position:absolute;inset:0;pointer-events:none;opacity:0;-webkit-mask:url(logo.png) center/contain no-repeat;mask:url(logo.png) center/contain no-repeat;background:linear-gradient(110deg,transparent 38%,rgb(214 236 196 / .95) 50%,transparent 62%);background-size:320% 100%;background-position:130% 0}
-.logo-wrap{position:relative;height:52%;display:grid}
-.logo-wrap .logo{height:100%}
+.logo-wrap{position:relative;width:27%;display:grid}
+.logo-wrap .logo{width:100%;height:auto}
 
 .strip{width:calc(var(--s) * (var(--out) + .94));max-width:100%;display:grid;grid-template-columns:minmax(0,.78fr) minmax(0,1.22fr);gap:20px 36px;align-items:start}
 .strip h1{font-size:clamp(1.5rem,1.1rem + .9vw,1.9rem);font-weight:500}
