@@ -13,7 +13,7 @@
 <meta property="og:type" content="website">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="theme-color" content="#12110f">
-<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="preconnect" href="https://player.vimeo.com"><link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=EB+Garamond:wght@400;500&family=Figtree:wght@400;500;600&display=swap" rel="stylesheet">
 <script type="application/ld+json">
 {"@context":"https://schema.org","@type":"Organization","name":"CFE Visuals","url":"https://www.cfevisuals.com/","email":"steven@cfevisuals.com","logo":"https://images.squarespace-cdn.com/content/v1/5f6518e1dea62e457a86c0b6/1612313800593-FK583W3FMR96DJLI6EID/CFE+LOGO+%28Transparent+2nd+Pass%29+copy.png?format=1500w","description":"A team of filmmakers making commercials, music videos, church films and property videos.","sameAs":["https://www.instagram.com/cfevisuals/","https://vimeo.com/user123475608","https://www.facebook.com/Cfe-visuals-103653568117160"]}
@@ -81,6 +81,8 @@ p{margin:0;text-wrap:pretty} a{color:inherit}
 .hero{padding-block:18px clamp(56px,7vw,96px)}
 .screen{position:relative;overflow:hidden;background:var(--black);aspect-ratio:2.39/1;max-width:1280px;margin-inline:auto;border-radius:var(--radius);outline:1px solid var(--rule);outline-offset:10px;max-height:max(300px,calc(100svh - 330px))}
 .screen img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 50%}
+.screen .film{position:absolute;border:0;opacity:0;transition:opacity 1.2s var(--ease);pointer-events:none}
+.screen .film.on{opacity:1}
 .screen::before,.screen::after{content:"";position:absolute;left:0;right:0;height:50.5%;background:var(--black);z-index:1;scale:1 0;pointer-events:none}
 .screen::before{top:0;transform-origin:top}.screen::after{bottom:0;transform-origin:bottom}
 .reel-cap{display:flex;justify-content:space-between;gap:12px 24px;flex-wrap:wrap;padding-top:18px;font-size:.9375rem;color:var(--muted)}
@@ -305,6 +307,25 @@ let y0=0;addEventListener('scroll',()=>{if(sh.hidden){y0=scrollY}else if(Math.ab
 const setTop=()=>bar.classList.toggle('scrolled',scrollY>24);setTop();addEventListener('scroll',setTop,{passive:true});
 const dock=document.querySelector('.dock'),heroRow=document.getElementById('heroActions');
 if('IntersectionObserver' in window&&heroRow){new IntersectionObserver(es=>{for(const e of es)dock.classList.toggle('away',e.isIntersecting||e.boundingClientRect.top>0)}).observe(heroRow)}else dock.classList.remove('away');
+
+/* the film itself plays in the screen: muted, looping, no controls; the sharp still stays underneath until it is really playing */
+const screen=document.querySelector('.screen');
+if(screen&&!still&&!(navigator.connection&&navigator.connection.saveData)){
+  const f=document.createElement('iframe');
+  f.className='film';f.title='Little Drummer Boy, playing without sound';f.setAttribute('aria-hidden','true');f.tabIndex=-1;
+  f.allow='autoplay; fullscreen; picture-in-picture';
+  const fit=()=>{const W=screen.clientWidth,H=screen.clientHeight,band=.5625*.744;const vw=Math.max(W,H/band),vh=vw*.5625;const px=matchMedia('(max-width:600px)').matches?.56:.5;f.style.width=vw+'px';f.style.height=vh+'px';f.style.left=((W-vw)*px)+'px';f.style.top=((H-vh)/2)+'px'};
+  fit();addEventListener('resize',fit,{passive:true});
+  const start=()=>{
+    f.src='https://player.vimeo.com/video/505828480?background=1&autoplay=1&loop=1&muted=1&autopause=0&playsinline=1&dnt=1&quality=1080p';
+    screen.appendChild(f);
+    const s=document.createElement('script');s.src='https://player.vimeo.com/api/player.js';
+    s.onload=()=>{try{const pl=new Vimeo.Player(f);pl.on('timeupdate',function once(d){if(d.seconds>.3){f.classList.add('on');pl.off('timeupdate',once)}});
+      new IntersectionObserver(es=>{for(const e of es)e.isIntersecting?pl.play().catch(()=>{}):pl.pause().catch(()=>{})}).observe(screen)}catch(e){}};
+    document.head.appendChild(s);
+  };
+  if(document.readyState==='complete')setTimeout(start,600);else addEventListener('load',()=>setTimeout(start,600));
+}
 document.documentElement.classList.remove('prerise');
 }
 </script>
