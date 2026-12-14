@@ -27,7 +27,7 @@
 </script>
 <style>
 /* website-design-principles · Ministry Strategist · idea: the plumb line, one true vertical the whole page hangs from · look: dark walnut paper, bone ink, oxblood only on the line and the one button, Hanken Grotesk */
-/* devices (premium-devices.md): signature = their real work, shown two ways: the culture map in a window (hero) and the team ledger rebuilt as live type so it stays sharp at any size; supporting = tilt to flat on the hero window, two-voice headings, paper light behind the hero and the close. The plumb line is the brand mark. */
+/* devices (premium-devices.md): signature = their real work, rebuilt as live type so it stays sharp at any size and draws itself in: the culture map (hero) and the team ledger; supporting = tilt to flat on the hero window, two-voice headings, paper light behind the hero and the close. The plumb line is the brand mark. */
 /* Rules adapted from Hallmark (MIT) and unslop by Damir Sokolovsky (CC BY 4.0). */
 :root{
   color-scheme:dark;
@@ -79,7 +79,7 @@ p{margin:0;text-wrap:pretty} a{color:inherit}
 .textlink{color:var(--ink-2);text-underline-offset:4px;text-decoration-color:var(--rule-strong)}
 .textlink:hover{color:var(--ink);text-decoration-color:var(--ink)}
 
-/* hero: words hang from the line; their real culture map in a plain window that fades into the page */
+/* hero: words hang from the line; their culture map rebuilt as live type in a window that tilts flat */
 .hero{position:relative;isolation:isolate;padding-block:clamp(64px,8vw,112px) clamp(64px,8vw,120px)}
 .hero::before{content:"";position:absolute;z-index:-1;inset:-12% -18% -12% 30%;background:radial-gradient(closest-side,#2a211c,rgb(21 17 15 / 0));pointer-events:none}
 .close{position:relative;isolation:isolate;overflow:hidden}
@@ -89,10 +89,44 @@ p{margin:0;text-wrap:pretty} a{color:inherit}
 .bob{position:absolute;left:0;top:-44px;width:13px;height:30px;color:var(--line);transform-origin:6.5px 0}
 .row{display:flex;flex-wrap:wrap;align-items:center;gap:14px 22px}
 .window{margin:0;max-width:1072px;perspective:1400px}
-.window .pane{display:block;border-radius:12px;overflow:hidden;border:1px solid var(--edge);box-shadow:0 40px 80px -40px var(--drop);-webkit-mask-image:linear-gradient(#000 58%,transparent 96%);mask-image:linear-gradient(#000 58%,transparent 96%);transform-origin:50% 100%}
-.window img{width:100%;aspect-ratio:1072/903;object-fit:cover}
-.window figcaption{font-size:.875rem;color:var(--muted);margin-top:-6%;position:relative}
-.crop{display:block}
+.window .pane{display:block;border-radius:12px;overflow:hidden;box-shadow:0 50px 90px -40px var(--drop),0 0 0 1px rgb(0 0 0 / .25);transform-origin:50% 100%}
+.window figcaption{font-size:.875rem;color:var(--muted);margin-top:16px}
+/* the culture map, rebuilt as live type from their sample: sharp at any size, and it draws itself in */
+.map{background:var(--mat);color:#2a231d;padding:clamp(18px,2.2vw,26px);font:13px/1.35 "Source Serif 4",Georgia,serif}
+.map .mh{display:flex;justify-content:space-between;align-items:baseline;gap:12px;padding-bottom:12px;border-bottom:1.5px solid #2a231d}
+.map .mh b{font-weight:600;font-size:1.3rem;letter-spacing:-.01em}.map .mh span{font-style:italic;color:#6b6055}
+.plot{display:grid;grid-template-columns:auto minmax(0,1fr);gap:8px 10px;margin-top:16px}
+.yl{display:grid;grid-template-rows:repeat(6,1fr);font-size:12px;font-weight:600;color:#4d443b;text-align:right}.yl span{align-self:center}
+.field{position:relative;aspect-ratio:4/3.1;display:grid;grid-template:repeat(6,1fr)/repeat(4,1fr);border:1px solid #cdbfae}
+.field>.c{border:.5px solid rgb(42 35 29 / .06)}.c.w{background:#d6dbc9}.c.a{background:#e7dccd}.c.d{background:#e6d0c4}
+.ax{position:absolute;background:#5a5046}.ax.x{left:0;right:0;top:50%;height:1px}.ax.y{top:0;bottom:0;left:50%;width:1px}
+.box{position:absolute;left:25%;right:25%;top:16.667%;bottom:16.667%;border:1.5px solid #3a312a}
+.xl{grid-column:2;display:grid;grid-template-columns:repeat(4,1fr);text-align:center;font-size:12px;font-weight:600;color:#4d443b}
+.pt{position:absolute;left:calc(var(--x) * 1%);top:calc(100% - var(--y) * 1%);width:11px;height:11px;margin:-5.5px 0 0 -5.5px;border-radius:50%;background:#1f3d2c;border:1.5px solid #f1e8dc}
+.pt b{position:absolute;top:50%;left:16px;translate:0 -50%;white-space:nowrap;font-size:11.5px;font-weight:600;color:#2a231d}
+.pt.l b{left:auto;right:16px}
+.pt.flag{box-shadow:0 0 0 2.5px #8a2c24}
+.pt.flag i{position:absolute;top:-11px;right:-11px;width:15px;height:15px;border-radius:50%;background:#8a2c24;color:#f6efe6;font:600 9.5px/15px var(--font);text-align:center;font-style:normal}
+.pt::after{content:attr(data-cell);position:absolute;left:50%;bottom:18px;translate:-50% 4px;white-space:nowrap;padding:4px 8px;border-radius:6px;background:#2a231d;color:#f1e8dc;font:500 11px/1.2 var(--font);opacity:0;pointer-events:none;transition:opacity .2s var(--ease),translate .2s var(--ease)}
+.pt:hover::after{opacity:1;translate:-50% 0}
+.zones{display:flex;flex-wrap:wrap;gap:6px 16px;list-style:none;margin:14px 0 0;padding:0;font-size:12px;color:#5a5046}
+.zones li::before{content:"";display:inline-block;width:9px;height:9px;border-radius:2px;margin-right:6px;vertical-align:-1px}
+.zones .w::before{background:#c7cfb6}.zones .a::before{background:#dccab5}.zones .d::before{background:#dcb9aa}
+@media(prefers-reduced-motion:no-preference){
+  .field>.c{animation:cellin .7s var(--ease) both}
+  .field>.c:nth-child(4n+1){animation-delay:.55s}.field>.c:nth-child(4n+2){animation-delay:.65s}.field>.c:nth-child(4n+3){animation-delay:.75s}.field>.c:nth-child(4n){animation-delay:.85s}
+  .ax.x{animation:drawx 1s 1s var(--ease) both}.ax.y{animation:drawy 1s 1s var(--ease) both}
+  .box{animation:boxin 1.1s 1.3s var(--ease) both}
+  .pt{animation:arrive 1.2s calc(1.5s + var(--d) * .12s) var(--ease) both}
+  .pt b{animation:namein .6s calc(2.3s + var(--d) * .12s) var(--ease) both}
+  .pt.flag{animation:arrive 1.2s calc(1.5s + var(--d) * .12s) var(--ease) both,ring 1.4s 3s ease-out 2}
+}
+@keyframes cellin{from{opacity:0}}
+@keyframes drawx{from{scale:0 1}}@keyframes drawy{from{scale:1 0}}
+@keyframes boxin{from{clip-path:inset(0 100% 0 0)}}
+@keyframes arrive{from{left:50%;top:50%;opacity:0;scale:.3}}
+@keyframes namein{from{opacity:0}}
+@keyframes ring{from{box-shadow:0 0 0 2.5px #8a2c24,0 0 0 2.5px rgb(138 44 36 / .5)}to{box-shadow:0 0 0 2.5px #8a2c24,0 0 0 14px rgb(138 44 36 / 0)}}
 
 section{padding-block:clamp(64px,8vw,112px)}
 .steps{list-style:none;margin:40px 0 0;padding:0;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:28px;position:relative;counter-reset:s}
@@ -215,11 +249,9 @@ html.prerise main>section:not(.hero),html.prerise footer{opacity:0}
   .doc{padding:18px 16px 20px}
   .dist{padding:14px 12px 12px}
   .legend{display:none}
-  .hero .window{margin-left:34px}
-  .window figcaption{margin-top:-4%}
-  /* phones see the plot itself, larger, instead of the whole report page */
-  .hero .crop{display:block;overflow:hidden;aspect-ratio:1.46}
-  .hero .crop img{width:127%;max-width:none;aspect-ratio:auto;margin:-23.5% 0 0 -17.7%}
+  .hero .window{margin-left:0}
+  .map{padding:16px 14px 14px}.map .mh span{display:none}
+  .yl,.xl{font-size:11px}.pt b{font-size:10.5px}.field{aspect-ratio:4/3.6}
   .dock{display:flex;position:fixed;z-index:30;left:0;right:0;bottom:var(--bot);margin-inline:auto;width:min(calc(100% - 2 * var(--gutter)),460px);border-radius:10px;padding:7px;gap:7px;background:var(--glass);-webkit-backdrop-filter:blur(20px) saturate(140%);backdrop-filter:blur(20px) saturate(140%);border:1px solid var(--edge);box-shadow:0 14px 34px -16px var(--drop)}
   .dock{transition:opacity .25s var(--ease),translate .25s var(--ease)}
   .dock.away{opacity:0;translate:0 calc(100% + 24px);pointer-events:none}
@@ -267,7 +299,15 @@ html.prerise main>section:not(.hero),html.prerise footer{opacity:0}
         </div>
       </div>
       <figure class="window">
-        <span class="pane crop"><img src="https://ministrystrategist.com/samples/culture-map.webp" width="1072" height="903" alt="A sample culture map plotting six fictional staff members by cultural alignment and contribution." fetchpriority="high"></span>
+        <div class="pane map" role="img" aria-label="A sample culture map: six fictional staff plotted by competency and cultural alignment, one marked with a red character flag.">
+          <div class="mh" aria-hidden="true"><b>Culture map</b><span>Competency &times; cultural alignment</span></div>
+          <div class="plot" aria-hidden="true">
+            <div class="yl"><span>Resonant</span><span>Aligned</span><span>Compatible</span><span>Misaligned</span><span>Strained</span><span>Intolerable</span></div>
+            <div class="field"><i class="c d"></i><i class="c a"></i><i class="c a"></i><i class="c w"></i><i class="c d"></i><i class="c w"></i><i class="c w"></i><i class="c w"></i><i class="c d"></i><i class="c w"></i><i class="c w"></i><i class="c w"></i><i class="c d"></i><i class="c w"></i><i class="c w"></i><i class="c w"></i><i class="c d"></i><i class="c a"></i><i class="c a"></i><i class="c a"></i><i class="c d"></i><i class="c d"></i><i class="c d"></i><i class="c d"></i><i class="ax x"></i><i class="ax y"></i><i class="box"></i><span class="pt l" style="--x:76.7;--y:85.3;--d:0" data-cell="Resonant catalyst"><b>Jordan Ellis</b></span><span class="pt " style="--x:45;--y:80.2;--d:1" data-cell="Aligned underperformer"><b>Sam Lee</b></span><span class="pt l" style="--x:79.5;--y:75;--d:2" data-cell="Aligned catalyst"><b>Morgan Taylor</b></span><span class="pt " style="--x:66.8;--y:68.3;--d:3" data-cell="Aligned contributor"><b>Drew Kim</b></span><span class="pt " style="--x:45;--y:42.7;--d:4" data-cell="Misaligned underperformer"><b>Casey Brooks</b></span><span class="pt l flag" style="--x:79.5;--y:29.4;--d:5" data-cell="Strained catalyst, red ring: character flag"><b>Alex Rivera</b><i>4</i></span></div>
+            <div class="xl"><span>Liability</span><span>Underperformer</span><span>Contributor</span><span>Catalyst</span></div>
+          </div>
+          <ul class="zones" aria-hidden="true"><li class="w">Workable zone</li><li class="a">Attention needed</li><li class="d">Decision required</li></ul>
+        </div>
         <figcaption>Culture map, shown with fictional staff</figcaption>
       </figure>
     </div>
