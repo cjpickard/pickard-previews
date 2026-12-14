@@ -170,10 +170,15 @@ section{padding-block:clamp(72px,9vw,128px)}
 .vc-on .vc-side .vc-nav{display:flex}
 .vc-on .vc-rail{display:block;position:relative;width:2px;flex:none;background:var(--rule);border-radius:2px}
 .vc-on .vc-rail span{position:absolute;left:0;top:0;width:100%;height:0;background:var(--ink);border-radius:2px}
-.vc-on .vc-stage{position:relative;height:100%;-webkit-mask-image:linear-gradient(transparent,#000 14%,#000 86%,transparent);mask-image:linear-gradient(transparent,#000 14%,#000 86%,transparent);perspective:1600px}
+.vc-on .vc-stage{position:relative;height:100%;-webkit-mask-image:linear-gradient(transparent,#000 14%,#000 86%,transparent);mask-image:linear-gradient(transparent,#000 14%,#000 86%,transparent)}
 .vc-on .vc-list{display:block;height:100%}
 .vc-on .vc-item{position:absolute;left:0;right:0;top:50%;will-change:transform,opacity;transform-origin:50% 50%}
-.vc-on .vc-card .cap{opacity:var(--cap,1)}
+.vc-on .music{padding-top:0}
+.vc-on .vc-card{position:relative}
+.vc-on .vc-card .pic::after{content:"";position:absolute;inset:0;background:var(--night);opacity:var(--dim,0);pointer-events:none}
+.vc-on .vc-card .cap{position:absolute;left:0;right:0;bottom:0;padding:clamp(18px,2.4vw,30px) clamp(20px,2.6vw,32px);color:#fff;opacity:var(--cap,1);border-radius:0 0 6px 6px;background:linear-gradient(transparent,rgb(8 11 10 / .62));pointer-events:none}
+.vc-on .vc-card .cap .n{color:rgb(255 255 255 / .72)}
+.vc-on .vc-card .pip{left:auto;right:clamp(18px,2.4vw,30px);bottom:clamp(18px,2.4vw,30px);z-index:1}
 .vc-on .vc-count{display:block;position:absolute;right:0;bottom:7%;margin:0;font-size:.875rem;color:var(--muted);font-variant-numeric:tabular-nums}
 .vc-on .vc-count span{color:var(--ink);font-weight:600}
 
@@ -456,12 +461,13 @@ const jump=k=>{const top=vc.getBoundingClientRect().top+scrollY+((k+lead)/span)*
 if(on){document.documentElement.classList.add('vc-on');
   let cur=hold(raw()),lastT=0;
   const frame=t=>{const dt=Math.min(t-(lastT||t),64);lastT=t;const p=hold(raw());cur+=(p-cur)*Math.min(1,dt*.011);if(Math.abs(p-cur)<.0005)cur=p;
-    const h=items[0].offsetHeight,gap=h*.64;
+    const h=items[0].offsetHeight,gap=h*.74;
     items.forEach((el,i)=>{const d=i-cur,a=Math.abs(d),c=Math.min(a,2.4);
-      el.style.transform=`translate3d(0,calc(-50% + ${(d*gap - Math.sign(d)*Math.max(0,a-1)*h*.16).toFixed(1)}px),0) rotateX(${(-Math.max(-2,Math.min(2,d))*7).toFixed(2)}deg) scale(${(1-c*.13).toFixed(3)})`;
-      el.style.opacity=(a<1?1-a*.42:Math.max(0,.58-(a-1)*.5)).toFixed(3);
+      el.style.transform=`translate3d(0,calc(-50% + ${(d*gap - Math.sign(d)*Math.max(0,a-1)*h*.2).toFixed(1)}px),0) scale(${(1-c*.12).toFixed(3)})`;
+      el.style.opacity=(a<1.4?1:Math.max(0,1-(a-1.4)*1.1)).toFixed(3);
       el.style.zIndex=String(20-Math.round(a*4));
-      el.style.setProperty('--cap',Math.max(0,1-a*1.6).toFixed(3));
+      el.style.setProperty('--dim',(Math.min(a,1.4)*.42).toFixed(3));
+      el.style.setProperty('--cap',Math.max(0,1-a*1.8).toFixed(3));
       el.style.pointerEvents=a>1.6?'none':''});
     fill.style.height=(cur/(N-1)*100).toFixed(2)+'%';
     setActive(Math.round(cur));requestAnimationFrame(frame)};
