@@ -179,8 +179,6 @@ section{padding-block:clamp(72px,9vw,128px)}
 .vc-on .vc-card .cap{position:absolute;left:0;right:0;bottom:0;padding:clamp(18px,2.4vw,30px) clamp(20px,2.6vw,32px);color:#fff;opacity:var(--cap,1);border-radius:0 0 6px 6px;background:linear-gradient(transparent,rgb(8 11 10 / .62));pointer-events:none}
 .vc-on .vc-card .cap .n{color:rgb(255 255 255 / .72)}
 .vc-on .vc-card .pip{left:auto;right:clamp(18px,2.4vw,30px);bottom:clamp(18px,2.4vw,30px);z-index:1}
-.vc-on .vc-count{display:block;position:absolute;right:0;bottom:7%;margin:0;font-size:.875rem;color:var(--muted);font-variant-numeric:tabular-nums}
-.vc-on .vc-count span{color:var(--ink);font-weight:600}
 
 /* the player opens over the night */
 .viewer{width:min(1180px,calc(100% - 2 * var(--gutter)));max-width:none;max-height:none;padding:0;border:0;background:transparent;color:var(--on-night);overflow:visible}
@@ -285,7 +283,6 @@ html.prerise main>section:not(.hero):not(.music),html.prerise footer{opacity:0}
   .vc-on .vc-index button{justify-content:center;width:38px;height:38px;padding:0;border-radius:50%;align-items:center}
   .vc-on .vc-index button[aria-current=true]{translate:none;background:var(--ink);color:var(--paper)}
   .vc-on .vc-stage{flex:1;min-height:0}
-  .vc-on .vc-count{bottom:4%}
   .vc-card .pip{width:48px;height:48px;left:14px;bottom:14px}
   .pair{grid-template-columns:minmax(0,1fr)}
   .pair figure{max-width:300px}
@@ -450,8 +447,8 @@ su.addEventListener('submit',e=>{e.preventDefault();const d=ph.value.replace(/\D
 const vc=document.getElementById('vc'),list=document.getElementById('vcList'),items=[...list.children],N=items.length,cards=items.map(i=>i.querySelector('button'));
 const idx=[...document.querySelectorAll('#vcIndex button')],now=document.getElementById('vcNow'),fill=document.getElementById('vcFill'),viewer=document.getElementById('viewer'),vScreen=document.getElementById('viewerScreen'),vTitle=document.getElementById('viewerTitle');
 if(innerWidth>700)for(const b of cards){const img=b.querySelector('img'),hq=img.src;img.onload=()=>{if(img.naturalWidth<=120){img.onload=null;img.src=hq}};img.src='https://i.ytimg.com/vi/'+b.dataset.id+'/maxresdefault.jpg'}
-const on=!still;let active=0;
-const setActive=k=>{if(k===active&&now.textContent)return;active=k;now.textContent=String(k+1).padStart(2,'0');
+const on=!still;let active=-1;
+const setActive=k=>{if(k===active)return;active=k;now.textContent=String(k+1).padStart(2,'0');
   idx.forEach((b,i)=>b.setAttribute('aria-current',i===k));if(on)cards.forEach((b,i)=>b.tabIndex=i===k?0:-1)};
 const lead=.3,span=N-1+2*lead;
 const range=()=>vc.offsetHeight-innerHeight;
