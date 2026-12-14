@@ -473,7 +473,7 @@ const turnTo=s=>{
   if(still){flip.classList.toggle('b',s===1);shown=s;nowS.textContent=sideName(s);return}
   busy=true;player.classList.add('turning');pcol.classList.add('turning');
   nowS.textContent=s?'Turning over to side B':'Back to side A';
-  arm.style.rotate='100deg'; /* parked beside the record, off the vinyl */
+  arm.style.rotate='88deg'; /* parked beside the record, off the vinyl */
   const from=shown?180:0,to=s?180:0;
   setTimeout(()=>{
     const a=flip.animate([
