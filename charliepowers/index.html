@@ -69,6 +69,7 @@ p{margin:0;text-wrap:pretty} a{color:inherit} button{font:inherit;color:inherit}
 .top.scrolled .in{height:calc(var(--bar-h) - 10px)}
 .mark{display:inline-flex;align-items:center;gap:12px;text-decoration:none;font-family:var(--display);font-weight:700;letter-spacing:-.03em;font-size:1.2rem;white-space:nowrap;transform-origin:left center;transition:scale .25s var(--ease)}
 .top.scrolled .mark{scale:.94}
+.mark .logo{height:54px;width:auto;flex:none}
 .top nav{display:flex;gap:2px;margin-left:auto;font-size:.9375rem}
 .top nav a{padding:8px 12px;text-decoration:none;color:var(--on-night-2);border-bottom:1px solid transparent;transition:color .2s}
 .top nav a:hover,.top nav a[aria-current=true]{color:var(--on-night);border-bottom-color:var(--rule-night)}
@@ -87,12 +88,12 @@ p{margin:0;text-wrap:pretty} a{color:inherit} button{font:inherit;color:inherit}
 .join .textlink{color:var(--on-night-2);text-decoration-color:var(--rule-night)}
 .join .textlink:hover{color:var(--on-night);text-decoration-color:var(--on-night)}
 
-/* hero: night in the redwoods, feathered into the mist below. Logo, sign-up, cover, listen. */
+/* hero: night in the redwoods, feathered into the mist below. Logo, sign-up and listen on the left, the cover on the right; stacked on phones. */
 .hero{position:relative;isolation:isolate;color:var(--on-night);padding-block:clamp(40px,5vw,72px) clamp(150px,16vw,220px)}
 .hero::before{content:"";position:absolute;inset:-80px 0 0;z-index:-3;background:radial-gradient(90% 60% at 50% 62%,var(--night-2),var(--night) 64%);-webkit-mask-image:linear-gradient(#000 calc(100% - 110px),transparent);mask-image:linear-gradient(#000 calc(100% - 110px),transparent)}
 .hero::after{content:"";position:absolute;inset:-80px 0 0;z-index:-1;pointer-events:none;background:var(--grain);opacity:.06;mix-blend-mode:overlay;-webkit-mask-image:linear-gradient(#000 40%,transparent 92%);mask-image:linear-gradient(#000 40%,transparent 92%)}
 .hero .stack{display:flex;flex-direction:column;align-items:center;text-align:center;gap:clamp(30px,3.4vw,46px)}
-.sigil{display:block;height:clamp(200px,20vw,290px);width:auto;filter:drop-shadow(0 0 30px rgb(var(--glow) / .3))}
+.sigil{display:block;height:clamp(200px,19vw,290px);width:auto;filter:drop-shadow(0 0 30px rgb(var(--glow) / .3))}
 
 /* the text sign-up: one glass pill on the night */
 .signup{width:min(100%,560px);display:flex;flex-direction:column;align-items:center;gap:14px;position:relative;z-index:2}
@@ -111,6 +112,15 @@ p{margin:0;text-wrap:pretty} a{color:inherit} button{font:inherit;color:inherit}
 .signup-done:empty{display:none}
 .actions{display:flex;justify-content:center}
 .btn.big{min-height:58px;padding:0 36px;font-size:1.0625rem}
+
+@media(min-width:901px){
+  .hero .stack{display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr);grid-template-rows:1fr auto auto auto 1fr;grid-template-areas:". cover" "logo cover" "signup cover" "listen cover" ". cover";column-gap:clamp(48px,7vw,120px);row-gap:clamp(26px,2.6vw,36px);align-items:start;justify-items:start;text-align:left}
+  .hero .sigil{grid-area:logo}
+  .hero .signup{grid-area:signup;align-items:flex-start;width:min(100%,500px)}
+  .hero .signup-note{max-width:46ch}
+  .hero .actions{grid-area:listen;justify-content:flex-start}
+  .hero .cover{grid-area:cover;align-self:center;justify-self:end;max-width:560px}
+}
 
 /* the cover, and the light that leaves it */
 .cover{position:relative;margin:0;width:100%;max-width:440px}
@@ -262,6 +272,7 @@ html.prerise main>section:not(.hero):not(.music),html.prerise footer{opacity:0}
 @media(max-width:900px){
   :root{--bar-h:64px}
   .sigil{height:clamp(176px,48vw,220px)}
+  .mark .logo{height:46px}
   .field{padding-left:16px}
   .field button{padding:0 18px}
   .top nav,.top .btn{display:none}
@@ -302,7 +313,7 @@ html.prerise main>section:not(.hero):not(.music),html.prerise footer{opacity:0}
 <div class="banner">Preview by Pickard Sites · not yet live</div>
 <header class="top">
   <div class="wrap in">
-    <a class="mark" href="#" aria-label="Charlie Powers, back to top">Charlie Powers</a>
+    <a class="mark" href="#" aria-label="Charlie Powers, back to top"><img class="logo" src="logo.png" width="194" height="280" alt=""><span>Charlie Powers</span></a>
     <nav aria-label="Main">
       <a href="#music" data-s="music">Music</a>
       <a href="#about" data-s="about">About</a>
@@ -338,7 +349,7 @@ html.prerise main>section:not(.hero):not(.music),html.prerise footer{opacity:0}
       <figure class="cover">
         <div class="light" aria-hidden="true"><span class="halo"></span><span class="wing l"></span><span class="wing r"></span><span class="core"></span></div>
         <div class="art">
-          <img src="https://charliepowers.net/_assets/15F893FF-AAB8-4891-8ED1-BF6959BB39AB?fit=clip&amp;q=78&amp;w=1000&amp;auto=compress,format" srcset="https://charliepowers.net/_assets/15F893FF-AAB8-4891-8ED1-BF6959BB39AB?fit=clip&amp;q=78&amp;w=600&amp;auto=compress,format 600w, https://charliepowers.net/_assets/15F893FF-AAB8-4891-8ED1-BF6959BB39AB?fit=clip&amp;q=78&amp;w=1000&amp;auto=compress,format 1000w, https://charliepowers.net/_assets/15F893FF-AAB8-4891-8ED1-BF6959BB39AB?fit=clip&amp;q=78&amp;w=1400&amp;auto=compress,format 1400w" sizes="(max-width:900px) 84vw, 440px" width="1400" height="1400" alt="The 1 delicate 0 cover: Charlie stands in a redwood forest as a bird of white light flies above his head." fetchpriority="high">
+          <img src="https://charliepowers.net/_assets/15F893FF-AAB8-4891-8ED1-BF6959BB39AB?fit=clip&amp;q=78&amp;w=1000&amp;auto=compress,format" srcset="https://charliepowers.net/_assets/15F893FF-AAB8-4891-8ED1-BF6959BB39AB?fit=clip&amp;q=78&amp;w=600&amp;auto=compress,format 600w, https://charliepowers.net/_assets/15F893FF-AAB8-4891-8ED1-BF6959BB39AB?fit=clip&amp;q=78&amp;w=1000&amp;auto=compress,format 1000w, https://charliepowers.net/_assets/15F893FF-AAB8-4891-8ED1-BF6959BB39AB?fit=clip&amp;q=78&amp;w=1400&amp;auto=compress,format 1400w" sizes="(max-width:900px) 84vw, 560px" width="1400" height="1400" alt="The 1 delicate 0 cover: Charlie stands in a redwood forest as a bird of white light flies above his head." fetchpriority="high">
         </div>
         <span class="flare" aria-hidden="true"></span>
         <figcaption>1 delicate 0, 2026</figcaption>
