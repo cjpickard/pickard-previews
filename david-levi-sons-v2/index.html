@@ -39,7 +39,7 @@
   --ivory:#f3efe6; --ivory-ink:#232c28; --ivory-ink-2:#3d4741; --ivory-muted:#5d665f; --ivory-rule:rgb(35 44 40 / .14);
   --accent:#d8c69f; --accent-ink:#15201c; --gold-line:#c4a771; --focus:#d8c69f;
   --glass:rgb(21 32 28 / .5); --glass-firm:rgb(21 32 28 / .72); --glass-solid:rgb(21 32 28 / .96);
-  --edge:rgb(239 233 220 / .14); --sheen:rgb(239 233 220 / .08); --drop:rgb(6 10 8 / .6);
+  --edge:rgb(239 233 220 / .14); --edge-pane:rgb(239 233 220 / .26); --sheen-pane:rgb(255 255 255 / .22); --glass-pane:rgb(21 32 28 / .34); --sheen:rgb(239 233 220 / .08); --drop:rgb(6 10 8 / .6);
   --badge-bg:#f3efe6; --btn-rim:rgb(255 255 255 / .45); --btn-drop:rgb(4 8 6 / .9); --ivory-rule-strong:rgb(35 44 40 / .32);
   --font-display:"Bodoni Moda",Didot,"Bodoni 72",Georgia,serif;
   --font-body:"Albert Sans",system-ui,-apple-system,sans-serif;
@@ -112,12 +112,12 @@ figcaption,.cap{font-size:.875rem;color:var(--muted);margin-top:12px}
 .actions{display:flex;flex-wrap:wrap;align-items:center;gap:14px 26px;margin-top:6px}
 .trust{font-size:.9375rem;color:var(--muted);border-top:1px solid var(--rule);padding-top:18px;margin-top:8px;max-width:40ch}
 .trust b{font-weight:500;color:var(--ink)}
-.held{justify-self:end;width:min(100%,480px)}
-.held .ph{position:relative;overflow:hidden;border-radius:var(--radius);aspect-ratio:4/5;max-height:600px;outline:1px solid var(--rule-strong);outline-offset:8px}
-.held img{width:100%;height:100%;object-fit:cover;object-position:51% 50%}
-.loupe{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;overflow:visible}
-.loupe circle,.loupe line{fill:none;stroke:var(--gold-line);stroke-width:1.25;vector-effect:non-scaling-stroke}
-
+.held{justify-self:end;width:min(100%,460px);margin:0}
+.tile{position:relative;isolation:isolate;overflow:hidden;border-radius:var(--radius);aspect-ratio:4/5;display:grid;place-items:center;perspective:900px;outline:1px solid var(--rule-strong);outline-offset:8px}
+.tile>.bg{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 50%;z-index:-1;scale:1.06}
+.tile .pane{width:62%;padding:10px 10px 14px;border-radius:12px;--glass:var(--glass-pane);border-color:var(--edge-pane);box-shadow:0 22px 44px -22px var(--drop),inset 0 1px 0 var(--sheen-pane)}
+.tile .pane img{width:100%;aspect-ratio:4/5;object-fit:cover;object-position:51% 55%;border-radius:7px}
+.tile .pane p{font-size:.8125rem;color:var(--ink-2);margin-top:10px;padding-inline:2px}
 /* the signature: New in the case — title stays put, the pieces slide past */
 .case{background:var(--paper-2)}
 .case .wrap{display:grid;grid-template-columns:minmax(0,.62fr) minmax(0,1.38fr);gap:clamp(28px,4vw,56px);align-items:start}
@@ -184,16 +184,17 @@ footer .fine{grid-column:1/-1;border-top:1px solid var(--rule);padding-top:20px;
 .rise.shown .st{opacity:1;translate:0 0}
 html.prerise main>section:not(.hero),html.prerise footer{opacity:0}
 @media(prefers-reduced-motion:no-preference){
-  .held img{animation:settle 2.4s var(--ease) both}
+  .tile>.bg{animation:settlebg 2.8s var(--ease) both}
   .copy>*{animation:lift .9s var(--ease) both}
   .copy>:nth-child(2){animation-delay:.12s}.copy>:nth-child(3){animation-delay:.24s}.copy>:nth-child(4){animation-delay:.36s}
-  .loupe circle{stroke-dasharray:1 1;stroke-dashoffset:1;transition:stroke-dashoffset 1.6s var(--ease) .2s}
-  .loupe line{stroke-dasharray:1 1;stroke-dashoffset:1;transition:stroke-dashoffset .6s var(--ease) 1.6s}
-  .loupe.go circle,.loupe.go line{stroke-dashoffset:0}
+  .tile .pane{opacity:0;transform:rotateX(16deg) rotateY(-12deg) translateY(22px);transform-origin:50% 80%;transition:opacity .9s var(--ease) .25s,transform 1.2s var(--ease) .25s}
+  .tile.go .pane{opacity:1;transform:none}
+  .tile .pane img{transition:scale 1.6s var(--ease) .4s;scale:1.08}
+  .tile.go .pane img{scale:1}
   .set li .in{opacity:0;translate:0 14px;transition:opacity .7s var(--ease),translate .8s var(--ease);transition-delay:calc(var(--i,0) * 90ms)}
   .set.go li .in{opacity:1;translate:0 0}
 }
-@keyframes settle{from{scale:1.06}to{scale:1}}
+@keyframes settlebg{from{scale:1.16}to{scale:1.06}}
 @keyframes lift{from{opacity:0;translate:0 16px}}
 @media(prefers-reduced-motion:reduce){
   html{scroll-behavior:auto}
@@ -209,8 +210,9 @@ html.prerise main>section:not(.hero),html.prerise footer{opacity:0}
   .hero{background:radial-gradient(closest-side at 50% 72%,var(--paper-lit),var(--paper))}
   .hero .wrap{grid-template-columns:minmax(0,1fr);gap:40px}
   .copy{gap:18px}
-  .held{justify-self:center;width:min(100%,400px)}
-  .held .ph{outline-offset:6px}
+  .held{justify-self:center;width:min(100%,380px)}
+  .tile{outline-offset:6px}
+  .tile .pane{width:66%}
   .case .wrap{grid-template-columns:minmax(0,1fr);gap:28px}
   .case .title{position:static}
   .ctl{display:none}
@@ -266,11 +268,13 @@ html.prerise main>section:not(.hero),html.prerise footer{opacity:0}
         <p class="trust"><b>4.9 on Yelp</b> from 1,225 reviews, read December 2026.</p>
       </div>
       <figure class="held">
-        <div class="ph">
-          <img src="https://davidleviandsonsjewelers.com/img/ring-box.jpg" width="1170" height="600" alt="A hand holding out an engagement ring in an open red box" fetchpriority="high">
-          <svg class="loupe" id="loupe" viewBox="0 0 480 600" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><circle cx="252" cy="318" r="96" pathLength="1" transform="rotate(-120 252 318)"/><line x1="320" y1="386" x2="372" y2="438" pathLength="1"/></svg>
+        <div class="tile" id="tile">
+          <img class="bg" src="https://davidleviandsonsjewelers.com/img/ring-box.jpg" width="1170" height="600" alt="" aria-hidden="true" fetchpriority="high">
+          <div class="pane glass">
+            <img src="https://davidleviandsonsjewelers.com/img/ring-box.jpg" width="1170" height="600" alt="A hand holding out an engagement ring in an open red box">
+            <p>An engagement ring from the case.</p>
+          </div>
         </div>
-        <figcaption>An engagement ring from the case.</figcaption>
       </figure>
     </div>
   </section>
@@ -391,7 +395,7 @@ document.documentElement.classList.remove('prerise');
 
 /* sequences start on the element itself, once */
 const once=(el,cls,th)=>{if(!el)return;if(still||!('IntersectionObserver' in window)){el.classList.add(cls);return}const o=new IntersectionObserver(es=>{for(const e of es)if(e.isIntersecting){el.classList.add(cls);o.disconnect()}},{threshold:th});o.observe(el)};
-once(document.getElementById('loupe'),'go',.6);
+once(document.getElementById('tile'),'go',.5);
 const set=document.getElementById('set');
 once(set,'go',.35);
 
