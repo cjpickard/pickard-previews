@@ -118,22 +118,24 @@ figcaption,.cap{font-size:.875rem;color:var(--muted);margin-top:12px}
 .tile .pane{width:62%;padding:10px 10px 14px;border-radius:12px;--glass:var(--glass-pane);border-color:var(--edge-pane);box-shadow:0 22px 44px -22px var(--drop),inset 0 1px 0 var(--sheen-pane)}
 .tile .pane img{width:100%;aspect-ratio:4/5;object-fit:cover;object-position:51% 55%;border-radius:7px}
 .tile .pane p{font-size:.8125rem;color:var(--ink-2);margin-top:10px;padding-inline:2px}
-/* the signature: New in the case — title stays put, the pieces slide past */
-.case{background:var(--paper-2)}
-.case .wrap{display:grid;grid-template-columns:minmax(0,.62fr) minmax(0,1.38fr);gap:clamp(28px,4vw,56px);align-items:start}
-.case .title{position:sticky;top:calc(var(--banner) + var(--top) + var(--bar-h) + 40px);display:flex;flex-direction:column;gap:18px}
-.case .title p{color:var(--ink-2);max-width:28ch}
-.ctl{display:flex;align-items:center;gap:10px;margin-top:8px}
-.ctl button{width:44px;height:44px;border:1px solid var(--rule-strong);border-radius:var(--radius-s);background:none;cursor:pointer;display:grid;place-items:center}
+/* the signature: New in the case, one calm row of what's on the counter */
+.case{background:var(--paper-2);padding-block:clamp(64px,8vw,112px)}
+.case .head{display:flex;align-items:end;justify-content:space-between;gap:24px 40px;flex-wrap:wrap}
+.case .head p{color:var(--ink-2);margin-top:12px}
+.ctl{display:flex;align-items:center;gap:8px}
+.ctl .tlink{margin-right:14px;font-size:.9375rem}
+.ctl button{width:44px;height:44px;border:1px solid var(--rule-strong);border-radius:50%;background:none;cursor:pointer;display:grid;place-items:center;transition:border-color .2s var(--ease),opacity .2s var(--ease)}
 .ctl button:hover{border-color:var(--ink)}
+.ctl button:disabled{opacity:.35;cursor:default}
 .ctl svg{width:16px;height:16px;stroke:currentColor;fill:none;stroke-width:1.5}
-.ctl .count{font-size:.875rem;color:var(--muted);font-variant-numeric:tabular-nums;min-width:4.5ch}
-.set{display:flex;gap:20px;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none;margin-right:calc(-1 * max(var(--gutter),(100vw - var(--container)) / 2 + var(--gutter)));padding-right:var(--gutter);list-style:none;padding-left:0;margin-block:0}
+.rail{margin-top:40px;padding-left:max(var(--gutter),(100vw - var(--container)) / 2 + var(--gutter));-webkit-mask-image:linear-gradient(90deg,#000 0,#000 calc(100% - 140px),rgb(0 0 0 / .6) calc(100% - 70px),transparent);mask-image:linear-gradient(90deg,#000 0,#000 calc(100% - 140px),rgb(0 0 0 / .6) calc(100% - 70px),transparent)}
+.set{display:flex;gap:24px;overflow-x:auto;scroll-snap-type:x mandatory;scroll-padding-left:0;scrollbar-width:none;list-style:none;margin:0;padding:0 160px 4px 0;cursor:grab}
+.set.drag{cursor:grabbing;scroll-snap-type:none}
+.set.drag *{pointer-events:none}
 .set::-webkit-scrollbar{display:none}
-.set li{flex:0 0 200px;scroll-snap-align:start;transition:opacity .5s var(--ease)}
-.set li.veil{opacity:.45}
-.set img{width:200px;aspect-ratio:240/427;object-fit:cover;border-radius:var(--radius-s)}
-.set h3{font-family:var(--font-body);font-size:.9375rem;font-weight:500;letter-spacing:0;margin-top:14px;line-height:1.35}
+.set li{flex:0 0 240px;scroll-snap-align:start}
+.set img{width:240px;aspect-ratio:240/427;object-fit:cover;border-radius:var(--radius-s);-webkit-user-drag:none;user-select:none}
+.set h3{font-family:var(--font-body);font-size:.9375rem;font-weight:500;letter-spacing:0;margin-top:14px;line-height:1.35;white-space:nowrap}
 .set p{font-size:.875rem;color:var(--muted);margin-top:2px}
 
 /* what they do: one photo beside a ruled index */
@@ -213,13 +215,12 @@ html.prerise main>section:not(.hero),html.prerise footer{opacity:0}
   .held{justify-self:center;width:min(100%,380px)}
   .tile{outline-offset:6px}
   .tile .pane{width:66%}
-  .case .wrap{grid-template-columns:minmax(0,1fr);gap:28px}
-  .case .title{position:static}
-  .ctl{display:none}
-  .set{margin-inline:calc(-1 * var(--gutter));padding-inline:var(--gutter);scroll-padding-inline:var(--gutter);gap:14px}
+  .ctl button{display:none}
+  .rail{margin-top:28px;padding-left:0;-webkit-mask-image:none;mask-image:none}
+  .set{padding-inline:var(--gutter);scroll-padding-inline:var(--gutter);gap:14px;cursor:auto}
   .set li{flex-basis:46%}
   .set img{width:100%}
-  .set li.veil{opacity:1}
+  .set h3{white-space:normal}
   .what .grid{grid-template-columns:minmax(0,1fr);margin-top:32px;gap:28px}
   .stores .places{grid-template-columns:minmax(0,1fr);gap:56px;margin-top:32px}
   footer .wrap{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}
@@ -280,23 +281,21 @@ html.prerise main>section:not(.hero),html.prerise footer{opacity:0}
   </section>
 
   <section id="case" class="case">
-    <div class="wrap">
-      <div class="title st" style="--i:0">
-        <h2>New in the case</h2>
-        <p>Shot over our own counter. Ask about anything you see.</p>
-        <a class="tlink" href="https://www.instagram.com/davidleviandsonsjewelers/">See more on Instagram</a>
-        <div class="ctl"><button type="button" id="prev" aria-label="Previous pieces"><svg viewBox="0 0 16 16"><path d="M10 3 5 8l5 5"/></svg></button><button type="button" id="next" aria-label="Next pieces"><svg viewBox="0 0 16 16"><path d="m6 3 5 5-5 5"/></svg></button><span class="count" id="count" aria-live="polite">1 of 9</span></div>
-      </div>
-      <ul class="set st" style="--i:1" id="set" aria-label="Pieces recently in the case">
-        <li style="--i:0"><div class="in"><img src="https://davidleviandsonsjewelers.com/img/ig/pear-855.jpg" width="240" height="427" alt="A pear diamond ring held over the counter" loading="lazy"><h3>8.55 carat pear diamond ring</h3><p>18k white gold. Sold</p></div></li>
-        <li style="--i:1"><div class="in"><img src="https://davidleviandsonsjewelers.com/img/ig/emerald-ring.jpg" width="240" height="427" alt="An emerald cut diamond solitaire held between two fingers" loading="lazy"><h3>Emerald cut diamond solitaire</h3><p>Custom engagement ring</p></div></li>
-        <li style="--i:2"><div class="in"><img src="https://davidleviandsonsjewelers.com/img/ig/tennis-bracelet.jpg" width="240" height="427" alt="A yellow gold diamond tennis bracelet held up over the counter" loading="lazy"><h3>Yellow gold tennis bracelet</h3><p>5.61 carats total</p></div></li>
-        <li style="--i:3"><div class="in"><img src="https://davidleviandsonsjewelers.com/img/ig/sapphire-earrings.jpg" width="240" height="427" alt="A pair of sapphire and diamond drop earrings" loading="lazy"><h3>Sapphire and diamond drops</h3><p>White gold</p></div></li>
-        <li style="--i:4"><div class="in"><img src="https://davidleviandsonsjewelers.com/img/ig/cartier.jpg" width="240" height="427" alt="Two Cartier watches held side by side" loading="lazy"><h3>Cartier, for the holidays</h3><p>Timepieces</p></div></li>
-        <li style="--i:5"><div class="in"><img src="https://davidleviandsonsjewelers.com/img/ig/radiant-ring.jpg" width="240" height="427" alt="A radiant cut diamond ring on a hand" loading="lazy"><h3>Radiant cut diamond ring</h3><p>1.52 carats</p></div></li>
-        <li style="--i:6"><div class="in"><img src="https://davidleviandsonsjewelers.com/img/ig/heart-studs.jpg" width="240" height="427" alt="Heart shaped diamond stud earrings held between two fingers" loading="lazy"><h3>Heart shape diamond studs</h3><p>2.08 carats total</p></div></li>
-        <li style="--i:7"><div class="in"><img src="https://davidleviandsonsjewelers.com/img/ig/three-row-band.jpg" width="240" height="427" alt="A three row diamond band on a hand" loading="lazy"><h3>Three row diamond band</h3><p>3.51 carats total</p></div></li>
-        <li style="--i:8"><div class="in"><img src="https://davidleviandsonsjewelers.com/img/ig/garnet-bracelets.jpg" width="240" height="427" alt="Garnet line bracelets on a wrist" loading="lazy"><h3>Garnet line bracelets</h3><p>White gold</p></div></li>
+    <div class="wrap head st" style="--i:0">
+      <div><h2>New in the case</h2><p>Shot over our own counter. Ask about anything you see.</p></div>
+      <div class="ctl"><a class="tlink" href="https://www.instagram.com/davidleviandsonsjewelers/">More on Instagram</a><button type="button" id="prev" aria-label="Previous pieces" disabled><svg viewBox="0 0 16 16"><path d="M10 3 5 8l5 5"/></svg></button><button type="button" id="next" aria-label="Next pieces"><svg viewBox="0 0 16 16"><path d="m6 3 5 5-5 5"/></svg></button></div>
+    </div>
+    <div class="rail st" style="--i:1">
+      <ul class="set" id="set" aria-label="Pieces recently in the case">
+          <li style="--i:0"><div class="in"><img src="https://davidleviandsonsjewelers.com/img/ig/pear-855.jpg" width="240" height="427" alt="A pear diamond ring held over the counter" loading="lazy"><h3>Pear diamond ring</h3><p>8.55 carats, 18k white gold. Sold</p></div></li>
+          <li style="--i:1"><div class="in"><img src="https://davidleviandsonsjewelers.com/img/ig/emerald-ring.jpg" width="240" height="427" alt="An emerald cut diamond solitaire held between two fingers" loading="lazy"><h3>Emerald cut solitaire</h3><p>Custom engagement ring</p></div></li>
+          <li style="--i:2"><div class="in"><img src="https://davidleviandsonsjewelers.com/img/ig/tennis-bracelet.jpg" width="240" height="427" alt="A yellow gold diamond tennis bracelet held over the counter" loading="lazy"><h3>Tennis bracelet</h3><p>Yellow gold, 5.61 carats total</p></div></li>
+          <li style="--i:3"><div class="in"><img src="https://davidleviandsonsjewelers.com/img/ig/sapphire-earrings.jpg" width="240" height="427" alt="A pair of sapphire and diamond drop earrings" loading="lazy"><h3>Sapphire and diamond drops</h3><p>White gold</p></div></li>
+          <li style="--i:4"><div class="in"><img src="https://davidleviandsonsjewelers.com/img/ig/cartier.jpg" width="240" height="427" alt="Two Cartier watches held side by side" loading="lazy"><h3>Cartier watches</h3><p>Pre-owned timepieces</p></div></li>
+          <li style="--i:5"><div class="in"><img src="https://davidleviandsonsjewelers.com/img/ig/radiant-ring.jpg" width="240" height="427" alt="A radiant cut diamond ring on a hand" loading="lazy"><h3>Radiant cut ring</h3><p>1.52 carats</p></div></li>
+          <li style="--i:6"><div class="in"><img src="https://davidleviandsonsjewelers.com/img/ig/heart-studs.jpg" width="240" height="427" alt="Heart shaped diamond stud earrings held between two fingers" loading="lazy"><h3>Heart diamond studs</h3><p>2.08 carats total</p></div></li>
+          <li style="--i:7"><div class="in"><img src="https://davidleviandsonsjewelers.com/img/ig/three-row-band.jpg" width="240" height="427" alt="A three row diamond band on a hand" loading="lazy"><h3>Three row band</h3><p>3.51 carats total</p></div></li>
+          <li style="--i:8"><div class="in"><img src="https://davidleviandsonsjewelers.com/img/ig/garnet-bracelets.jpg" width="240" height="427" alt="Garnet line bracelets on a wrist" loading="lazy"><h3>Garnet bracelets</h3><p>White gold</p></div></li>
       </ul>
     </div>
   </section>
@@ -404,16 +403,18 @@ const callbar=document.getElementById('callbar'),heroActions=document.getElement
 new IntersectionObserver(es=>{callbar.classList.toggle('away',es[0].isIntersecting)}).observe(heroActions);
 addEventListener('focusin',e=>{if(e.target.matches('input,textarea,select'))callbar.classList.add('away')});
 
-/* the case: arrows, a count, and a veil on pieces cut by the edge */
-const items=[...set.children],count=document.getElementById('count');
+/* the case: arrows that know the ends, and drag to browse with a mouse */
+const items=[...set.children],prev=document.getElementById('prev'),next=document.getElementById('next');
 const step=()=>items[1].offsetLeft-items[0].offsetLeft;
 const firstShown=()=>Math.round(set.scrollLeft/step());
-const upd=()=>{count.textContent=(Math.min(firstShown(),items.length-1)+1)+' of '+items.length};
-set.addEventListener('scroll',()=>requestAnimationFrame(upd),{passive:true});
-document.getElementById('prev').addEventListener('click',()=>set.scrollBy({left:-step()*2,behavior:still?'auto':'smooth'}));
-document.getElementById('next').addEventListener('click',()=>set.scrollBy({left:step()*2,behavior:still?'auto':'smooth'}));
-const veil=new IntersectionObserver(es=>{for(const e of es)e.target.classList.toggle('veil',e.intersectionRatio<.92)},{root:set,threshold:[0,.92,1]});
-items.forEach(li=>veil.observe(li));
+const upd=()=>{prev.disabled=set.scrollLeft<4;next.disabled=set.scrollLeft>set.scrollWidth-set.clientWidth-4};
+set.addEventListener('scroll',()=>requestAnimationFrame(upd),{passive:true});upd();
+const by=n=>set.scrollBy({left:step()*n,behavior:still?'auto':'smooth'});
+prev.addEventListener('click',()=>by(-2));next.addEventListener('click',()=>by(2));
+let dx=null,sl=0,moved=false;
+set.addEventListener('pointerdown',e=>{if(e.pointerType!=='mouse')return;dx=e.clientX;sl=set.scrollLeft;moved=false});
+addEventListener('pointermove',e=>{if(dx===null)return;const d=e.clientX-dx;if(Math.abs(d)>4){moved=true;set.classList.add('drag')}set.scrollLeft=sl-d});
+addEventListener('pointerup',()=>{if(dx===null)return;dx=null;if(moved){set.classList.remove('drag');const i=Math.round(set.scrollLeft/step());set.scrollTo({left:i*step(),behavior:still?'auto':'smooth'})}});
 
 /* phones: slow autoplay while in view, stops for good on any touch */
 const mq=matchMedia('(max-width:900px)');
