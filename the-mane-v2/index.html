@@ -31,16 +31,16 @@
    Object: the page behaves like the salon's appointment book. The bar is the book's tabs (one per stylist),
    the first screen is today's page of faces, reviews sit on ruled lines with the stylist in the margin,
    and the back of the book is the visit card.
-   Look: cool porcelain paper, black ink, bottle-green accent; Bodoni Moda (window lettering) and Manrope. */
+   Look: cool porcelain paper, black ink, aubergine accent; Bodoni Moda (window lettering) and Manrope. */
 /* Rules adapted from Hallmark (MIT) and unslop by Damir Sokolovsky (CC BY 4.0). */
 :root{
   color-scheme:light;
   --paper:#f1f0ec; --paper-2:#e6e5df; --card:#fafaf7;
   --ink:#141414; --ink-2:#383836; --muted:#5f5e5a;
   --rule:rgb(20 20 20 / .14); --rule-strong:rgb(20 20 20 / .32);
-  --accent:#1f4a3f; --accent-2:#2b6253; --accent-ink:#f3f2ee; --focus:#1f4a3f;
+  --accent:#4a2943; --accent-2:#5e3656; --accent-ink:#f3f2ee; --focus:#4a2943;
   --glass:rgb(241 240 236 / .72); --glass-firm:rgb(241 240 236 / .9);
-  --edge:rgb(255 255 255 / .65); --drop:rgb(20 30 26 / .22);
+  --edge:rgb(255 255 255 / .65); --drop:rgb(30 20 28 / .22);
   --font-display:"Bodoni Moda",Didot,"Bodoni 72",Georgia,serif;
   --font-body:"Manrope",system-ui,-apple-system,sans-serif;
   --container:1200px; --gutter:clamp(18px,4vw,48px);
@@ -147,7 +147,7 @@ dialog.page-card::backdrop{background:rgb(20 20 20 / .32);-webkit-backdrop-filte
 .pc .role{font-size:.875rem;color:var(--muted)}
 .pc .bio{color:var(--ink-2)}
 .pc .acts{margin-top:auto;display:grid;gap:12px}
-.btn{display:flex;align-items:center;justify-content:center;gap:10px;min-height:52px;padding:0 20px;border-radius:6px;background:var(--accent);color:var(--accent-ink);text-decoration:none;font-weight:600;font-size:.9375rem;border:0;box-shadow:inset 0 1px 0 rgb(255 255 255 / .22),0 10px 22px -12px rgb(16 46 38 / .7);transition:background-color .2s}
+.btn{display:flex;align-items:center;justify-content:center;gap:10px;min-height:52px;padding:0 20px;border-radius:6px;background:var(--accent);color:var(--accent-ink);text-decoration:none;font-weight:600;font-size:.9375rem;border:0;box-shadow:inset 0 1px 0 rgb(255 255 255 / .22),0 10px 22px -12px rgb(50 20 44 / .7);transition:background-color .2s}
 .btn:hover{background:var(--accent-2)}
 .btn svg{width:14px;height:14px;stroke:currentColor;fill:none;stroke-width:1.6}
 .pc .row{display:flex;justify-content:space-between;align-items:center;font-size:.9375rem}
