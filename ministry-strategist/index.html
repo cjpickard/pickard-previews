@@ -145,7 +145,7 @@ section{padding-block:clamp(64px,8vw,112px)}
 .live .rows .r:nth-child(3){transition-delay:.08s}.live .rows .r:nth-child(4){transition-delay:.16s}.live .rows .r:nth-child(5){transition-delay:.24s}.live .rows .r:nth-child(6){transition-delay:.32s}.live .rows .r:nth-child(7){transition-delay:.4s}
 .live .rows .r:nth-child(2) .bars i{transition-delay:.3s}.live .rows .r:nth-child(3) .bars i{transition-delay:.38s}.live .rows .r:nth-child(4) .bars i{transition-delay:.46s}.live .rows .r:nth-child(5) .bars i{transition-delay:.54s}.live .rows .r:nth-child(6) .bars i{transition-delay:.62s}.live .rows .r:nth-child(7) .bars i{transition-delay:.7s}
 /* one person's page, on dark glass over the ledger */
-.person{position:absolute;right:0;top:46%;width:340px;display:flex;flex-direction:column;gap:14px;padding:26px 26px 24px;border-radius:14px;color:var(--ink-2);background:var(--glass-deep);-webkit-backdrop-filter:blur(18px) saturate(150%);backdrop-filter:blur(18px) saturate(150%);border:1px solid var(--edge);box-shadow:0 30px 60px -24px var(--drop),inset 0 1px 0 var(--sheen);opacity:0;translate:0 24px;transition:opacity .9s .5s var(--ease),translate .9s .5s var(--ease)}
+.person{position:absolute;right:0;top:50%;width:300px;display:flex;flex-direction:column;gap:14px;padding:26px 26px 24px;border-radius:14px;color:var(--ink-2);background:var(--glass-deep);-webkit-backdrop-filter:blur(18px) saturate(150%);backdrop-filter:blur(18px) saturate(150%);border:1px solid var(--edge);box-shadow:0 30px 60px -24px var(--drop),inset 0 1px 0 var(--sheen);opacity:0;translate:0 24px;transition:opacity .9s .5s var(--ease),translate .9s .5s var(--ease)}
 .live .person{opacity:1;translate:0 0}
 .person .top-line{display:flex;align-items:center;gap:10px;font-size:.875rem}
 .person .top-line .pill{color:#cfe0cf;background:rgb(31 74 51 / .55);border-color:rgb(159 177 154 / .5)}
@@ -200,6 +200,7 @@ html.prerise main>section:not(.hero),html.prerise footer{opacity:0}
   .dot{left:var(--x)}.bars i,.pillars i::after{scale:1 1}.rows .r:not(.hd),.person,.rise .steps li{opacity:1;translate:none}.rise .steps::before{scale:1 1}
   *,*::before,*::after{animation:none!important;transition:none!important}
 }
+@media(min-width:901px) and (max-width:1100px){.person{position:relative;right:auto;top:auto;width:340px;margin:-28px 0 0 auto}}
 @media(max-width:900px){
   :root{--bar-h:54px}
   .top nav,.top .btn{display:none}
