@@ -75,23 +75,23 @@ p{margin:0;text-wrap:pretty} a{color:inherit} button{font:inherit;color:inherit;
 .top.scrolled .mark{font-size:1.45rem}
 
 /* ---------- first screen: today's page of faces ---------- */
-.sheet{padding-block:22px 72px}
+.sheet{padding-block:18px 8px}
 .grid{display:grid;grid-template-columns:repeat(5,1fr);position:relative;border-right:1px solid var(--rule);border-bottom:1px solid var(--rule)}
 .cell{position:relative;min-width:0;padding:18px}
 .cell::before,.cell::after{content:"";position:absolute;background:var(--rule)}
 .cell::before{left:0;right:0;top:0;height:1px;transform-origin:left}
 .cell::after{top:0;bottom:0;left:0;width:1px;transform-origin:top}
-.head{grid-column:span 3;display:flex;flex-direction:column;justify-content:space-between;gap:28px;padding:30px 34px 28px}
-.head h1{font-size:clamp(2.7rem,1.2rem + 3.6vw,4.4rem);max-width:12ch}
+.head{grid-column:span 3;display:flex;flex-direction:column;justify-content:space-between;gap:22px;padding:26px 34px 22px}
+.head h1{font-size:clamp(2.6rem,1.2rem + 3.1vw,4rem);max-width:12ch}
 .head .lede{font-size:1.0625rem;color:var(--ink-2);max-width:44ch;margin-top:20px}
 .trust{font-size:.875rem;color:var(--muted)}
 .trust b{font-family:var(--font-display);font-weight:500;font-size:1.375rem;color:var(--ink);margin-right:6px}
 .neon{grid-column:span 2;display:flex;flex-direction:column;gap:10px}
-.neon .ph{flex:1;min-height:250px;overflow:hidden;border-radius:3px;background:#2a1c16}
+.neon .ph{flex:1;min-height:220px;overflow:hidden;border-radius:3px;background:#2a1c16}
 .neon img{width:100%;height:100%;object-fit:cover;object-position:50% 45%}
 .cap{font-size:.8125rem;color:var(--muted)}
 .chair{display:flex;flex-direction:column;gap:12px}
-.face{display:block;width:100%;padding:0;border:0;background:var(--paper-2);border-radius:3px;overflow:hidden;aspect-ratio:1/1.04}
+.face{display:block;width:100%;padding:0;border:0;background:var(--paper-2);border-radius:3px;overflow:hidden;aspect-ratio:1/.96}
 .face img{width:100%;height:100%;object-fit:cover;transition:transform .6s var(--ease)}
 .face:hover img{transform:scale(1.03)}
 .chair h3{font-size:1.5rem;line-height:1.1}
@@ -251,7 +251,7 @@ dialog[open] .pc{animation:pcin .35s var(--ease)}
           <p>Accepting new clients.</p>
           <div class="links"><a class="quiet" href="https://themanebloomington114.glossgenius.com/">Book online</a><a class="quiet" href="sms:+12196157250">Text</a></div>
         </article>
-        <article class="cell chair" style="--i:4" id="ali" data-who="ali" data-name="Ali Beckman" data-role="Stylist" data-bio="Licensed since 2008. Ali also books through her own site." data-book="https://ab-creative-100644.square.site/" data-text="+18126065575" data-text-label="812 606 5575" data-img="https://images.squarespace-cdn.com/content/v1/5fa9a8c06807267cfaa67a73/6448033b-b6a6-4858-86a2-37591fbf1372/4A99F690-DD62-49DD-93BC-8A79996AE2A6.jpg?format=750w">
+        <article class="cell chair" style="--i:4" id="ali" data-who="ali" data-name="Ali Beckman" data-role="Stylist" data-bio="Licensed since 2008. Ali takes bookings on a separate site." data-book="https://ab-creative-100644.square.site/" data-text="+18126065575" data-text-label="812 606 5575" data-img="https://images.squarespace-cdn.com/content/v1/5fa9a8c06807267cfaa67a73/6448033b-b6a6-4858-86a2-37591fbf1372/4A99F690-DD62-49DD-93BC-8A79996AE2A6.jpg?format=750w">
           <button class="face" type="button" aria-haspopup="dialog"><img src="https://images.squarespace-cdn.com/content/v1/5fa9a8c06807267cfaa67a73/6448033b-b6a6-4858-86a2-37591fbf1372/4A99F690-DD62-49DD-93BC-8A79996AE2A6.jpg?format=500w" width="500" height="667" alt="Ali Beckman, stylist at The Mane" loading="eager"></button>
           <h3>Ali Beckman</h3>
           <p>Licensed since 2008.</p>
