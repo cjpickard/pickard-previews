@@ -329,6 +329,8 @@ footer .sig b{display:block;font-family:var(--serif);font-weight:400;font-size:2
 .spec-mark{display:flex;align-items:center;gap:10px;font-family:var(--serif);font-size:24px;font-weight:400;color:#1c2227}
 .spec-mark .pm{width:26px;height:26px}
 .spec-h .tally{font-variant-numeric:tabular-nums}
+.spec-mark,.spec-r{white-space:nowrap}
+.spec-t>span:first-child{flex:1;min-width:0}.spec-t .tot{flex:none}
 .lines{position:relative;list-style:none;margin:0;padding:0}
 .lines li{position:relative;display:grid;grid-template-columns:44px minmax(0,1fr) 20px;column-gap:12px;align-items:start;padding:16px 0}
 .lines li::after{content:"";position:absolute;left:0;right:0;bottom:0;border-bottom:1px dashed rgb(28 34 39 / .24);transform-origin:left}
@@ -367,7 +369,7 @@ footer .sig b{display:block;font-family:var(--serif);font-weight:400;font-size:2
   .spec.anim.play::after{transform:translateX(110%);transition:transform 1.4s cubic-bezier(.4,0,.2,1) 3s}
   .lines li:hover .n{color:#c08b3a;transition:color .2s}
 }
-@media(max-width:820px){.spec{margin-inline:calc(-1 * max(5vw,18px) + 8px);border-radius:4px}.lines li{grid-template-columns:38px minmax(0,1fr) 18px;column-gap:10px;padding:14px 0}.lines li:last-child::after{display:none}.lines .n{font-size:20px}.lines h3{font-size:16.5px}.lines p{font-size:15px}.lines .ok{width:18px;height:18px}.spec-h{font-size:13px}.spec-mark{font-size:21px}}
+@media(max-width:820px){.spec{margin-inline:calc(-1 * max(5vw,18px) + 8px);border-radius:4px}.lines li{grid-template-columns:38px minmax(0,1fr) 18px;column-gap:10px;padding:14px 0}.lines li:last-child::after{display:none}.lines .n{font-size:20px}.lines h3{font-size:16.5px}.lines p{font-size:15px}.lines .ok{width:18px;height:18px}.spec-h{font-size:13px}.spec-mark{font-size:21px}.spec-h .wr{display:none}.spec-t{font-size:14px}.spec-t .tot{font-size:40px}}
 /* the footer signs off: the mark, the name, and the one action */
 body:has(footer.sign){padding-bottom:0}
 footer.sign{background:var(--dusk);color:var(--dusk-ink);border-top:0;padding:clamp(52px,7vw,96px) max(5vw,18px) calc(clamp(52px,7vw,96px) + 10px + env(safe-area-inset-bottom))}
@@ -437,7 +439,7 @@ footer.sign .fine a{text-decoration:none}footer.sign .fine a:hover{text-decorati
     <span class="kicker"><svg class="pm pm-k" viewBox="0 0 28 28" aria-hidden="true"><use href="#pmk" filter="url(#pmS)"/></svg>What you get</span>
     <h2 id="inc-h">What's included</h2>
     <article class="spec" id="spec" aria-labelledby="inc-h">
-      <header class="spec-h"><span class="spec-mark"><svg class="pm" viewBox="0 0 28 28" aria-hidden="true"><use href="#pmk" filter="url(#pmA)"/></svg>Pickard Sites</span><span>Website rebuild &middot; <span class="tally" aria-hidden="true">8</span><span aria-hidden="true"> of 8 included</span><span class="sr">8 things included</span></span></header>
+      <header class="spec-h"><span class="spec-mark"><svg class="pm" viewBox="0 0 28 28" aria-hidden="true"><use href="#pmk" filter="url(#pmA)"/></svg>Pickard Sites</span><span class="spec-r"><span class="wr">Website rebuild &middot; </span><span class="tally" aria-hidden="true">8</span><span aria-hidden="true"> of 8 included</span><span class="sr">8 things included</span></span></header>
       <ol class="lines" id="inc"></ol>
       <div class="spec-t"><span>Founding rate, paid once after you approve.<br>Standard rate $1,200. No monthly fees.</span><b class="tot"><span aria-hidden="true" id="tot">$500</span><span class="sr">$500</span></b></div>
     </article>
