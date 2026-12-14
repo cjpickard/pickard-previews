@@ -241,7 +241,7 @@ html.prerise .record,html.prerise .back{opacity:0}
   .back .grid{grid-template-columns:minmax(0,1fr)}
 }
 @media(max-width:760px){
-  :root{--bar-h:56px;--s:min(76vw,300px);--out:.5}
+  :root{--bar-h:56px;--s:min(68vw,280px);--out:.62}
   body{font-size:16px}
   .top .in{grid-template-columns:44px minmax(0,1fr) 44px;gap:8px}
   .top.scrolled .in{height:52px}
@@ -251,7 +251,7 @@ html.prerise .record,html.prerise .back{opacity:0}
   .top.scrolled .mark img{height:28px}
   .menu-btn{display:inline-flex;align-items:center;justify-content:center;width:44px;height:44px;border:0;border-radius:50%;background:transparent;cursor:pointer}
   .menu-btn svg{width:22px;height:22px;stroke:currentColor;stroke-width:1.6;fill:none}
-  .front{justify-items:start;align-content:start;min-height:0;padding-top:calc(var(--bar-h) + var(--top) + 20px)}
+  .front{grid-template-columns:minmax(0,1fr);justify-items:start;align-content:start;min-height:0;padding-top:calc(var(--bar-h) + var(--top) + 20px)}
   .sleeve .actions .btn{min-height:46px;padding:0 20px;font-size:.9375rem}
   .strip{width:100%;grid-template-columns:minmax(0,1fr);gap:22px}
   .side-h h2{font-size:1.6rem}
