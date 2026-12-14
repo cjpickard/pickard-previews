@@ -284,6 +284,8 @@ html.prerise main>section:not(.hero):not(.music),html.prerise footer{opacity:0}
   .vc-on .vc-index button[aria-current=true]{translate:none;background:var(--ink);color:var(--paper)}
   .vc-on .vc-stage{flex:1;min-height:0}
   .vc-card .pip{width:48px;height:48px;left:14px;bottom:14px}
+  .vc-on .vc-card .pic{aspect-ratio:4/5}
+  .vc-on .vc-card .t{font-size:1.75rem}
   .pair{grid-template-columns:minmax(0,1fr)}
   .pair figure{max-width:300px}
   .join{--f:110px}
@@ -446,7 +448,7 @@ su.addEventListener('submit',e=>{e.preventDefault();const d=ph.value.replace(/\D
 /* the videos: a vertical carousel driven by the scroll */
 const vc=document.getElementById('vc'),list=document.getElementById('vcList'),items=[...list.children],N=items.length,cards=items.map(i=>i.querySelector('button'));
 const idx=[...document.querySelectorAll('#vcIndex button')],now=document.getElementById('vcNow'),fill=document.getElementById('vcFill'),viewer=document.getElementById('viewer'),vScreen=document.getElementById('viewerScreen'),vTitle=document.getElementById('viewerTitle');
-if(innerWidth>700)for(const b of cards){const img=b.querySelector('img'),hq=img.src;img.onload=()=>{if(img.naturalWidth<=120){img.onload=null;img.src=hq}};img.src='https://i.ytimg.com/vi/'+b.dataset.id+'/maxresdefault.jpg'}
+for(const b of cards){const img=b.querySelector('img'),hq=img.src;img.onload=()=>{if(img.naturalWidth<=120){img.onload=null;img.src=hq}};img.src='https://i.ytimg.com/vi/'+b.dataset.id+'/maxresdefault.jpg'}
 const on=!still;let active=-1;
 const setActive=k=>{if(k===active)return;active=k;now.textContent=String(k+1).padStart(2,'0');
   idx.forEach((b,i)=>b.setAttribute('aria-current',i===k));if(on)cards.forEach((b,i)=>b.tabIndex=i===k?0:-1)};
