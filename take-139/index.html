@@ -27,10 +27,11 @@
 </script>
 <style>
 /* website-design-principles · Take 139 · idea: the one sentence you hand your partner, written in as you watch · look: cool stone paper, graphite ink, a dusk-blue band and a warm sand band, rust on the button and the 139, Newsreader + Public Sans */
+/* devices (premium-devices.md): signature = the feathered band (the four layers, where the story turns); supporting = paper light behind the hero sentence, two-voice headline. The rolling 139 is the brand mark. */
 /* Rules adapted from Hallmark (MIT) and unslop by Damir Sokolovsky (CC BY 4.0). */
 :root{
   color-scheme:light;
-  --paper:#f1f0eb; --paper-2:#e7e5de; --ink:#1b1d1f; --ink-2:#3b3e41; --muted:#55585b;
+  --paper:#f1f0eb; --paper-2:#e7e5de; --paper-lit:#fbfaf7; --ink:#1b1d1f; --ink-2:#3b3e41; --muted:#55585b;
   --rule:rgb(27 29 31 / .12); --rule-strong:rgb(27 29 31 / .3);
   --deep:#233543; --on-deep:#f1efe9; --on-deep-2:#c9d0d5; --rule-deep:rgb(241 239 233 / .16);
   --t1:#d9895f; --t2:#d8b26a; --t3:#a7c49d; --t4:#93b7d3; --sand:#ece3d6;
@@ -48,6 +49,7 @@ img{display:block;max-width:100%;height:auto}
 h1,h2,h3{font-family:var(--display);font-weight:400;margin:0;letter-spacing:-.02em;overflow-wrap:break-word;min-width:0;text-wrap:balance}
 h1{font-size:clamp(3rem,1.6rem + 4.6vw,5.4rem);line-height:1}
 h1 .l{display:block;white-space:nowrap}
+h1 .soft{color:var(--muted)} /* two-voice: a whole line, never one word */
 h2{font-size:clamp(1.8rem,1.3rem + 1.6vw,2.6rem);line-height:1.08}
 h3{font-size:1.3rem;line-height:1.2;font-weight:500;letter-spacing:-.01em}
 p{margin:0;text-wrap:pretty} a{color:inherit}
@@ -56,7 +58,10 @@ p{margin:0;text-wrap:pretty} a{color:inherit}
 .banner{background:var(--ink);color:var(--paper);font-size:.8125rem;text-align:center;padding:6px 12px}
 
 .top{position:sticky;top:0;z-index:30;background:var(--glass-solid);border-bottom:1px solid var(--rule)}
-.top .in{height:var(--bar-h);display:flex;align-items:center;gap:24px}
+.top .in{height:var(--bar-h);display:flex;align-items:center;gap:24px;transition:height .25s var(--ease)}
+.top .name{transform-origin:left center;transition:scale .25s var(--ease)}
+.top.scrolled .in{height:calc(var(--bar-h) - 10px)}
+.top.scrolled .name{scale:.92}
 .name{font-family:var(--display);font-size:1.3rem;font-weight:500;text-decoration:none;white-space:nowrap;display:inline-flex;align-items:baseline;gap:.28em}
 /* the 139 rolls up like a counter once on load, and again on hover */
 .num{display:inline-flex;color:var(--accent);font-variant-numeric:tabular-nums}
@@ -69,7 +74,7 @@ p{margin:0;text-wrap:pretty} a{color:inherit}
 .top nav a{padding:8px 12px;text-decoration:none;color:var(--ink-2);border-bottom:1px solid transparent}
 .top nav a:hover,.top nav a[aria-current=true]{color:var(--ink);border-bottom-color:var(--rule-strong)}
 .btn{display:inline-flex;align-items:center;justify-content:center;min-height:48px;padding:0 22px;border-radius:var(--radius);border:1px solid var(--rule-strong);font-weight:500;text-decoration:none;white-space:nowrap;transition:background-color .18s var(--ease),border-color .18s var(--ease),transform .12s}
-.btn.primary{background:var(--accent);border-color:var(--accent);color:var(--accent-ink)}
+.btn.primary{background:var(--accent);border-color:var(--accent);color:var(--accent-ink);box-shadow:inset 0 1px 0 rgb(250 247 242 / .3),0 8px 18px -10px rgb(60 30 15 / .55)}
 .btn.primary:hover{background:var(--accent-hover);border-color:var(--accent-hover)}
 .btn:not(.primary):hover{border-color:var(--ink)}
 .btn:active{transform:scale(.98)}
@@ -78,7 +83,7 @@ p{margin:0;text-wrap:pretty} a{color:inherit}
 .textlink:hover{color:var(--ink);text-decoration-color:var(--ink)}
 
 /* hero: the promise on the left, the sentence itself on the right, its blanks drawn in */
-.hero{padding-block:clamp(56px,8vw,112px)}
+.hero{padding-block:clamp(56px,8vw,112px);background:radial-gradient(42% 62% at 74% 56%,var(--paper-lit),rgb(241 240 235 / 0) 100%)}
 .hero .grid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(36px,6vw,88px);align-items:end}
 .hero .copy{display:flex;flex-direction:column;gap:22px}
 .sub{font-size:1.1875rem;color:var(--ink-2);max-width:28ch}
@@ -93,7 +98,7 @@ p{margin:0;text-wrap:pretty} a{color:inherit}
 
 section{padding-block:clamp(64px,8vw,112px)}
 .band{background:var(--paper-2)}
-.deep{background:var(--deep);color:var(--on-deep)}
+.deep{background:var(--deep);color:var(--on-deep);--f:170px;padding-block:calc(var(--f) + 40px);-webkit-mask-image:linear-gradient(transparent,#000 var(--f),#000 calc(100% - var(--f)),transparent);mask-image:linear-gradient(transparent,#000 var(--f),#000 calc(100% - var(--f)),transparent);scroll-margin-top:calc(-1 * var(--f) + 20px)}
 .deep .layers li{color:var(--on-deep-2);border-top:2px solid var(--t1)}
 .deep .layers li:nth-child(2){border-top-color:var(--t2)}.deep .layers li:nth-child(3){border-top-color:var(--t3)}.deep .layers li:nth-child(4){border-top-color:var(--t4)}
 .deep .layers h3{color:var(--on-deep)}
@@ -118,7 +123,7 @@ section{padding-block:clamp(64px,8vw,112px)}
 .chris .copy h2{color:var(--ink)}
 .care{padding-top:16px;border-top:1px solid var(--rule);font-size:.9375rem;color:var(--muted)}
 
-footer{padding-block:40px 48px;font-size:.9375rem;color:var(--muted);border-top:1px solid var(--rule)}
+footer{padding-block:40px 48px;font-size:.9375rem;color:var(--muted);background:var(--paper-2)}
 footer .in{display:flex;flex-wrap:wrap;justify-content:space-between;gap:12px 32px}
 footer nav{display:flex;flex-wrap:wrap;gap:6px 22px}
 footer a{text-decoration:none}
@@ -152,7 +157,8 @@ html.prerise main>section:not(.hero),html.prerise footer{opacity:0}
   :root{--bar-h:54px}
   .top nav,.top .btn{display:none}
   body{padding-bottom:calc(var(--bot) + 76px)}
-  .hero{padding-top:44px}
+  .hero{padding-top:44px;background:radial-gradient(70% 40% at 50% 78%,var(--paper-lit),rgb(241 240 235 / 0) 100%)}
+  .deep{--f:96px}
   .hero .grid,.chris{grid-template-columns:minmax(0,1fr)}
   .layers{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}
   .price{grid-template-columns:minmax(0,1fr) auto;gap:4px 16px}
@@ -202,7 +208,7 @@ html.prerise main>section:not(.hero),html.prerise footer{opacity:0}
   <section class="hero wrap" aria-labelledby="h1">
     <div class="grid">
       <div class="copy">
-        <h1 id="h1"><span class="l">Search me</span> <span class="l">and know me</span></h1>
+        <h1 id="h1"><span class="l">Search me</span> <span class="l soft">and know me</span></h1>
         <p class="sub">A premarital assessment for the stories underneath your conflict.</p>
         <div class="row">
           <a class="btn primary" href="#pricing">Take the assessment</a>
@@ -288,6 +294,7 @@ mb.addEventListener('click',()=>setMenu(sh.hidden));
 sh.addEventListener('click',e=>{if(e.target.closest('a'))setMenu(false)});
 addEventListener('keydown',e=>{if(e.key==='Escape'&&!sh.hidden){setMenu(false);mb.focus()}});
 let y0=0;addEventListener('scroll',()=>{if(sh.hidden){y0=scrollY}else if(Math.abs(scrollY-y0)>40)setMenu(false)},{passive:true});
+const setTop=()=>bar.classList.toggle('scrolled',scrollY>24);setTop();addEventListener('scroll',setTop,{passive:true});
 const dock=document.querySelector('.dock'),heroRow=document.querySelector('.hero .row');
 if('IntersectionObserver' in window&&heroRow){new IntersectionObserver(es=>{for(const e of es)dock.classList.toggle('away',e.isIntersecting)}).observe(heroRow)}else dock.classList.remove('away');
 document.documentElement.classList.remove('prerise');
