@@ -93,7 +93,10 @@ p{margin:0;text-wrap:pretty} a{color:inherit} button{font:inherit;color:inherit}
 .hero::before{content:"";position:absolute;inset:-80px 0 0;z-index:-3;background:radial-gradient(90% 60% at 50% 62%,var(--night-2),var(--night) 64%);-webkit-mask-image:linear-gradient(#000 calc(100% - 110px),transparent);mask-image:linear-gradient(#000 calc(100% - 110px),transparent)}
 .hero::after{content:"";position:absolute;inset:-80px 0 0;z-index:-1;pointer-events:none;background:var(--grain);opacity:.06;mix-blend-mode:overlay;-webkit-mask-image:linear-gradient(#000 40%,transparent 92%);mask-image:linear-gradient(#000 40%,transparent 92%)}
 .hero .stack{display:flex;flex-direction:column;align-items:center;text-align:center;gap:clamp(30px,3.4vw,46px)}
-.sigil{display:block;height:clamp(200px,19vw,290px);width:auto;filter:drop-shadow(0 0 30px rgb(var(--glow) / .3))}
+.sigil{position:relative;display:block;width:fit-content}
+.sigil img{display:block;height:clamp(170px,14vw,210px);width:auto;filter:drop-shadow(0 0 18px rgb(var(--glow) / .2))}
+/* a slow candle light that passes across the mark; masked to the logo's own shape */
+.sigil .sheen{position:absolute;inset:0;pointer-events:none;opacity:0;-webkit-mask:url(logo.png) center/contain no-repeat;mask:url(logo.png) center/contain no-repeat;background:linear-gradient(110deg,transparent 38%,rgb(var(--glow) / .95) 50%,transparent 62%);background-size:320% 100%;background-position:130% 0}
 
 /* the text sign-up: one glass pill on the night */
 .signup{width:min(100%,560px);display:flex;flex-direction:column;align-items:center;gap:14px;position:relative;z-index:2}
@@ -251,6 +254,8 @@ html.prerise main>section:not(.hero):not(.music),html.prerise footer{opacity:0}
   .sigil,.signup,.hero .actions{animation:lift 1s var(--ease) both}
   .signup{animation-delay:.14s}.hero .actions{animation-delay:.9s}
   .sigil{animation:sigil 1.6s var(--soft) both}
+  .sigil img{animation:breathe 7s ease-in-out 1.6s infinite}
+  .sigil .sheen{animation:sheen 7s var(--soft) 2.2s infinite}
   .cover .art{animation:arrive 1.4s var(--soft) both}
   .cover .art img{animation:settle 3s var(--soft) both}
   /* the light: it gathers at the wings, then opens out past the frame, once */
@@ -261,6 +266,8 @@ html.prerise main>section:not(.hero):not(.music),html.prerise footer{opacity:0}
 }
 @keyframes lift{from{opacity:0;translate:0 16px}}
 @keyframes sigil{from{opacity:0;scale:.92;filter:drop-shadow(0 0 0 rgb(var(--glow) / 0))}}
+@keyframes breathe{50%{filter:drop-shadow(0 0 30px rgb(var(--glow) / .38))}}
+@keyframes sheen{0%{opacity:1;background-position:130% 0}38%{opacity:1;background-position:-30% 0}39%,100%{opacity:0;background-position:-30% 0}}
 @keyframes arrive{from{opacity:0;scale:.97}}
 @keyframes settle{from{scale:1.06;filter:brightness(.6)}}
 @keyframes core{0%{opacity:0;scale:.2}35%{opacity:1;scale:1.4}100%{opacity:.75;scale:1}}
@@ -275,7 +282,7 @@ html.prerise main>section:not(.hero):not(.music),html.prerise footer{opacity:0}
 
 @media(max-width:900px){
   :root{--bar-h:64px}
-  .sigil{height:clamp(176px,48vw,220px)}
+  .sigil img{height:clamp(150px,40vw,180px)}
   .mark .logo{height:46px}
   .field{padding-left:16px}
   .field button{padding:0 18px}
@@ -338,7 +345,7 @@ html.prerise main>section:not(.hero):not(.music),html.prerise footer{opacity:0}
   <section class="hero" aria-labelledby="h1">
     <div class="wrap stack">
       <h1 id="h1" class="sr">Charlie Powers</h1>
-      <img class="sigil" src="logo.png" width="194" height="280" alt="Charlie Powers logo: a lotus around the letter O, with the characters 天理 below">
+      <span class="sigil"><img src="logo.png" width="194" height="280" alt="Charlie Powers logo: a lotus around the letter O, with the characters 天理 below"><span class="sheen" aria-hidden="true"></span></span>
       <form class="signup" id="signup" aria-labelledby="signupH" novalidate>
         <p class="signup-h" id="signupH">Be a part of the story</p>
         <div class="field">
