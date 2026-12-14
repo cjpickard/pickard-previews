@@ -95,7 +95,7 @@ section{padding-block:clamp(64px,8vw,112px)}
 
 /* ruled index: four kinds of story, his own titles */
 .index{list-style:none;margin:44px 0 0;padding:0;border-top:1px solid var(--rule-strong)}
-.index li{display:grid;grid-template-columns:minmax(0,320px) minmax(0,1fr) minmax(0,220px);gap:20px clamp(24px,3.5vw,48px);align-items:start;padding:30px 0;border-bottom:1px solid var(--rule)}
+.index>li{display:grid;grid-template-columns:minmax(0,320px) minmax(0,1fr) minmax(0,220px);gap:20px clamp(24px,3.5vw,48px);align-items:start;padding:30px 0;border-bottom:1px solid var(--rule)}
 .index figure{background:var(--black);border-radius:var(--radius);overflow:hidden}
 .index img{width:100%;aspect-ratio:2.39/1;object-fit:cover}
 .index .txt{display:flex;flex-direction:column;gap:10px;padding-top:2px}
@@ -140,11 +140,11 @@ html.prerise main>section:not(.hero),html.prerise footer{opacity:0}
   .sun .spiral{stroke-dasharray:60;stroke-dashoffset:60;animation:draw 1.4s .2s var(--ease) forwards}
   .sun .rays{opacity:0;animation:fade .8s 1s var(--ease) forwards}
   /* index rows come up one after another when the list itself is in view */
-  .rise .index li{opacity:0;translate:0 18px;transition:opacity .7s var(--ease),translate .8s var(--ease)}
-  .rise .index.go li{opacity:1;translate:0 0}
-  .rise .index.go li:nth-child(2){transition-delay:.18s}.rise .index.go li:nth-child(3){transition-delay:.36s}.rise .index.go li:nth-child(4){transition-delay:.54s}
+  .rise .index>li{opacity:0;translate:0 18px;transition:opacity .7s var(--ease),translate .8s var(--ease)}
+  .rise .index.go>li{opacity:1;translate:0 0}
+  .rise .index.go>li:nth-child(2){transition-delay:.18s}.rise .index.go>li:nth-child(3){transition-delay:.36s}.rise .index.go>li:nth-child(4){transition-delay:.54s}
   .index img{transition:scale .6s var(--ease)}
-  .index li:hover img{scale:1.03}
+  .index>li:hover img{scale:1.03}
 }
 @keyframes part{from{scale:1 1}to{scale:1 0}}
 @keyframes settle{from{scale:1.07}to{scale:1}}
@@ -165,7 +165,7 @@ html.prerise main>section:not(.hero),html.prerise footer{opacity:0}
   .hero{padding-top:20px}
   .hero .grid,.close .in{grid-template-columns:minmax(0,1fr)}
   .hero .grid{gap:20px}
-  .index li{grid-template-columns:minmax(0,240px) minmax(0,1fr);}
+  .index>li{grid-template-columns:minmax(0,240px) minmax(0,1fr);}
   .index .watch{grid-column:2}
   .dock{display:flex;position:fixed;z-index:30;left:0;right:0;bottom:var(--bot);margin-inline:auto;width:min(calc(100% - 2 * var(--gutter)),460px);border-radius:10px;padding:7px;gap:7px;background:var(--glass);-webkit-backdrop-filter:blur(20px) saturate(140%);backdrop-filter:blur(20px) saturate(140%);border:1px solid var(--edge);box-shadow:0 14px 34px -16px var(--drop),inset 0 1px 0 var(--sheen);transition:opacity .25s var(--ease),translate .25s var(--ease)}
   .dock.away{opacity:0;translate:0 calc(100% + 24px);pointer-events:none}
@@ -180,7 +180,7 @@ html.prerise main>section:not(.hero),html.prerise footer{opacity:0}
   h1{font-size:2.55rem}
   .sub{font-size:1.0625rem}
   .index{margin-top:32px}
-  .index li{grid-template-columns:minmax(0,1fr);gap:14px;padding:26px 0}
+  .index>li{grid-template-columns:minmax(0,1fr);gap:14px;padding:26px 0}
   .index .watch{grid-column:auto;flex-direction:row;flex-wrap:wrap;gap:6px 18px}
   h3{font-size:1.4rem}
   .mail{font-size:1.65rem}
