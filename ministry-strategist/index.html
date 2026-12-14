@@ -263,7 +263,15 @@ html.prerise main>section:not(.hero),html.prerise footer{opacity:0}
   .pt b{font-size:10px}.pt .ln{display:none}.pt.pl b{left:auto;right:16px}
   .plot{gap:6px 8px}
 }
-@media(max-width:520px){.steps{grid-template-columns:minmax(0,1fr)}.r{grid-template-columns:minmax(0,1fr) 40px 88px}.pill{padding:3px 8px}}
+@media(max-width:520px){.steps{grid-template-columns:minmax(0,1fr)}.pill{padding:3px 8px}}
+/* phones: the ledger drops the browser's figure margin, and each row becomes name and role on the left, net over verdict on the right, so nothing wraps into anything else */
+@media(max-width:900px){.stage{margin-inline:0}}
+@media(max-width:520px){
+  .r{grid-template-columns:minmax(0,1fr) auto;grid-template-areas:"who net" "who pill";gap:4px 12px;padding:12px 14px}
+  .r .who{grid-area:who}.r .net{grid-area:net;line-height:1.1}.r .pill{grid-area:pill;justify-self:end}
+  .r .who b{font-size:.9375rem;line-height:1.3}.r .who span{display:block;line-height:1.35}
+  .r.hd{grid-template-areas:"s n"}.r.hd span:nth-child(4){display:none}
+}
 @media(max-width:900px){.steps{row-gap:32px}.steps li::after{display:none}}
 @supports not ((backdrop-filter:blur(1px)) or (-webkit-backdrop-filter:blur(1px))){.dock,.top,.person{background:var(--glass-solid)}}
 </style>
