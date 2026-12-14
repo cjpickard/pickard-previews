@@ -45,7 +45,7 @@
   --container:1200px; --gutter:clamp(18px,4vw,48px);
   --bar-h:72px; --top:env(safe-area-inset-top); --bot:max(14px,env(safe-area-inset-bottom));
   --ease:cubic-bezier(.2,.8,.2,1); --soft:cubic-bezier(.45,0,.2,1);
-  --s:min(54svh,480px,40vw);
+  --s:min(54svh,460px,38vw);--out:.72;
 }
 *,*::before,*::after{box-sizing:border-box}
 html{overflow-x:clip;scroll-behavior:smooth;scroll-padding-top:calc(var(--bar-h) + 12px);-webkit-text-size-adjust:100%;background:var(--paper)}
@@ -73,7 +73,7 @@ p{margin:0;text-wrap:pretty} a{color:inherit} button{font:inherit;color:inherit}
 @supports not ((backdrop-filter:blur(1px)) or (-webkit-backdrop-filter:blur(1px))){.btn.glass{background:rgb(20 26 23 / .78)}}
 
 /* top bar: his mark in the centre like a record's label, the two sides on the left, the rest on the right */
-.top{position:fixed;z-index:30;inset:0 0 auto;padding-top:var(--top);transition:background-color .3s var(--ease),box-shadow .3s var(--ease)}
+.top{position:fixed;z-index:30;inset:0 0 auto;top:var(--bt,0px);padding-top:var(--top);transition:background-color .3s var(--ease),box-shadow .3s var(--ease)}
 .top.scrolled{background:rgb(13 19 16 / .8);-webkit-backdrop-filter:blur(16px) saturate(140%);backdrop-filter:blur(16px) saturate(140%);box-shadow:0 1px 0 var(--rule)}
 .top .in{height:var(--bar-h);display:grid;grid-template-columns:minmax(0,1fr) auto minmax(0,1fr);align-items:center;gap:24px;transition:height .3s var(--ease)}
 .top.scrolled .in{height:58px}
@@ -108,18 +108,18 @@ p{margin:0;text-wrap:pretty} a{color:inherit} button{font:inherit;color:inherit}
 /* front: the sleeve on the table, the record sliding out of it */
 .front{position:relative;isolation:isolate;overflow:hidden;min-height:calc(100svh - 30px);padding:calc(var(--bar-h) + var(--top) + clamp(20px,4svh,48px)) var(--gutter) clamp(32px,5svh,56px);display:grid;align-content:center;justify-items:center;gap:clamp(24px,4svh,40px)}
 .front::before{content:"";position:absolute;inset:0;z-index:-1;background:radial-gradient(60% 55% at 50% 42%,#18231c,transparent 72%)}
-.deck{position:relative;width:calc(var(--s) * 1.5);height:var(--s)}
+.deck{position:relative;width:calc(var(--s) * (var(--out) + .94));height:var(--s)}
 .sleeve{position:absolute;z-index:2;left:0;top:0;width:var(--s);height:var(--s);margin:0;box-shadow:0 1px 0 rgb(255 255 255 / .1) inset,0 30px 60px -24px rgb(0 0 0 / .85),0 8px 18px -8px rgb(0 0 0 / .6)}
 .sleeve img{width:100%;height:100%;object-fit:cover}
 .sleeve::after{content:"";position:absolute;inset:auto 0 0;height:40%;pointer-events:none;background:linear-gradient(transparent,rgb(6 9 8 / .18) 40%,rgb(6 9 8 / .52))}
 .sleeve .actions{position:absolute;z-index:2;left:0;right:0;bottom:clamp(16px,2.2vw,26px);display:flex;justify-content:center;padding-inline:14px}
-.deck .disc{position:absolute;z-index:1;top:3%;left:calc(var(--s) * .56);width:calc(var(--s) * .94);box-shadow:0 26px 50px -24px rgb(0 0 0 / .9)}
+.deck .disc{position:absolute;z-index:1;top:3%;left:calc(var(--s) * var(--out));width:calc(var(--s) * .94);box-shadow:0 26px 50px -24px rgb(0 0 0 / .9)}
 .deck .label .logo{height:52%}
 .sheen{position:absolute;inset:0;pointer-events:none;opacity:0;-webkit-mask:url(logo.png) center/contain no-repeat;mask:url(logo.png) center/contain no-repeat;background:linear-gradient(110deg,transparent 38%,rgb(214 236 196 / .95) 50%,transparent 62%);background-size:320% 100%;background-position:130% 0}
 .logo-wrap{position:relative;height:52%;display:grid}
 .logo-wrap .logo{height:100%}
 
-.strip{width:calc(var(--s) * 1.5);max-width:100%;display:grid;grid-template-columns:minmax(0,.78fr) minmax(0,1.22fr);gap:20px 36px;align-items:start}
+.strip{width:calc(var(--s) * (var(--out) + .94));max-width:100%;display:grid;grid-template-columns:minmax(0,.78fr) minmax(0,1.22fr);gap:20px 36px;align-items:start}
 .strip h1{font-size:clamp(1.5rem,1.1rem + .9vw,1.9rem);font-weight:500}
 .strip .sub{margin-top:8px;color:var(--ink-2);font-size:.9688rem}
 .signup-h{font-size:.9375rem;font-weight:500;margin-bottom:10px}
@@ -224,7 +224,7 @@ html.prerise .record,html.prerise .back{opacity:0}
   .top{animation:fade 1s var(--ease) .2s both}
 }
 @keyframes sleeve{from{opacity:0;translate:0 14px}}
-@keyframes slide{from{translate:calc(var(--s) * -.53) 0}}
+@keyframes slide{from{translate:calc(var(--s) * var(--out) * -.96) 0}}
 @keyframes turn{from{rotate:-220deg}}
 @keyframes sheen{0%{opacity:1;background-position:130% 0}99%{opacity:1;background-position:-30% 0}100%{opacity:0}}
 @keyframes fadeup{from{opacity:0;translate:0 10px}}
@@ -242,7 +242,7 @@ html.prerise .record,html.prerise .back{opacity:0}
   .back .grid{grid-template-columns:minmax(0,1fr)}
 }
 @media(max-width:760px){
-  :root{--bar-h:56px;--s:min(76vw,300px)}
+  :root{--bar-h:56px;--s:min(76vw,300px);--out:.5}
   body{font-size:16px}
   .top .in{grid-template-columns:44px minmax(0,1fr) 44px;gap:8px}
   .top.scrolled .in{height:52px}
@@ -253,8 +253,6 @@ html.prerise .record,html.prerise .back{opacity:0}
   .menu-btn{display:inline-flex;align-items:center;justify-content:center;width:44px;height:44px;border:0;border-radius:50%;background:transparent;cursor:pointer}
   .menu-btn svg{width:22px;height:22px;stroke:currentColor;stroke-width:1.6;fill:none}
   .front{justify-items:start;align-content:start;min-height:0;padding-top:calc(var(--bar-h) + var(--top) + 20px)}
-  .deck{width:calc(var(--s) * 1.34)}
-  .deck .disc{left:calc(var(--s) * .4)}
   .sleeve .actions .btn{min-height:46px;padding:0 20px;font-size:.9375rem}
   .strip{width:100%;grid-template-columns:minmax(0,1fr);gap:22px}
   .side-h h2{font-size:1.6rem}
@@ -485,7 +483,7 @@ if(!still&&'IntersectionObserver' in window){
 document.documentElement.classList.remove('prerise');
 
 /* the bar settles once the page moves */
-const bar=document.getElementById('top');const setTop=()=>bar.classList.toggle('scrolled',scrollY>24);setTop();addEventListener('scroll',setTop,{passive:true});
+const bar=document.getElementById('top'),bn=document.querySelector('.banner');const setTop=()=>{bar.classList.toggle('scrolled',scrollY>24);bar.style.setProperty('--bt',Math.max(0,bn.offsetHeight-scrollY)+'px')};addEventListener('resize',setTop);setTop();addEventListener('scroll',setTop,{passive:true});
 
 /* phone menu sheet */
 const mb=document.querySelector('.menu-btn'),sh=document.getElementById('sheet');
