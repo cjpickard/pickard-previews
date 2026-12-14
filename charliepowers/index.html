@@ -38,7 +38,7 @@
 :root{
   color-scheme:light;
   --night:#0d1210; --night-2:#161d1a; --on-night:#eee9de; --on-night-2:#b8bcb2; --rule-night:rgb(238 233 222 / .16);
-  --candle:#f1dfb2; --candle-ink:#14130f; --glow:255 236 196;
+  --candle:#f1dfb2; --candle-ink:#14130f; --glow:255 226 168;
   --paper:#e7e5df; --paper-2:#dcd9d1; --ink:#151816; --ink-2:#353a36; --muted:#565b56;
   --rule:rgb(21 24 22 / .13); --rule-strong:rgb(21 24 22 / .32);
   --focus:#151816;
@@ -62,21 +62,23 @@ p{margin:0;text-wrap:pretty} a{color:inherit} button{font:inherit;color:inherit}
 .night-ui :focus-visible,.hero :focus-visible,.join :focus-visible,.top :focus-visible{outline-color:var(--candle)}
 
 /* header: night glass, pinned; settles on scroll */
-.top{position:sticky;top:0;z-index:30;color:var(--on-night);background:var(--glass-night);-webkit-backdrop-filter:blur(18px) saturate(140%);backdrop-filter:blur(18px) saturate(140%);border-bottom:1px solid var(--edge-night)}
+.top{position:sticky;top:0;z-index:30;color:var(--on-night);background:var(--glass-night);transition:background-color .3s;-webkit-backdrop-filter:blur(18px) saturate(140%);backdrop-filter:blur(18px) saturate(140%);border-bottom:1px solid var(--edge-night)}
 @supports not ((backdrop-filter:blur(1px)) or (-webkit-backdrop-filter:blur(1px))){.top{background:var(--glass-night-solid)}}
 .top .in{height:var(--bar-h);display:flex;align-items:center;gap:22px;transition:height .25s var(--ease)}
+.top.scrolled{background:rgb(13 18 16 / .9)}
 .top.scrolled .in{height:calc(var(--bar-h) - 10px)}
 .mark{display:inline-flex;align-items:center;gap:12px;text-decoration:none;font-family:var(--display);font-size:1.2rem;white-space:nowrap;transform-origin:left center;transition:scale .25s var(--ease)}
 .top.scrolled .mark{scale:.94}
-.mark img{width:30px;height:30px;object-fit:cover;object-position:50% 35%}
+.mark .logo{width:30px;height:30px;overflow:hidden;flex:none}
+.mark .logo img{width:100%;height:100%;scale:2.1;translate:0 9%}
 .top nav{display:flex;gap:2px;margin-left:auto;font-size:.9375rem}
 .top nav a{padding:8px 12px;text-decoration:none;color:var(--on-night-2);border-bottom:1px solid transparent;transition:color .2s}
 .top nav a:hover,.top nav a[aria-current=true]{color:var(--on-night);border-bottom-color:var(--rule-night)}
 
 .btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;min-height:50px;padding:0 24px;border-radius:999px;border:1px solid var(--rule-strong);font-weight:500;text-decoration:none;white-space:nowrap;cursor:pointer;background:none;transition:background-color .2s var(--ease),border-color .2s var(--ease),color .2s var(--ease),transform .12s}
 .btn:active{transform:scale(.98)}
-.btn.light{background:var(--candle);border-color:var(--candle);color:var(--candle-ink);box-shadow:inset 0 1px 0 rgb(255 255 255 / .55),0 10px 30px -12px rgb(var(--glow) / .55)}
-.btn.light:hover{background:#fff7e4;border-color:#fff7e4}
+.btn.candle{background:var(--candle);border-color:var(--candle);color:var(--candle-ink);box-shadow:inset 0 1px 0 rgb(255 255 255 / .55),0 10px 30px -12px rgb(var(--glow) / .55)}
+.btn.candle:hover{background:#fff7e4;border-color:#fff7e4}
 .btn.ink{background:var(--ink);border-color:var(--ink);color:var(--paper);box-shadow:inset 0 1px 0 rgb(255 255 255 / .16),0 8px 18px -10px rgb(10 12 11 / .6)}
 .btn.ink:hover{background:#2b302d;border-color:#2b302d}
 .btn.line-night{border-color:var(--rule-night);color:var(--on-night)}
@@ -89,14 +91,14 @@ p{margin:0;text-wrap:pretty} a{color:inherit} button{font:inherit;color:inherit}
 
 /* hero: night in the redwoods, feathered into the mist below */
 .hero{position:relative;isolation:isolate;color:var(--on-night);padding-block:clamp(56px,7vw,104px) clamp(150px,16vw,230px)}
-.hero::before{content:"";position:absolute;inset:-80px 0 0;z-index:-3;background:radial-gradient(120% 70% at 75% 30%,var(--night-2),var(--night) 60%);-webkit-mask-image:linear-gradient(#000 calc(100% - 210px),transparent);mask-image:linear-gradient(#000 calc(100% - 210px),transparent)}
+.hero::before{content:"";position:absolute;inset:-80px 0 0;z-index:-3;background:radial-gradient(120% 70% at 75% 30%,var(--night-2),var(--night) 60%);-webkit-mask-image:linear-gradient(#000 calc(100% - 210px),transparent);mask-image:linear-gradient(#000 calc(100% - 150px),transparent)}
 .hero::after{content:"";position:absolute;inset:-80px 0 0;z-index:-1;pointer-events:none;background:var(--grain);opacity:.06;mix-blend-mode:overlay;-webkit-mask-image:linear-gradient(#000 40%,transparent 92%);mask-image:linear-gradient(#000 40%,transparent 92%)}
 .hero .grid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(40px,6vw,96px);align-items:center}
 .hero .copy{display:flex;flex-direction:column;gap:24px;position:relative;z-index:2}
 h1{font-size:clamp(3.6rem,1.2rem + 7vw,7.6rem);line-height:.92;letter-spacing:-.035em;font-weight:400}
 h1 .l{display:block}
 .lede{font-size:clamp(1.0625rem,1rem + .35vw,1.3rem);color:var(--on-night-2);max-width:30ch}
-.lede b{font-weight:500;color:var(--on-night)}
+.lede b{font-weight:500;color:var(--on-night);white-space:nowrap}
 .actions{display:flex;flex-wrap:wrap;align-items:center;gap:14px 24px;margin-top:6px}
 
 /* the cover, and the light that leaves it */
@@ -107,13 +109,13 @@ h1 .l{display:block}
 /* light origin = the glowing wings in the photo, 48% across and 24% down */
 .light{position:absolute;left:48%;top:24%;width:0;height:0;z-index:0;pointer-events:none}
 .light span{position:absolute;left:0;top:0;translate:-50% -50%;border-radius:50%;display:block}
-.light .halo{width:min(150vw,1500px);aspect-ratio:1;background:radial-gradient(closest-side,rgb(var(--glow) / .30),rgb(var(--glow) / .12) 30%,rgb(var(--glow) / .04) 58%,transparent 78%)}
+.light .halo{width:min(150vw,1500px);aspect-ratio:1;background:radial-gradient(closest-side,rgb(var(--glow) / .34),rgb(var(--glow) / .14) 28%,rgb(var(--glow) / .05) 56%,transparent 78%)}
 .light .wing{width:min(118vw,1100px);height:170px;background:radial-gradient(closest-side,rgb(var(--glow) / .34),rgb(var(--glow) / .1) 45%,transparent 75%);filter:blur(6px)}
 .light .wing.l{transform-origin:100% 50%;rotate:-9deg;translate:-100% -50%}
 .light .wing.r{transform-origin:0 50%;rotate:9deg;translate:0 -50%}
 .light .wing.l,.light .wing.r{width:min(60vw,560px)}
-.light .wing.l{background:radial-gradient(farthest-side at 100% 50%,rgb(var(--glow) / .42),rgb(var(--glow) / .1) 50%,transparent)}
-.light .wing.r{background:radial-gradient(farthest-side at 0 50%,rgb(var(--glow) / .42),rgb(var(--glow) / .1) 50%,transparent)}
+.light .wing.l{background:radial-gradient(farthest-side at 100% 50%,rgb(var(--glow) / .55),rgb(var(--glow) / .14) 50%,transparent)}
+.light .wing.r{background:radial-gradient(farthest-side at 0 50%,rgb(var(--glow) / .55),rgb(var(--glow) / .14) 50%,transparent)}
 .light .core{width:120px;height:80px;z-index:2;background:radial-gradient(closest-side,rgb(255 250 235 / .55),transparent);mix-blend-mode:screen}
 .cover .flare{position:absolute;z-index:2;left:48%;top:24%;width:46%;aspect-ratio:2/1;translate:-50% -50%;border-radius:50%;pointer-events:none;background:radial-gradient(closest-side,rgb(255 248 228 / .5),transparent);mix-blend-mode:screen;opacity:.35}
 
@@ -147,7 +149,6 @@ section{padding-block:clamp(72px,9vw,128px)}
 .listen{display:flex;flex-wrap:wrap;align-items:center;gap:14px 24px;margin-top:28px}
 
 /* about: the portrait and the facts beside it */
-.about{background:var(--paper-2)}
 .pair{display:grid;grid-template-columns:minmax(0,.85fr) minmax(0,1.15fr);gap:clamp(32px,6vw,96px);align-items:center}
 .pair figure{margin:0;max-width:460px}
 .pair img{width:100%;aspect-ratio:4/5;object-fit:cover;object-position:50% 30%;border-radius:var(--radius)}
@@ -157,20 +158,21 @@ section{padding-block:clamp(72px,9vw,128px)}
 .trust{margin-top:10px;padding-top:18px;border-top:1px solid var(--rule);font-size:.9375rem;color:var(--muted)}
 
 /* join: back into the night, edges feathered, the same grain */
-.join{position:relative;isolation:isolate;color:var(--on-night);--f:180px;padding-block:calc(var(--f) + 30px)}
-.join::before{content:"";position:absolute;inset:0;z-index:-2;background:radial-gradient(70% 60% at 30% 50%,var(--night-2),var(--night));-webkit-mask-image:linear-gradient(transparent,#000 var(--f),#000 calc(100% - var(--f)),transparent);mask-image:linear-gradient(transparent,#000 var(--f),#000 calc(100% - var(--f)),transparent)}
-.join::after{content:"";position:absolute;inset:0;z-index:-1;pointer-events:none;background:var(--grain);opacity:.06;mix-blend-mode:overlay;-webkit-mask-image:linear-gradient(transparent,#000 40%,#000 60%,transparent);mask-image:linear-gradient(transparent,#000 40%,#000 60%,transparent)}
+.join{position:relative;isolation:isolate;color:var(--on-night);--f:150px;padding-block:calc(var(--f) + 40px) 72px}
+.join::before{content:"";position:absolute;inset:0;z-index:-2;background:radial-gradient(70% 60% at 30% 50%,var(--night-2),var(--night));-webkit-mask-image:linear-gradient(transparent,#000 var(--f));mask-image:linear-gradient(transparent,#000 var(--f))}
+.join::after{content:"";position:absolute;inset:0;z-index:-1;pointer-events:none;background:var(--grain);opacity:.06;mix-blend-mode:overlay;-webkit-mask-image:linear-gradient(transparent,#000 50%);mask-image:linear-gradient(transparent,#000 50%)}
 .join .in{display:flex;flex-wrap:wrap;align-items:end;justify-content:space-between;gap:28px 48px}
 .join .in>div{display:flex;flex-direction:column;gap:16px;max-width:36ch}
 .join p{color:var(--on-night-2)}
 
-footer{padding-block:24px 56px;font-size:.9375rem;color:var(--muted)}
-footer .in{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:18px 32px;border-top:1px solid var(--rule);padding-top:28px}
+footer{padding-block:0 56px;font-size:.9375rem;color:var(--on-night-2);background:var(--night)}
+footer .in{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:18px 32px;padding-top:28px;box-shadow:0 -1px 0 var(--rule-night)}
 footer .who{display:flex;align-items:center;gap:14px}
-footer .who img{width:40px;height:40px;object-fit:cover;object-position:50% 35%;filter:invert(1) brightness(.3)}
+footer .who img{width:56px;height:56px}
 footer nav{display:flex;flex-wrap:wrap;gap:6px 22px}
 footer a{text-decoration:none}
-footer a:hover{color:var(--ink)}
+footer a:hover{color:var(--on-night)}
+footer :focus-visible{outline-color:var(--candle)}
 .sr{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
 
 /* phones: menu sheet and a bottom bar */
@@ -245,7 +247,7 @@ html.prerise main>section:not(.hero),html.prerise footer{opacity:0}
 <div class="banner">Preview by Pickard Sites · not yet live</div>
 <header class="top">
   <div class="wrap in">
-    <a class="mark" href="#" aria-label="Charlie Powers, back to top"><img src="https://charliepowers.net/_assets/82AD0919-3C0A-4058-A137-94FDCD0F16BE?fit=clip&amp;q=80&amp;w=120&amp;auto=compress,format" width="30" height="30" alt=""><span>Charlie Powers</span></a>
+    <a class="mark" href="#" aria-label="Charlie Powers, back to top"><span class="logo"><img src="https://charliepowers.net/_assets/82AD0919-3C0A-4058-A137-94FDCD0F16BE?fit=clip&amp;q=80&amp;w=160&amp;auto=compress,format" width="30" height="30" alt=""></span><span>Charlie Powers</span></a>
     <nav aria-label="Main">
       <a href="#music" data-s="music">Music</a>
       <a href="#about" data-s="about">About</a>
@@ -269,7 +271,7 @@ html.prerise main>section:not(.hero),html.prerise footer{opacity:0}
         <h1 id="h1"><span class="l">Charlie</span> <span class="l">Powers</span></h1>
         <p class="lede">Alternative R&amp;B from Oceanside, California. The new album, <b>1 delicate 0</b>, is out now.</p>
         <div class="actions" id="heroActions">
-          <a class="btn light" href="https://venice.lnk.to/1-delicate-0">Listen to the album</a>
+          <a class="btn candle" href="https://venice.lnk.to/1-delicate-0">Listen to the album</a>
           <a class="textlink" href="#music">Watch the videos</a>
         </div>
       </div>
@@ -334,14 +336,14 @@ html.prerise main>section:not(.hero),html.prerise footer{opacity:0}
         <h2 class="st" style="--i:0">Be a part of the story</h2>
         <p class="st" style="--i:1">Talk with other listeners about the songs in the 1 delicate 0 Discord.</p>
       </div>
-      <a class="btn light st" style="--i:2" href="https://discord.gg/1delicate0">Join the Discord</a>
+      <a class="btn candle st" style="--i:2" href="https://discord.gg/1delicate0">Join the Discord</a>
     </div>
   </section>
 </main>
 
 <footer>
   <div class="wrap in">
-    <p class="who"><img src="https://charliepowers.net/_assets/82AD0919-3C0A-4058-A137-94FDCD0F16BE?fit=clip&amp;q=80&amp;w=120&amp;auto=compress,format" width="40" height="40" alt="">Charlie Powers, Oceanside, California</p>
+    <p class="who"><img src="https://charliepowers.net/_assets/82AD0919-3C0A-4058-A137-94FDCD0F16BE?fit=clip&amp;q=80&amp;w=160&amp;auto=compress,format" width="56" height="56" alt="">Charlie Powers, Oceanside, California</p>
     <nav aria-label="Elsewhere">
       <a href="https://music.apple.com/us/artist/charlie-powers/1086294332">Apple Music</a>
       <a href="https://www.youtube.com/channel/UCTnRswZ4Jqwc7mkWq0RJIPQ">YouTube</a>
@@ -352,7 +354,7 @@ html.prerise main>section:not(.hero),html.prerise footer{opacity:0}
 
 <nav class="dock away" aria-label="Quick actions">
   <a class="btn line-night" href="#music">Watch</a>
-  <a class="btn light" href="https://venice.lnk.to/1-delicate-0">Listen</a>
+  <a class="btn candle" href="https://venice.lnk.to/1-delicate-0">Listen</a>
 </nav>
 
 <script>
