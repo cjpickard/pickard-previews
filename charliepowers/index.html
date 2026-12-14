@@ -91,7 +91,7 @@ p{margin:0;text-wrap:pretty} a{color:inherit} button{font:inherit;color:inherit}
 
 /* hero: night in the redwoods, feathered into the mist below */
 .hero{position:relative;isolation:isolate;color:var(--on-night);padding-block:clamp(56px,7vw,104px) clamp(150px,16vw,230px)}
-.hero::before{content:"";position:absolute;inset:-80px 0 0;z-index:-3;background:radial-gradient(120% 70% at 75% 30%,var(--night-2),var(--night) 60%);-webkit-mask-image:linear-gradient(#000 calc(100% - 210px),transparent);mask-image:linear-gradient(#000 calc(100% - 150px),transparent)}
+.hero::before{content:"";position:absolute;inset:-80px 0 0;z-index:-3;background:radial-gradient(120% 70% at 75% 30%,var(--night-2),var(--night) 60%);-webkit-mask-image:linear-gradient(#000 calc(100% - 210px),transparent);mask-image:linear-gradient(#000 calc(100% - 110px),transparent)}
 .hero::after{content:"";position:absolute;inset:-80px 0 0;z-index:-1;pointer-events:none;background:var(--grain);opacity:.06;mix-blend-mode:overlay;-webkit-mask-image:linear-gradient(#000 40%,transparent 92%);mask-image:linear-gradient(#000 40%,transparent 92%)}
 .hero .grid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(40px,6vw,96px);align-items:center}
 .hero .copy{display:flex;flex-direction:column;gap:24px;position:relative;z-index:2}
@@ -114,8 +114,8 @@ h1 .l{display:block}
 .light .wing.l{transform-origin:100% 50%;rotate:-9deg;translate:-100% -50%}
 .light .wing.r{transform-origin:0 50%;rotate:9deg;translate:0 -50%}
 .light .wing.l,.light .wing.r{width:min(60vw,560px)}
-.light .wing.l{background:radial-gradient(farthest-side at 100% 50%,rgb(var(--glow) / .55),rgb(var(--glow) / .14) 50%,transparent)}
-.light .wing.r{background:radial-gradient(farthest-side at 0 50%,rgb(var(--glow) / .55),rgb(var(--glow) / .14) 50%,transparent)}
+.light .wing.l{background:radial-gradient(farthest-side at 100% 50%,rgb(var(--glow) / .7),rgb(var(--glow) / .18) 50%,transparent)}
+.light .wing.r{background:radial-gradient(farthest-side at 0 50%,rgb(var(--glow) / .7),rgb(var(--glow) / .18) 50%,transparent)}
 .light .core{width:120px;height:80px;z-index:2;background:radial-gradient(closest-side,rgb(255 250 235 / .55),transparent);mix-blend-mode:screen}
 .cover .flare{position:absolute;z-index:2;left:48%;top:24%;width:46%;aspect-ratio:2/1;translate:-50% -50%;border-radius:50%;pointer-events:none;background:radial-gradient(closest-side,rgb(255 248 228 / .5),transparent);mix-blend-mode:screen;opacity:.35}
 
@@ -219,8 +219,8 @@ html.prerise main>section:not(.hero),html.prerise footer{opacity:0}
   .top nav,.top .btn{display:none}
   .menu-btn{display:inline-flex;margin-left:auto;align-items:center;justify-content:center;min-height:44px;min-width:74px;padding:0 16px;border:1px solid var(--rule-night);border-radius:999px;background:transparent;color:var(--on-night);font-size:.9375rem;cursor:pointer}
   body{padding-bottom:calc(var(--bot) + 76px)}
-  .hero{padding-top:28px;padding-bottom:150px}
-  .hero::before{-webkit-mask-image:linear-gradient(#000 calc(100% - 150px),transparent);mask-image:linear-gradient(#000 calc(100% - 150px),transparent)}
+  .hero{padding-top:28px;padding-bottom:120px}
+  .hero::before{-webkit-mask-image:linear-gradient(#000 calc(100% - 90px),transparent);mask-image:linear-gradient(#000 calc(100% - 90px),transparent)}
   .hero .grid{grid-template-columns:minmax(0,1fr);gap:34px}
   .cover{order:-1;justify-self:center;max-width:min(400px,100%)}
   .light .halo{width:150vw}
