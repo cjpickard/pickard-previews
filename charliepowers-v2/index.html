@@ -494,7 +494,9 @@ let y0=0;addEventListener('scroll',()=>{if(sh.hidden){y0=scrollY}else if(Math.ab
 
 /* phone: one corner Listen button, shown once the cover's own button has scrolled away */
 const corner=document.getElementById('corner'),ha=document.getElementById('heroActions');
-if('IntersectionObserver' in window){new IntersectionObserver(es=>{for(const e of es)corner.classList.toggle('away',e.isIntersecting||e.boundingClientRect.top>0)}).observe(ha)}else corner.classList.remove('away');
+let early=true,atBack=false;const setC=()=>corner.classList.toggle('away',early||atBack);
+if('IntersectionObserver' in window){new IntersectionObserver(es=>{for(const e of es){early=e.isIntersecting||e.boundingClientRect.top>0;setC()}}).observe(ha);
+  new IntersectionObserver(es=>{for(const e of es){atBack=e.isIntersecting||e.boundingClientRect.top<0;setC()}},{rootMargin:'0px 0px -35% 0px'}).observe(document.getElementById('back'))}else corner.classList.remove('away');
 }
 </script>
 </body>
