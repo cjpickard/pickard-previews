@@ -326,7 +326,9 @@ const fitAll=()=>{for(const el of box.children)fitEl(el)};
 fitAll();addEventListener('resize',fitAll,{passive:true});
 
 /* the bar and the phone's corner button wait until the cold open has scrolled away */
-new IntersectionObserver(es=>{const past=!es[0].isIntersecting;topbar.classList.toggle('past',past);corner.classList.toggle('away',!past)},{rootMargin:'-60px 0px 0px 0px'}).observe(cold);
+let pastCold=false,atCredits=false;const setCorner=()=>corner.classList.toggle('away',!pastCold||atCredits);
+new IntersectionObserver(es=>{pastCold=!es[0].isIntersecting;topbar.classList.toggle('past',pastCold);setCorner()},{rootMargin:'-60px 0px 0px 0px'}).observe(cold);
+new IntersectionObserver(es=>{atCredits=es[0].isIntersecting;setCorner()},{rootMargin:'0px 0px -20% 0px'}).observe(document.getElementById('credits'));
 
 /* section marker in the bar */
 const links=[...document.querySelectorAll('[data-s]')];
