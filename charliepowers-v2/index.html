@@ -466,14 +466,14 @@ const armAngle=r=>{const a=r*.5,dx=P.x-C.x,dy=P.y-C.y,d=Math.hypot(dx,dy);
   const l=(a*a-L*L+d*d)/(2*d),h=Math.sqrt(Math.max(a*a-l*l,0));
   const mx=C.x+l*dx/d,my=C.y+l*dy/d;
   const t1={x:mx+h*dy/d,y:my-h*dx/d},t2={x:mx-h*dy/d,y:my+h*dx/d};
-  const t=t1.y<t2.y?t1:t2;return Math.atan2(t.y-P.y,t.x-P.x)*180/Math.PI};
+  const t=t1.y<t2.y?t1:t2;const g=Math.atan2(t.y-P.y,t.x-P.x)*180/Math.PI;return g<0?g+360:g};
 /* turning the record over: the arm lifts away, the record rises, turns over to show the other side, settles, and the arm drops back */
 const sideName=s=>s?'Side B':'Side A';
 const turnTo=s=>{
   if(still){flip.classList.toggle('b',s===1);shown=s;nowS.textContent=sideName(s);return}
   busy=true;player.classList.add('turning');pcol.classList.add('turning');
   nowS.textContent=s?'Turning over to side B':'Back to side A';
-  arm.style.rotate=(armAngle(.96)+20).toFixed(2)+'deg';
+  arm.style.rotate='100deg'; /* parked beside the record, off the vinyl */
   const from=shown?180:0,to=s?180:0;
   setTimeout(()=>{
     const a=flip.animate([
