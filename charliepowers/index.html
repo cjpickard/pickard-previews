@@ -114,15 +114,19 @@ p{margin:0;text-wrap:pretty} a{color:inherit} button{font:inherit;color:inherit}
 .btn.big{min-height:58px;padding:0 36px;font-size:1.0625rem}
 
 @media(min-width:901px){
-  .hero .stack{display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr);grid-template-rows:1fr auto auto auto 1fr;grid-template-areas:". cover" "logo cover" "signup cover" "listen cover" ". cover";column-gap:clamp(48px,7vw,120px);row-gap:clamp(26px,2.6vw,36px);align-items:start;justify-items:start;text-align:left}
+  .hero .stack{display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr);grid-template-rows:1fr auto auto 1fr;grid-template-areas:". cover" "logo cover" "signup cover" ". cover";column-gap:clamp(48px,7vw,120px);row-gap:clamp(26px,2.6vw,36px);align-items:start;justify-items:start;text-align:left}
   .hero .sigil{grid-area:logo}
   .hero .signup{grid-area:signup;align-items:flex-start;width:min(100%,500px)}
   .hero .signup-note{max-width:62ch}
-  .hero .actions{grid-area:listen;justify-content:flex-start}
   .hero .cover{grid-area:cover;align-self:center;justify-self:end;max-width:560px}
 }
 
-/* the cover, and the light that leaves it */
+/* the cover, and the light that leaves it. Listen sits on the photo in clear glass. */
+.cover .art::after{content:"";position:absolute;inset:auto 0 0;height:38%;pointer-events:none;background:linear-gradient(transparent,rgb(6 9 8 / .5))}
+.cover .actions{position:absolute;z-index:2;left:0;right:0;bottom:clamp(18px,2.4vw,28px);display:flex;justify-content:center;padding-inline:16px}
+.btn.glass{color:#fff;border:1px solid rgb(255 255 255 / .42);background:linear-gradient(180deg,rgb(255 255 255 / .26),rgb(255 255 255 / .08));-webkit-backdrop-filter:blur(22px) saturate(180%);backdrop-filter:blur(22px) saturate(180%);box-shadow:inset 0 1px 0 rgb(255 255 255 / .6),inset 0 -1px 0 rgb(255 255 255 / .12),0 12px 32px -14px rgb(0 0 0 / .7);text-shadow:0 1px 2px rgb(0 0 0 / .35);font-weight:600}
+.btn.glass:hover{background:linear-gradient(180deg,rgb(255 255 255 / .34),rgb(255 255 255 / .14));border-color:rgb(255 255 255 / .6)}
+@supports not ((backdrop-filter:blur(1px)) or (-webkit-backdrop-filter:blur(1px))){.btn.glass{background:rgb(20 26 23 / .78)}}
 .cover{position:relative;margin:0;width:100%;max-width:440px}
 .cover .art{position:relative;z-index:1;border-radius:var(--radius);overflow:hidden;box-shadow:0 40px 80px -40px rgb(0 0 0 / .9),0 0 0 1px rgb(255 255 255 / .06)}
 .cover .art img{width:100%;aspect-ratio:1;object-fit:cover}
@@ -245,7 +249,7 @@ footer :focus-visible{outline-color:var(--candle)}
 html.prerise main>section:not(.hero):not(.music),html.prerise footer{opacity:0}
 @media(prefers-reduced-motion:no-preference){
   .sigil,.signup,.hero .actions{animation:lift 1s var(--ease) both}
-  .signup{animation-delay:.14s}.hero .actions{animation-delay:.5s}
+  .signup{animation-delay:.14s}.hero .actions{animation-delay:.9s}
   .sigil{animation:sigil 1.6s var(--soft) both}
   .cover .art{animation:arrive 1.4s var(--soft) both}
   .cover .art img{animation:settle 3s var(--soft) both}
@@ -350,11 +354,11 @@ html.prerise main>section:not(.hero):not(.music),html.prerise footer{opacity:0}
         <div class="light" aria-hidden="true"><span class="halo"></span><span class="wing l"></span><span class="wing r"></span><span class="core"></span></div>
         <div class="art">
           <img src="https://charliepowers.net/_assets/15F893FF-AAB8-4891-8ED1-BF6959BB39AB?fit=clip&amp;q=78&amp;w=1000&amp;auto=compress,format" srcset="https://charliepowers.net/_assets/15F893FF-AAB8-4891-8ED1-BF6959BB39AB?fit=clip&amp;q=78&amp;w=600&amp;auto=compress,format 600w, https://charliepowers.net/_assets/15F893FF-AAB8-4891-8ED1-BF6959BB39AB?fit=clip&amp;q=78&amp;w=1000&amp;auto=compress,format 1000w, https://charliepowers.net/_assets/15F893FF-AAB8-4891-8ED1-BF6959BB39AB?fit=clip&amp;q=78&amp;w=1400&amp;auto=compress,format 1400w" sizes="(max-width:900px) 84vw, 560px" width="1400" height="1400" alt="The 1 delicate 0 cover: Charlie stands in a redwood forest as a bird of white light flies above his head." fetchpriority="high">
+          <div class="actions" id="heroActions"><a class="btn glass big" href="https://venice.lnk.to/1-delicate-0">Listen to the album</a></div>
         </div>
         <span class="flare" aria-hidden="true"></span>
         <figcaption>1 delicate 0, 2026</figcaption>
       </figure>
-      <div class="actions" id="heroActions"><a class="btn candle big" href="https://venice.lnk.to/1-delicate-0">Listen to the album</a></div>
     </div>
   </section>
 
