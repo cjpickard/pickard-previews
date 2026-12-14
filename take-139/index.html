@@ -153,11 +153,11 @@ html.prerise main>section:not(.hero),html.prerise footer{opacity:0}
   .deep.rise .layers li::before{content:"";position:absolute;left:0;right:0;top:-2px;height:2px;background:var(--c);scale:0 1;transform-origin:left;transition:scale .9s var(--ease)}
   .deep.rise .layers li::after{content:"";position:absolute;left:0;top:-4px;width:44px;height:6px;border-radius:6px;background:radial-gradient(closest-side,color-mix(in srgb,var(--c) 60%,#fff),transparent);opacity:0;pointer-events:none}
   .deep.rise .layers li>*{opacity:0;translate:0 10px;transition:opacity .7s var(--ease),translate .7s var(--ease)}
-  .deep.rise.shown .layers li::before{scale:1 1;transition-delay:calc(.25s + var(--d) * .38s)}
-  .deep.rise.shown .layers li::after{animation:glint 1.1s var(--ease) calc(.3s + var(--d) * .38s) both}
-  .deep.rise.shown .layers li>*{opacity:1;translate:0 0}
-  .deep.rise.shown .layers li>h3{transition-delay:calc(.55s + var(--d) * .38s)}
-  .deep.rise.shown .layers li>p{transition-delay:calc(.65s + var(--d) * .38s)}
+  .deep.rise .layers.go li::before{scale:1 1;transition-delay:calc(.25s + var(--d) * .38s)}
+  .deep.rise .layers.go li::after{animation:glint 1.1s var(--ease) calc(.3s + var(--d) * .38s) both}
+  .deep.rise .layers.go li>*{opacity:1;translate:0 0}
+  .deep.rise .layers.go li>h3{transition-delay:calc(.55s + var(--d) * .38s)}
+  .deep.rise .layers.go li>p{transition-delay:calc(.65s + var(--d) * .38s)}
 }
 @keyframes glint{0%{opacity:0;left:0}25%{opacity:1}100%{opacity:0;left:calc(100% - 44px)}}
 @media(prefers-reduced-motion:reduce){
@@ -197,7 +197,7 @@ html.prerise main>section:not(.hero),html.prerise footer{opacity:0}
 @media(max-width:520px) and (prefers-reduced-motion:no-preference){
   .deep.rise .layers li{border-left-color:color-mix(in srgb,var(--c) 16%,transparent)}
   .deep.rise .layers li::before{left:-2px;right:auto;top:0;bottom:0;width:2px;height:auto;scale:1 0;transform-origin:top}
-  .deep.rise.shown .layers li::before{scale:1 1}
+  .deep.rise .layers.go li::before{scale:1 1}
   .deep.rise .layers li::after{display:none}
 }
 </style>
@@ -306,6 +306,8 @@ if(!still){setTimeout(roll,250);num.closest('a').addEventListener('mouseenter',(
 if(!still&&'IntersectionObserver' in window){
   const rise=new IntersectionObserver(es=>{for(const e of es)if(e.isIntersecting){e.target.classList.add('shown');rise.unobserve(e.target)}},{rootMargin:'0px 0px -6% 0px'});
   for(const el of document.querySelectorAll('main>section:not(.hero),footer')){el.classList.add('rise');rise.observe(el)}
+  const layers=document.querySelector('.deep .layers');
+  if(layers){const lo=new IntersectionObserver(es=>{for(const e of es)if(e.isIntersecting){layers.classList.add('go');lo.disconnect()}},{threshold:.6});lo.observe(layers)}
 }
 const mb=document.querySelector('.menu-btn'),sh=document.getElementById('sheet'),bar=document.querySelector('.top');
 const setMenu=o=>{mb.setAttribute('aria-expanded',o);mb.textContent=o?'Close':'Menu';sh.hidden=!o;if(o){sh.style.top=(bar.getBoundingClientRect().bottom+8)+'px';sh.querySelector('a').focus({preventScroll:true})}};
