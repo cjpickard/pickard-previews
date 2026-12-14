@@ -45,12 +45,12 @@
   --font-body:"Albert Sans",system-ui,-apple-system,sans-serif;
   --radius:4px; --radius-s:2px;
   --container:1160px; --gutter:clamp(18px,4vw,48px);
-  --bar-h:64px; --top:max(10px,env(safe-area-inset-top)); --bot:env(safe-area-inset-bottom);
+  --banner:28px; --bar-h:64px; --top:max(10px,env(safe-area-inset-top)); --bot:env(safe-area-inset-bottom);
   --ease:cubic-bezier(.2,.8,.2,1);
   --text-display:clamp(2.6rem,1.4rem + 3.9vw,4.6rem); --text-h2:clamp(2rem,1.4rem + 2vw,3rem);
 }
 *,*::before,*::after{box-sizing:border-box}
-html{overflow-x:clip;scroll-behavior:smooth;scroll-padding-top:calc(var(--top) + var(--bar-h) + 18px);-webkit-text-size-adjust:100%}
+html{overflow-x:clip;scroll-behavior:smooth;scroll-padding-top:calc(var(--banner) + var(--top) + var(--bar-h) + 18px);-webkit-text-size-adjust:100%}
 body{margin:0;overflow-x:clip;background:var(--paper);color:var(--ink);font:17px/1.6 var(--font-body);-webkit-font-smoothing:antialiased}
 img{display:block;max-width:100%;height:auto}
 h1,h2,h3{font-family:var(--font-display);font-weight:400;margin:0;line-height:1.06;letter-spacing:-.01em;overflow-wrap:break-word;min-width:0;text-wrap:balance}
@@ -73,13 +73,13 @@ figcaption,.cap{font-size:.875rem;color:var(--muted);margin-top:12px}
 .btn:not(.primary):hover{border-color:var(--ink)}
 .btn:active{transform:scale(.98)}
 
-.banner{background:var(--ink);color:var(--paper);font-size:.8125rem;text-align:center;padding:6px 12px}
+.banner{position:fixed;z-index:31;inset:0 0 auto 0;height:var(--banner);display:grid;place-items:center;background:var(--ink);color:var(--paper);font-size:.8125rem;padding:0 12px}
 
 .glass{background:var(--glass);-webkit-backdrop-filter:blur(18px) saturate(140%);backdrop-filter:blur(18px) saturate(140%);border:1px solid var(--edge);box-shadow:0 14px 34px -18px var(--drop)}
 @supports not ((backdrop-filter:blur(1px)) or (-webkit-backdrop-filter:blur(1px))){.glass{background:var(--glass-solid)}}
 
 /* top bar: clear at the top, dark glass once the page scrolls beneath it */
-.top{position:fixed;z-index:30;top:var(--top);left:var(--gutter);right:var(--gutter);max-width:calc(var(--container) - 2 * var(--gutter));margin-inline:auto;height:var(--bar-h);border-radius:var(--radius);display:flex;align-items:center;gap:20px;padding:0 8px 0 18px;border:1px solid transparent;transition:background-color .3s var(--ease),border-color .3s var(--ease),box-shadow .3s var(--ease)}
+.top{position:fixed;z-index:30;top:calc(var(--banner) + var(--top));left:var(--gutter);right:var(--gutter);max-width:calc(var(--container) - 2 * var(--gutter));margin-inline:auto;height:var(--bar-h);border-radius:var(--radius);display:flex;align-items:center;gap:20px;padding:0 8px 0 18px;border:1px solid transparent;transition:background-color .3s var(--ease),border-color .3s var(--ease),box-shadow .3s var(--ease)}
 .top:not(.scrolled){background:transparent;box-shadow:none;-webkit-backdrop-filter:none;backdrop-filter:none;border-color:transparent}
 .top.scrolled{--glass:var(--glass-firm)}
 .wordmark{font-family:var(--font-display);font-size:1.45rem;line-height:1;text-decoration:none;white-space:nowrap;transform-origin:left center;transition:scale .25s var(--ease)}
@@ -98,14 +98,14 @@ figcaption,.cap{font-size:.875rem;color:var(--muted);margin-top:12px}
 .menu-btn[aria-expanded=true] span{background:transparent}
 .menu-btn[aria-expanded=true] span::before{transform:translateY(6px) rotate(45deg)}
 .menu-btn[aria-expanded=true] span::after{transform:translateY(-6px) rotate(-45deg)}
-.sheet{position:fixed;z-index:29;top:calc(var(--top) + var(--bar-h) + 8px);left:var(--gutter);right:var(--gutter);border-radius:var(--radius);padding:8px;display:none;--glass:var(--glass-firm)}
+.sheet{position:fixed;z-index:29;top:calc(var(--banner) + var(--top) + var(--bar-h) + 8px);left:var(--gutter);right:var(--gutter);border-radius:var(--radius);padding:8px;display:none;--glass:var(--glass-firm)}
 .sheet.open{display:block;animation:drop .18s var(--ease)}
 .sheet a{display:flex;align-items:center;min-height:50px;padding:0 14px;border-radius:var(--radius-s);text-decoration:none;font-weight:500;font-size:1.0625rem}
 .sheet a[aria-current=true]{background:var(--sheen)}
 @keyframes drop{from{opacity:0;transform:translateY(-6px)}}
 
 /* hero: type on the left, the ring box held out on the right */
-.hero{padding-top:calc(var(--top) + var(--bar-h) + clamp(28px,5vw,64px));padding-bottom:clamp(56px,7vw,104px);background:radial-gradient(closest-side at 74% 46%,var(--paper-lit),var(--paper))}
+.hero{padding-top:calc(var(--banner) + var(--top) + var(--bar-h) + clamp(28px,5vw,64px));padding-bottom:clamp(56px,7vw,104px);background:radial-gradient(closest-side at 74% 46%,var(--paper-lit),var(--paper))}
 .hero .wrap{display:grid;grid-template-columns:minmax(0,1.08fr) minmax(0,.92fr);gap:clamp(28px,5vw,72px);align-items:center}
 .copy{display:flex;flex-direction:column;gap:22px}
 .copy h1{max-width:11ch}
@@ -121,7 +121,7 @@ figcaption,.cap{font-size:.875rem;color:var(--muted);margin-top:12px}
 /* the signature: New in the case — title stays put, the pieces slide past */
 .case{background:var(--paper-2)}
 .case .wrap{display:grid;grid-template-columns:minmax(0,.62fr) minmax(0,1.38fr);gap:clamp(28px,4vw,56px);align-items:start}
-.case .title{position:sticky;top:calc(var(--top) + var(--bar-h) + 40px);display:flex;flex-direction:column;gap:18px}
+.case .title{position:sticky;top:calc(var(--banner) + var(--top) + var(--bar-h) + 40px);display:flex;flex-direction:column;gap:18px}
 .case .title p{color:var(--ink-2);max-width:28ch}
 .ctl{display:flex;align-items:center;gap:10px;margin-top:8px}
 .ctl button{width:44px;height:44px;border:1px solid var(--rule-strong);border-radius:var(--radius-s);background:none;cursor:pointer;display:grid;place-items:center}
@@ -164,7 +164,8 @@ figcaption,.cap{font-size:.875rem;color:var(--muted);margin-top:12px}
 .badges::-webkit-scrollbar{display:none}
 .badges li{flex:none;scroll-snap-align:start;height:84px;min-width:84px;padding:10px 18px;display:grid;place-items:center;background:var(--badge-bg);border-radius:42px}
 .badges img{max-height:62px;width:auto}
-.badges .wide img{max-height:38px}
+.badges .wide img{max-height:34px}
+.badges .kusi img{max-height:24px}
 
 footer{background:var(--paper-3);padding-block:64px 48px;font-size:.9375rem;color:var(--ink-2)}
 footer .wrap{display:grid;grid-template-columns:minmax(0,1.2fr) repeat(2,minmax(0,1fr));gap:32px}
@@ -342,7 +343,7 @@ html.prerise main>section:not(.hero),html.prerise footer{opacity:0}
       <ul class="badges st" style="--i:3" aria-label="Recognition">
         <li><img src="https://davidleviandsonsjewelers.com/img/badge-yelp-rings.png" width="603" height="602" alt="Yelp: number one rated engagement ring designer" loading="lazy"></li>
         <li><img src="https://davidleviandsonsjewelers.com/img/badge-yelp-buyer.png" width="603" height="602" alt="Yelp: number one rated jewelry buyer" loading="lazy"></li>
-        <li class="wide"><img src="https://davidleviandsonsjewelers.com/img/badge-kusi.png" width="805" height="227" alt="As seen on KUSI News San Diego" loading="lazy"></li>
+        <li class="wide kusi"><img src="https://davidleviandsonsjewelers.com/img/badge-kusi.png" width="805" height="227" alt="As seen on KUSI News San Diego" loading="lazy"></li>
         <li class="wide"><img src="https://davidleviandsonsjewelers.com/img/badge-fox5.png" width="677" height="402" alt="Fox 5 San Diego jewelry expert" loading="lazy"></li>
       </ul>
     </div>
