@@ -257,6 +257,12 @@ html.prerise main>section:not(.hero),html.prerise footer{opacity:0}
   .dock.away{opacity:0;translate:0 calc(100% + 24px);pointer-events:none}
   .dock .btn{flex:1;min-height:48px;padding:0 10px}
 }
+/* small phones: the map keeps its point with first names only, smaller labels that may break, and Sam's name on the left so no two names touch */
+@media(max-width:440px){
+  .yl,.xl{font-size:10px}.xl{line-height:1.2;hyphens:manual}.xl span{padding-inline:1px}
+  .pt b{font-size:10px}.pt .ln{display:none}.pt.pl b{left:auto;right:16px}
+  .plot{gap:6px 8px}
+}
 @media(max-width:520px){.steps{grid-template-columns:minmax(0,1fr)}.r{grid-template-columns:minmax(0,1fr) 40px 88px}.pill{padding:3px 8px}}
 @media(max-width:900px){.steps{row-gap:32px}.steps li::after{display:none}}
 @supports not ((backdrop-filter:blur(1px)) or (-webkit-backdrop-filter:blur(1px))){.dock,.top,.person{background:var(--glass-solid)}}
@@ -303,8 +309,8 @@ html.prerise main>section:not(.hero),html.prerise footer{opacity:0}
           <div class="mh" aria-hidden="true"><b>Culture map</b><span>Competency &times; cultural alignment</span></div>
           <div class="plot" aria-hidden="true">
             <div class="yl"><span>Resonant</span><span>Aligned</span><span>Compatible</span><span>Misaligned</span><span>Strained</span><span>Intolerable</span></div>
-            <div class="field"><i class="c d"></i><i class="c a"></i><i class="c a"></i><i class="c w"></i><i class="c d"></i><i class="c w"></i><i class="c w"></i><i class="c w"></i><i class="c d"></i><i class="c w"></i><i class="c w"></i><i class="c w"></i><i class="c d"></i><i class="c w"></i><i class="c w"></i><i class="c w"></i><i class="c d"></i><i class="c a"></i><i class="c a"></i><i class="c a"></i><i class="c d"></i><i class="c d"></i><i class="c d"></i><i class="c d"></i><i class="ax x"></i><i class="ax y"></i><i class="box"></i><span class="pt l" style="--x:76.7;--y:85.3;--d:0" data-cell="Resonant catalyst"><b>Jordan Ellis</b></span><span class="pt " style="--x:45;--y:80.2;--d:1" data-cell="Aligned underperformer"><b>Sam Lee</b></span><span class="pt l" style="--x:79.5;--y:75;--d:2" data-cell="Aligned catalyst"><b>Morgan Taylor</b></span><span class="pt " style="--x:66.8;--y:68.3;--d:3" data-cell="Aligned contributor"><b>Drew Kim</b></span><span class="pt " style="--x:45;--y:42.7;--d:4" data-cell="Misaligned underperformer"><b>Casey Brooks</b></span><span class="pt l flag" style="--x:79.5;--y:29.4;--d:5" data-cell="Strained catalyst, red ring: character flag"><b>Alex Rivera</b><i>4</i></span></div>
-            <div class="xl"><span>Liability</span><span>Underperformer</span><span>Contributor</span><span>Catalyst</span></div>
+            <div class="field"><i class="c d"></i><i class="c a"></i><i class="c a"></i><i class="c w"></i><i class="c d"></i><i class="c w"></i><i class="c w"></i><i class="c w"></i><i class="c d"></i><i class="c w"></i><i class="c w"></i><i class="c w"></i><i class="c d"></i><i class="c w"></i><i class="c w"></i><i class="c w"></i><i class="c d"></i><i class="c a"></i><i class="c a"></i><i class="c a"></i><i class="c d"></i><i class="c d"></i><i class="c d"></i><i class="c d"></i><i class="ax x"></i><i class="ax y"></i><i class="box"></i><span class="pt l" style="--x:76.7;--y:85.3;--d:0" data-cell="Resonant catalyst"><b>Jordan<span class="ln"> Ellis</span></b></span><span class="pt pl" style="--x:45;--y:80.2;--d:1" data-cell="Aligned underperformer"><b>Sam<span class="ln"> Lee</span></b></span><span class="pt l" style="--x:79.5;--y:75;--d:2" data-cell="Aligned catalyst"><b>Morgan<span class="ln"> Taylor</span></b></span><span class="pt " style="--x:66.8;--y:68.3;--d:3" data-cell="Aligned contributor"><b>Drew<span class="ln"> Kim</span></b></span><span class="pt " style="--x:45;--y:42.7;--d:4" data-cell="Misaligned underperformer"><b>Casey<span class="ln"> Brooks</span></b></span><span class="pt l flag" style="--x:79.5;--y:29.4;--d:5" data-cell="Strained catalyst, red ring: character flag"><b>Alex<span class="ln"> Rivera</span></b><i>4</i></span></div>
+            <div class="xl"><span>Liability</span><span>Under&shy;performer</span><span>Contri&shy;butor</span><span>Catalyst</span></div>
           </div>
           <ul class="zones" aria-hidden="true"><li class="w">Workable zone</li><li class="a">Attention needed</li><li class="d">Decision required</li></ul>
         </div>
