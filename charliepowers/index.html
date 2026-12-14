@@ -123,30 +123,42 @@ section{padding-block:clamp(72px,9vw,128px)}
 .head{display:flex;flex-wrap:wrap;align-items:end;justify-content:space-between;gap:12px 40px;margin-bottom:clamp(32px,4vw,52px)}
 .head p{color:var(--muted);max-width:40ch}
 
-/* the album: one window, the songs as a ruled list beside it */
-.album{display:grid;grid-template-columns:minmax(0,1.55fr) minmax(0,1fr);gap:clamp(28px,4vw,64px);align-items:start}
-.window{margin:0;position:sticky;top:calc(var(--bar-h) + 24px)}
-.screen{position:relative;aspect-ratio:16/9;border-radius:var(--radius);overflow:hidden;background:var(--night);box-shadow:0 30px 60px -36px rgb(10 12 11 / .7)}
-.screen>img,.screen>iframe{position:absolute;inset:0;width:100%;height:100%;border:0;object-fit:cover}
-.screen>img{transition:opacity .35s var(--ease),scale 1.2s var(--soft)}
-.screen.swap>img{opacity:.2}
-.play{position:absolute;inset:0;display:grid;place-items:center;border:0;background:linear-gradient(0deg,rgb(8 10 9 / .45),transparent 50%);cursor:pointer;padding:0}
-.play span{width:78px;height:78px;border-radius:50%;display:grid;place-items:center;background:rgb(13 18 16 / .45);-webkit-backdrop-filter:blur(14px) saturate(140%);backdrop-filter:blur(14px) saturate(140%);border:1px solid rgb(255 255 255 / .28);box-shadow:inset 0 1px 0 rgb(255 255 255 / .2);transition:scale .25s var(--ease),background-color .25s}
-.play:hover span{scale:1.06;background:rgb(13 18 16 / .6)}
-.play svg{width:24px;height:24px;margin-left:4px;fill:#fff}
-.window figcaption{display:flex;justify-content:space-between;gap:16px;margin-top:14px;font-size:.9375rem;color:var(--muted)}
-.window figcaption b{font-weight:500;color:var(--ink)}
-.tracks{list-style:none;margin:0;padding:0;border-top:1px solid var(--rule-strong)}
-.tracks li{border-bottom:1px solid var(--rule)}
-.tracks button{width:100%;display:flex;align-items:center;justify-content:space-between;gap:16px;padding:15px 2px;border:0;background:none;cursor:pointer;text-align:left;color:var(--ink-2);transition:color .2s,padding-left .3s var(--ease)}
-.tracks .t{font-family:var(--display);font-size:clamp(1.3rem,1.1rem + .5vw,1.6rem);line-height:1.15;letter-spacing:-.01em}
-.tracks .w{display:inline-flex;align-items:center;gap:8px;font-size:.875rem;color:var(--muted);flex:none}
-.tracks .w::before{content:"";width:7px;height:7px;border-radius:50%;border:1px solid currentColor;transition:background-color .2s}
-.tracks button:hover{color:var(--ink);padding-left:8px}
-.tracks button[aria-pressed=true]{color:var(--ink);padding-left:8px}
-.tracks button[aria-pressed=true] .w{color:var(--ink)}
-.tracks button[aria-pressed=true] .w::before{background:var(--ink)}
-.listen{display:flex;flex-wrap:wrap;align-items:center;gap:14px 24px;margin-top:28px}
+/* the album: all eight videos glide past as one reel */
+.reel{position:relative}
+.reel-track{overflow-x:auto;overflow-y:hidden;scrollbar-width:none;-webkit-overflow-scrolling:touch;overscroll-behavior-x:contain;cursor:grab;-webkit-mask-image:linear-gradient(90deg,transparent,#000 var(--gutter),#000 calc(100% - var(--gutter)),transparent);mask-image:linear-gradient(90deg,transparent,#000 var(--gutter),#000 calc(100% - var(--gutter)),transparent)}
+.reel-track::-webkit-scrollbar{display:none}
+.reel-track.drag{cursor:grabbing}
+.reel-track.drag .reel-card{pointer-events:none}
+.reel-list{list-style:none;margin:0;padding:8px var(--gutter) 28px;display:flex;gap:clamp(16px,2vw,28px);width:max-content}
+.reel-card{display:block;width:clamp(264px,31vw,460px);padding:0;border:0;background:none;text-align:left;color:var(--ink);cursor:pointer}
+.reel-card .pic{position:relative;display:block;aspect-ratio:16/9;border-radius:var(--radius);overflow:hidden;background:var(--night);box-shadow:0 26px 50px -32px rgb(10 12 11 / .75)}
+.reel-card img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transition:scale 1.2s var(--soft),filter .5s var(--ease);filter:saturate(.9)}
+.reel-card .pip{position:absolute;left:16px;bottom:16px;width:46px;height:46px;border-radius:50%;display:grid;place-items:center;background:rgb(13 18 16 / .42);-webkit-backdrop-filter:blur(12px) saturate(140%);backdrop-filter:blur(12px) saturate(140%);border:1px solid rgb(255 255 255 / .26);transition:scale .3s var(--ease),background-color .3s}
+.reel-card .pip svg{width:16px;height:16px;margin-left:3px;fill:#fff}
+.reel-card .cap{display:flex;align-items:baseline;gap:12px;padding:14px 2px 0}
+.reel-card .n{font-size:.8125rem;color:var(--muted);font-variant-numeric:tabular-nums}
+.reel-card .t{font-family:var(--display);font-size:clamp(1.25rem,1.1rem + .4vw,1.55rem);line-height:1.15;letter-spacing:-.01em}
+.reel-card:hover img,.reel-card:focus-visible img{scale:1.04;filter:saturate(1.05)}
+.reel-card:hover .pip,.reel-card:focus-visible .pip{scale:1.1;background:rgb(13 18 16 / .6)}
+.reel-card:focus-visible{outline:none}
+.reel-card:focus-visible .pic{outline:2px solid var(--ink);outline-offset:4px}
+.reel-foot{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:20px;margin-top:8px}
+.listen{display:flex;flex-wrap:wrap;align-items:center;gap:14px 24px}
+.reel-nav{display:flex;gap:10px}
+.reel-nav button{width:48px;height:48px;border-radius:50%;display:grid;place-items:center;border:1px solid var(--rule-strong);background:transparent;color:var(--ink);cursor:pointer;transition:background-color .2s,color .2s}
+.reel-nav button:hover{background:var(--ink);color:var(--paper)}
+.reel-nav svg{width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round}
+
+/* the player opens over the night */
+.viewer{width:min(1120px,calc(100% - 2 * var(--gutter)));max-width:none;max-height:none;padding:0;border:0;background:transparent;color:var(--on-night);overflow:visible}
+.viewer::backdrop{background:rgb(8 11 10 / .86);-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px)}
+.viewer-top{display:flex;align-items:center;justify-content:space-between;gap:16px;margin-bottom:14px}
+.viewer-top p{margin:0;font-family:var(--display);font-size:clamp(1.4rem,1.2rem + .6vw,1.9rem)}
+.viewer-x{min-height:44px;padding:0 18px;border-radius:999px;border:1px solid var(--rule-night);background:transparent;color:var(--on-night);font:inherit;font-size:.9375rem;cursor:pointer}
+.viewer-x:hover{background:rgb(255 255 255 / .08)}
+.viewer-screen{position:relative;aspect-ratio:16/9;border-radius:var(--radius);overflow:hidden;background:#000;box-shadow:0 40px 90px -40px rgb(0 0 0 / .9)}
+.viewer-screen iframe{position:absolute;inset:0;width:100%;height:100%;border:0}
+.viewer[open]{animation:arrive .45s var(--ease)}
 
 /* about: the portrait and the facts beside it */
 .pair{display:grid;grid-template-columns:minmax(0,.85fr) minmax(0,1.15fr);gap:clamp(32px,6vw,96px);align-items:center}
@@ -226,8 +238,7 @@ html.prerise main>section:not(.hero),html.prerise footer{opacity:0}
   .light .halo{width:150vw}
   .light .wing.l,.light .wing.r{width:62vw;height:110px}
   h1{font-size:clamp(3.4rem,1.6rem + 9vw,5rem)}
-  .album{grid-template-columns:minmax(0,1fr)}
-  .window{position:static}
+  .reel-nav{display:none}
   .pair{grid-template-columns:minmax(0,1fr)}
   .pair figure{max-width:300px}
   .join{--f:110px}
@@ -236,9 +247,6 @@ html.prerise main>section:not(.hero),html.prerise footer{opacity:0}
   .dock .btn{flex:1;min-height:48px;padding:0 10px}
 }
 @media(max-width:520px){
-  .tracks button{padding:13px 2px}
-  .play span{width:64px;height:64px}
-  .window figcaption{flex-direction:column;gap:2px}
   .join .in .btn{width:100%}
 }
 </style>
@@ -286,37 +294,42 @@ html.prerise main>section:not(.hero),html.prerise footer{opacity:0}
     </div>
   </section>
 
-  <section id="music" class="wrap">
-    <div class="head st" style="--i:0">
+  <section id="music">
+    <div class="wrap head st" style="--i:0">
       <h2>1 delicate 0</h2>
-      <p>Eight songs, released July 10, 2026 on One Stone Records.</p>
+      <p>Eight songs, released July 10, 2026 on One Stone Records. Every one has a video.</p>
     </div>
-    <div class="album">
-      <figure class="window st" style="--i:1">
-        <div class="screen" id="screen">
-          <img id="poster" src="https://i.ytimg.com/vi/4rZpH7Orjv0/maxresdefault.jpg" width="1280" height="720" alt="Video for be nice" loading="lazy">
-          <button class="play" id="play" type="button" aria-label="Play the be nice video"><span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 4.5v15l12.5-7.5z"/></svg></span></button>
-        </div>
-        <figcaption><span><b id="nowTitle">be nice</b></span><span>Plays from YouTube when you press play</span></figcaption>
-      </figure>
-      <div class="st" style="--i:2">
-        <ol class="tracks" id="tracks" aria-label="Songs on 1 delicate 0">
-          <li><button type="button" data-id="4rZpH7Orjv0" aria-pressed="true"><span class="t">be nice</span><span class="w">Watch</span></button></li>
-          <li><button type="button" data-id="T2tS87vV-zQ" aria-pressed="false"><span class="t">conversation</span><span class="w">Watch</span></button></li>
-          <li><button type="button" data-id="Tdw-xcMQRxM" aria-pressed="false"><span class="t">little heart of mine</span><span class="w">Watch</span></button></li>
-          <li><button type="button" data-id="vpbUEItjOxw" aria-pressed="false"><span class="t">change for you</span><span class="w">Watch</span></button></li>
-          <li><button type="button" data-id="SW3-diyo16c" aria-pressed="false"><span class="t">talk is cheap</span><span class="w">Watch</span></button></li>
-          <li><button type="button" data-id="Hs0qIMg8lnk" aria-pressed="false"><span class="t">say it</span><span class="w">Watch</span></button></li>
-          <li><button type="button" data-id="Y_jgkR3LskM" aria-pressed="false"><span class="t">fool's gold</span><span class="w">Watch</span></button></li>
-          <li><button type="button" data-id="Q37_3VUNPzg" aria-pressed="false"><span class="t">save me</span><span class="w">Watch</span></button></li>
+    <div class="reel st" style="--i:1">
+      <div class="reel-track" id="reel" tabindex="-1">
+        <ol class="reel-list" id="reelList" aria-label="Music videos from 1 delicate 0">
+          <li><button class="reel-card" type="button" data-id="4rZpH7Orjv0" data-t="be nice" aria-label="Play the be nice video"><span class="pic"><img src="https://i.ytimg.com/vi/4rZpH7Orjv0/hqdefault.jpg" width="480" height="360" alt="" loading="eager" decoding="async"><span class="pip" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M7 4.5v15l12.5-7.5z"/></svg></span></span><span class="cap"><span class="n">01</span><span class="t">be nice</span></span></button></li>
+          <li><button class="reel-card" type="button" data-id="T2tS87vV-zQ" data-t="conversation" aria-label="Play the conversation video"><span class="pic"><img src="https://i.ytimg.com/vi/T2tS87vV-zQ/hqdefault.jpg" width="480" height="360" alt="" loading="eager" decoding="async"><span class="pip" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M7 4.5v15l12.5-7.5z"/></svg></span></span><span class="cap"><span class="n">02</span><span class="t">conversation</span></span></button></li>
+          <li><button class="reel-card" type="button" data-id="Tdw-xcMQRxM" data-t="little heart of mine" aria-label="Play the little heart of mine video"><span class="pic"><img src="https://i.ytimg.com/vi/Tdw-xcMQRxM/hqdefault.jpg" width="480" height="360" alt="" loading="eager" decoding="async"><span class="pip" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M7 4.5v15l12.5-7.5z"/></svg></span></span><span class="cap"><span class="n">03</span><span class="t">little heart of mine</span></span></button></li>
+          <li><button class="reel-card" type="button" data-id="vpbUEItjOxw" data-t="change for you" aria-label="Play the change for you video"><span class="pic"><img src="https://i.ytimg.com/vi/vpbUEItjOxw/hqdefault.jpg" width="480" height="360" alt="" loading="lazy" decoding="async"><span class="pip" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M7 4.5v15l12.5-7.5z"/></svg></span></span><span class="cap"><span class="n">04</span><span class="t">change for you</span></span></button></li>
+          <li><button class="reel-card" type="button" data-id="SW3-diyo16c" data-t="talk is cheap" aria-label="Play the talk is cheap video"><span class="pic"><img src="https://i.ytimg.com/vi/SW3-diyo16c/hqdefault.jpg" width="480" height="360" alt="" loading="lazy" decoding="async"><span class="pip" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M7 4.5v15l12.5-7.5z"/></svg></span></span><span class="cap"><span class="n">05</span><span class="t">talk is cheap</span></span></button></li>
+          <li><button class="reel-card" type="button" data-id="Hs0qIMg8lnk" data-t="say it" aria-label="Play the say it video"><span class="pic"><img src="https://i.ytimg.com/vi/Hs0qIMg8lnk/hqdefault.jpg" width="480" height="360" alt="" loading="lazy" decoding="async"><span class="pip" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M7 4.5v15l12.5-7.5z"/></svg></span></span><span class="cap"><span class="n">06</span><span class="t">say it</span></span></button></li>
+          <li><button class="reel-card" type="button" data-id="Y_jgkR3LskM" data-t="fool's gold" aria-label="Play the fool's gold video"><span class="pic"><img src="https://i.ytimg.com/vi/Y_jgkR3LskM/hqdefault.jpg" width="480" height="360" alt="" loading="lazy" decoding="async"><span class="pip" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M7 4.5v15l12.5-7.5z"/></svg></span></span><span class="cap"><span class="n">07</span><span class="t">fool's gold</span></span></button></li>
+          <li><button class="reel-card" type="button" data-id="Q37_3VUNPzg" data-t="save me" aria-label="Play the save me video"><span class="pic"><img src="https://i.ytimg.com/vi/Q37_3VUNPzg/hqdefault.jpg" width="480" height="360" alt="" loading="lazy" decoding="async"><span class="pip" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M7 4.5v15l12.5-7.5z"/></svg></span></span><span class="cap"><span class="n">08</span><span class="t">save me</span></span></button></li>
         </ol>
-        <div class="listen">
-          <a class="btn ink" href="https://venice.lnk.to/1-delicate-0">Listen anywhere</a>
-          <a class="textlink" href="https://music.apple.com/us/artist/charlie-powers/1086294332">Apple Music</a>
-        </div>
+      </div>
+    </div>
+    <div class="wrap reel-foot st" style="--i:2">
+      <div class="listen">
+        <a class="btn ink" href="https://venice.lnk.to/1-delicate-0">Listen anywhere</a>
+        <a class="textlink" href="https://music.apple.com/us/artist/charlie-powers/1086294332">Apple Music</a>
+      </div>
+      <div class="reel-nav">
+        <button type="button" id="reelPrev" aria-label="Previous videos"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg></button>
+        <button type="button" id="reelNext" aria-label="Next videos"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg></button>
       </div>
     </div>
   </section>
+  <dialog class="viewer" id="viewer" aria-label="Music video">
+    <div class="viewer-in">
+      <div class="viewer-top"><p id="viewerTitle">be nice</p><button type="button" class="viewer-x" id="viewerX">Close</button></div>
+      <div class="viewer-screen" id="viewerScreen"></div>
+    </div>
+  </dialog>
 
   <section id="about" class="about">
     <div class="wrap pair">
@@ -361,25 +374,41 @@ html.prerise main>section:not(.hero),html.prerise footer{opacity:0}
 {
 const still=matchMedia('(prefers-reduced-motion: reduce)').matches;
 
-/* video window: one poster, one player, loaded only when someone presses play */
-const screen=document.getElementById('screen'),poster=document.getElementById('poster'),play=document.getElementById('play'),now=document.getElementById('nowTitle');
-const rows=[...document.querySelectorAll('#tracks button')];
-let cur=rows[0];
-const thumb=(id,img)=>{img.onload=()=>{if(img.naturalWidth<=120)img.src='https://i.ytimg.com/vi/'+id+'/hqdefault.jpg'};img.src='https://i.ytimg.com/vi/'+id+'/maxresdefault.jpg'};
-const frame=id=>{const f=document.createElement('iframe');f.src='https://www.youtube-nocookie.com/embed/'+id+'?autoplay=1&rel=0';f.title=cur.querySelector('.t').textContent+' video';f.allow='autoplay; encrypted-media; picture-in-picture; fullscreen';f.allowFullscreen=true;return f};
-const reset=()=>{const f=screen.querySelector('iframe');if(f){f.remove();screen.append(poster,play)}};
-play.addEventListener('click',()=>{const id=cur.dataset.id;poster.remove();play.remove();screen.append(frame(id))});
-for(const r of rows)r.addEventListener('click',()=>{
-  if(r===cur)return;
-  const playing=!!screen.querySelector('iframe');
-  cur.setAttribute('aria-pressed','false');r.setAttribute('aria-pressed','true');cur=r;
-  const name=r.querySelector('.t').textContent;now.textContent=name;
-  poster.alt='Video for '+name;play.setAttribute('aria-label','Play the '+name+' video');
-  if(playing){screen.querySelector('iframe').remove();screen.append(frame(r.dataset.id));return}
-  reset();screen.classList.add('swap');setTimeout(()=>{thumb(r.dataset.id,poster);screen.classList.remove('swap')},still?0:180);
-  if(matchMedia('(max-width:900px)').matches)screen.scrollIntoView({behavior:still?'auto':'smooth',block:'center'});
-});
-thumb(rows[0].dataset.id,poster);
+/* the reel: glides on its own, stops for a hand, a hover or a focus, and loops */
+const reel=document.getElementById('reel'),list=document.getElementById('reelList'),viewer=document.getElementById('viewer'),vScreen=document.getElementById('viewerScreen'),vTitle=document.getElementById('viewerTitle');
+const cards=[...list.children];
+if(innerWidth>700)for(const c of cards){const b=c.querySelector('button'),img=c.querySelector('img'),hq=img.src;img.onload=()=>{if(img.naturalWidth<=120){img.onload=null;img.src=hq}};img.src='https://i.ytimg.com/vi/'+b.dataset.id+'/maxresdefault.jpg'}
+if(!still){for(const c of cards){const d=c.cloneNode(true);d.setAttribute('aria-hidden','true');d.querySelector('button').tabIndex=-1;list.append(d)}}
+const half=()=>list.scrollWidth/2;
+let hold=0,last=0,pos=0,dragging=false,inView=false;
+const paused=()=>hold>performance.now()||viewer.open||reel.matches(':hover')||list.contains(document.activeElement)||dragging||!inView||document.hidden;
+const tick=t=>{const dt=Math.min(t-(last||t),50);last=t;
+  if(!paused()){pos+=dt*.045;if(pos>=half())pos-=half();reel.scrollLeft=pos}else pos=reel.scrollLeft;
+  requestAnimationFrame(tick)};
+if(!still){new IntersectionObserver(es=>{inView=es[0].isIntersecting}).observe(reel);requestAnimationFrame(tick)}
+reel.addEventListener('scroll',()=>{if(still)return;if(reel.scrollLeft>=half()){reel.scrollLeft-=half()}pos=reel.scrollLeft},{passive:true});
+const rest=ms=>{hold=performance.now()+ms};
+for(const ev of ['touchstart','touchmove','touchend'])reel.addEventListener(ev,()=>rest(3500),{passive:true});
+reel.addEventListener('wheel',()=>rest(2500),{passive:true});
+/* drag with a mouse */
+let sx=0,sl=0,moved=0;
+reel.addEventListener('pointerdown',e=>{if(e.pointerType!=='mouse')return;dragging=true;sx=e.clientX;sl=reel.scrollLeft;moved=0});
+addEventListener('pointermove',e=>{if(!dragging)return;moved=Math.max(moved,Math.abs(e.clientX-sx));if(moved>6)reel.classList.add('drag');reel.scrollLeft=sl-(e.clientX-sx)});
+addEventListener('pointerup',()=>{if(!dragging)return;dragging=false;rest(1800);setTimeout(()=>reel.classList.remove('drag'),0)});
+const step=dir=>{const w=cards[0].getBoundingClientRect().width+parseFloat(getComputedStyle(list).columnGap||24);rest(3000);
+  if(dir<0&&reel.scrollLeft<w&&!still){reel.scrollLeft+=half()}
+  reel.scrollBy({left:dir*w,behavior:still?'auto':'smooth'})};
+document.getElementById('reelPrev').addEventListener('click',()=>step(-1));
+document.getElementById('reelNext').addEventListener('click',()=>step(1));
+/* the player: loaded only when a video is chosen */
+let opener=null;
+for(const b of list.querySelectorAll('.reel-card'))b.addEventListener('click',()=>{if(moved>6)return;opener=b;
+  vTitle.textContent=b.dataset.t;
+  const f=document.createElement('iframe');f.src='https://www.youtube-nocookie.com/embed/'+b.dataset.id+'?autoplay=1&rel=0';f.title=b.dataset.t+' video';f.allow='autoplay; encrypted-media; picture-in-picture; fullscreen';f.allowFullscreen=true;
+  vScreen.replaceChildren(f);viewer.showModal()});
+document.getElementById('viewerX').addEventListener('click',()=>viewer.close());
+viewer.addEventListener('click',e=>{if(e.target===viewer)viewer.close()});
+viewer.addEventListener('close',()=>{vScreen.replaceChildren();rest(2500);if(opener)opener.focus({preventScroll:true})});
 
 /* nav: section in view */
 const links=[...document.querySelectorAll('[data-s]')];
