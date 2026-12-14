@@ -74,8 +74,10 @@ section{padding-block:clamp(64px,9vw,120px)}
 @supports not ((backdrop-filter:blur(1px)) or (-webkit-backdrop-filter:blur(1px))){.glass{background:var(--glass-solid)}}
 
 /* top bar: the hero is paper, so the bar starts as plain paper and turns to frosted glass once photos pass under it */
-.top{position:fixed;z-index:30;top:var(--top);left:var(--gutter);right:var(--gutter);max-width:calc(var(--container) - 2 * var(--gutter));margin-inline:auto;height:var(--bar-h);border-radius:var(--radius);display:flex;align-items:center;gap:20px;padding:0 8px 0 20px;border:1px solid transparent;transition:background-color .25s,border-color .25s,box-shadow .25s}
-.top:not(.scrolled){background:transparent;box-shadow:none;border-color:transparent;-webkit-backdrop-filter:none;backdrop-filter:none}
+.top{position:fixed;z-index:30;top:var(--top);left:var(--gutter);right:var(--gutter);max-width:calc(var(--container) - 2 * var(--gutter));margin-inline:auto;height:var(--bar-h);border-radius:var(--radius);display:flex;align-items:center;gap:20px;padding:0 8px 0 20px;border:1px solid transparent;transition:background-color .25s,border-color .25s,box-shadow .25s,top .25s var(--ease)}
+.top .btn{transition:opacity .25s var(--ease),visibility .25s}
+.top.hero-btn .btn{opacity:0;visibility:hidden}
+.top:not(.scrolled){top:calc(var(--top) + 32px);background:transparent;box-shadow:none;border-color:transparent;-webkit-backdrop-filter:none;backdrop-filter:none}
 .top.scrolled{--glass:var(--glass-firm)}
 .wordmark{font-family:var(--font-body);font-weight:500;font-size:1.05rem;letter-spacing:.32em;text-transform:uppercase;line-height:1;text-decoration:none;white-space:nowrap;transform-origin:left center;transition:scale .25s var(--ease)}
 .top.scrolled .wordmark{scale:.9}
@@ -350,8 +352,8 @@ for(const c of chips)c.addEventListener('click',()=>{for(const o of chips)o.setA
 
 /* phone bar: hidden while the hero's own button shows, on the visible bottom, hidden while typing */
 const dock=document.querySelector('.dock'),vv=window.visualViewport,heroActions=document.getElementById('heroActions');
-let heroBtnSeen=true;
-new IntersectionObserver(es=>{heroBtnSeen=es[0].isIntersecting;placeDock()}).observe(heroActions);
+let heroBtnSeen=true;topbar.classList.add('hero-btn');
+new IntersectionObserver(es=>{heroBtnSeen=es[0].isIntersecting;topbar.classList.toggle('hero-btn',heroBtnSeen);placeDock()}).observe(heroActions);
 const typing=()=>{const a=document.activeElement;return !!(a&&a.matches('input,textarea,select'))};
 function placeDock(){let y=0;if(vv&&vv.scale<1.02){const gap=Math.round(innerHeight-vv.height-vv.offsetTop);if(Math.abs(gap)>2&&Math.abs(gap)<innerHeight/2)y=-gap}dock.style.setProperty('--dock-y',y+'px');dock.classList.toggle('away',typing()||heroBtnSeen)}
 if(vv){vv.addEventListener('resize',placeDock);vv.addEventListener('scroll',placeDock)}
