@@ -56,7 +56,7 @@ p{margin:0;text-wrap:pretty} a{color:inherit}
 
 /* the plumb line: one hairline on the shared left edge, from the top bar to the footer */
 .page{position:relative}
-.page::before{content:"";position:absolute;top:0;bottom:0;left:calc(max(var(--gutter),calc((100% - var(--container)) / 2 + var(--gutter))) + 6px);width:1px;background:linear-gradient(to bottom,rgb(168 67 75 / 1) 0%,rgb(168 67 75 / .7) 20%,rgb(168 67 75 / .4) 55%,rgb(168 67 75 / .15) 85%,rgb(168 67 75 / 0) 100%);pointer-events:none}
+.page::before{content:"";position:absolute;z-index:2;pointer-events:none;top:0;bottom:0;left:calc(max(var(--gutter),calc((100% - var(--container)) / 2 + var(--gutter))) + 6px);width:1px;background:linear-gradient(to bottom,rgb(168 67 75 / 1) 0%,rgb(168 67 75 / .7) 20%,rgb(168 67 75 / .4) 55%,rgb(168 67 75 / .15) 85%,rgb(168 67 75 / 0) 100%);pointer-events:none}
 .indent{padding-left:34px}
 
 .top{position:sticky;top:0;z-index:30;background:var(--glass);-webkit-backdrop-filter:blur(18px) saturate(140%);backdrop-filter:blur(18px) saturate(140%);border-bottom:1px solid var(--edge);box-shadow:inset 0 -1px 0 var(--sheen)}
