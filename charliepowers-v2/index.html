@@ -136,11 +136,17 @@ p{margin:0;text-wrap:pretty} a{color:inherit} button{font:inherit;color:inherit}
 .record .grid{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,6fr);gap:clamp(40px,6vw,96px);align-items:start}
 .player-col{--D:min(34vw,430px,58svh);position:sticky;top:calc(var(--bar-h) + max(24px,(100svh - var(--bar-h) - var(--D) - 70px) / 2));padding-right:calc(var(--D) * .1)}
 .player{position:relative;width:var(--D);height:var(--D);perspective:1600px}
-.flip{position:absolute;inset:0;transform-style:preserve-3d;transition:transform 1s var(--soft)}
+.flip{position:absolute;inset:0;transform-style:preserve-3d}
+.flip .rim{position:absolute;left:50%;top:0;width:2.2%;height:100%;margin-left:-1.1%;border-radius:40% / 1.5%;transform:rotateY(90deg);background:linear-gradient(90deg,#030403,#262c28 45%,#1a1f1c 55%,#030403)}
+.floor{position:absolute;inset:4%;border-radius:50%;box-shadow:0 44px 80px -30px #000;transition:opacity .6s var(--ease),scale .6s var(--ease)}
+.player.turning .floor{opacity:.3;scale:.9}
+.player.turning .arm{box-shadow:0 18px 22px -6px rgb(0 0 0 / .7)}
+.now #nowS{transition:color .3s}
+.player-col.turning .now #nowS{color:var(--fern)}
 .flip.b{transform:rotateY(180deg)}
 .flip .disc{position:absolute;inset:0;backface-visibility:hidden;-webkit-backface-visibility:hidden}
 .flip .disc.side-b{transform:rotateY(180deg)}
-.arm{position:absolute;z-index:3;left:calc(var(--D) * 1.04);top:calc(var(--D) * .06);width:calc(var(--D) * .62);height:3px;margin-top:-1.5px;transform-origin:0 50%;border-radius:2px;background:linear-gradient(90deg,#b9bdb3,#e6e3da);box-shadow:0 6px 14px -4px rgb(0 0 0 / .8);transition:rotate .4s var(--ease)}
+.arm{position:absolute;z-index:3;left:calc(var(--D) * 1.04);top:calc(var(--D) * .06);width:calc(var(--D) * .62);height:3px;margin-top:-1.5px;transform-origin:0 50%;border-radius:2px;background:linear-gradient(90deg,#b9bdb3,#e6e3da);box-shadow:0 6px 14px -4px rgb(0 0 0 / .8);transition:rotate .5s var(--soft),box-shadow .5s var(--ease)}
 .arm::after{content:"";position:absolute;right:-6px;top:50%;width:16px;height:9px;translate:0 -50%;border-radius:2px;background:#e6e3da}
 .pivot{position:absolute;z-index:4;left:calc(var(--D) * 1.04 - 13px);top:calc(var(--D) * .06 - 13px);width:26px;height:26px;border-radius:50%;background:radial-gradient(circle at 40% 35%,#3a443c,#1a211c);box-shadow:0 0 0 1px var(--rule-strong),0 8px 16px -6px #000}
 .now{margin-top:22px;display:flex;justify-content:space-between;gap:16px;width:var(--D);font-size:.875rem;color:var(--muted)}
@@ -273,20 +279,16 @@ html.prerise .record,html.prerise .back{opacity:0}
 <header class="top" id="top">
   <div class="wrap in">
     <button class="menu-btn" type="button" aria-expanded="false" aria-controls="sheet" aria-label="Menu"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 8h16M4 16h16"/></svg></button>
-    <nav class="l" aria-label="The record">
-      <a href="#side-a" data-s="side-a">Side A</a>
-      <a href="#side-b" data-s="side-b">Side B</a>
+    <nav class="l" aria-label="About">
+      <a href="#notes" data-s="notes">About</a>
     </nav>
     <a class="mark" href="#" aria-label="Charlie Powers, back to the top"><img src="logo.png" width="194" height="280" alt=""><span>Charlie Powers</span></a>
-    <nav class="r" aria-label="More">
-      <a href="#notes" data-s="notes">About</a>
+    <nav class="r" aria-label="Listen">
       <a href="https://venice.lnk.to/1-delicate-0">Listen</a>
     </nav>
   </div>
 </header>
 <nav id="sheet" class="sheet" aria-label="Menu" hidden>
-  <a href="#side-a">Side A</a>
-  <a href="#side-b">Side B</a>
   <a href="#notes">About</a>
   <a href="https://venice.lnk.to/1-delicate-0">Listen to 1 delicate 0</a>
 </nav>
@@ -330,8 +332,10 @@ html.prerise .record,html.prerise .back{opacity:0}
   <section class="record" id="record" aria-label="The songs">
     <div class="wrap grid">
       <div class="player-col" aria-hidden="true">
-        <div class="player">
+        <div class="player" id="player">
+          <span class="floor"></span>
           <div class="flip" id="flip">
+            <span class="rim"></span>
             <div class="disc side-a"><div class="face"><div class="label">
               <svg class="ring" viewBox="0 0 100 100"><defs><path id="ra" d="M50 50m-41 0a41 41 0 1 1 82 0a41 41 0 1 1-82 0"/></defs><text><textPath href="#ra">side a · 1 delicate 0 · charlie powers · side a ·</textPath></text></svg>
               <img class="logo" src="logo.png" width="194" height="280" alt="">
@@ -343,7 +347,7 @@ html.prerise .record,html.prerise .back{opacity:0}
           </div>
           <span class="arm" id="arm"></span><span class="pivot"></span>
         </div>
-        <p class="now"><span><span class="k num" id="nowK">A1</span> <b id="nowT">be nice</b></span><span class="num" id="nowS">Side A</span></p>
+        <p class="now"><span><span class="k num" id="nowK">A1</span> <b id="nowT">be nice</b></span><span class="num" id="nowS" aria-live="off">Side A</span></p>
       </div>
 
       <div class="tracks-col">
@@ -446,11 +450,11 @@ viewer.addEventListener('click',e=>{if(e.target===viewer)viewer.close()});
 viewer.addEventListener('close',()=>{vScreen.replaceChildren();if(opener)opener.focus({preventScroll:true})});
 
 /* the record: the arm follows the song in the middle of the screen, moving inward like a needle; at side B the record turns over */
-const flip=document.getElementById('flip'),arm=document.getElementById('arm'),nowK=document.getElementById('nowK'),nowT=document.getElementById('nowT'),nowS=document.getElementById('nowS');
+const player=document.getElementById('player'),pcol=document.querySelector('.player-col'),flip=document.getElementById('flip'),arm=document.getElementById('arm'),nowK=document.getElementById('nowK'),nowT=document.getElementById('nowT'),nowS=document.getElementById('nowS');
 const rings=[...document.querySelectorAll('.player .ring')];
 const wide=matchMedia('(min-width:901px)');
 const lis=tracks.map(b=>b.closest('li'));
-let side=-1,cur=-1;
+let side=-1,cur=-1,shown=0,busy=false;
 /* where a tonearm of fixed length, pivoting outside the record, meets a given groove */
 const P={x:1.04,y:.06},C={x:.5,y:.5},L=.62;
 const armAngle=r=>{const a=r*.5,dx=P.x-C.x,dy=P.y-C.y,d=Math.hypot(dx,dy);
@@ -458,12 +462,32 @@ const armAngle=r=>{const a=r*.5,dx=P.x-C.x,dy=P.y-C.y,d=Math.hypot(dx,dy);
   const mx=C.x+l*dx/d,my=C.y+l*dy/d;
   const t1={x:mx+h*dy/d,y:my-h*dx/d},t2={x:mx-h*dy/d,y:my+h*dx/d};
   const t=t1.y<t2.y?t1:t2;return Math.atan2(t.y-P.y,t.x-P.x)*180/Math.PI};
+/* turning the record over: the arm lifts away, the record rises, turns over to show the other side, settles, and the arm drops back */
+const sideName=s=>s?'Side B':'Side A';
+const turnTo=s=>{
+  if(still){flip.classList.toggle('b',s===1);shown=s;nowS.textContent=sideName(s);return}
+  busy=true;player.classList.add('turning');pcol.classList.add('turning');
+  nowS.textContent=s?'Turning over to side B':'Back to side A';
+  arm.style.rotate=(armAngle(.96)+20).toFixed(2)+'deg';
+  const from=shown?180:0,to=s?180:0;
+  setTimeout(()=>{
+    const a=flip.animate([
+      {transform:`translateY(0) scale(1) rotateY(${from}deg)`},
+      {transform:`translateY(-4%) scale(1.05) rotateY(${from}deg)`,offset:.22},
+      {transform:`translateY(-4%) scale(1.05) rotateY(${to}deg)`,offset:.78},
+      {transform:`translateY(0) scale(1) rotateY(${to}deg)`}],{duration:1700,easing:'cubic-bezier(.45,0,.25,1)',fill:'forwards'});
+    a.onfinish=()=>{flip.classList.toggle('b',s===1);a.cancel();shown=s;
+      player.classList.remove('turning');pcol.classList.remove('turning');nowS.textContent=sideName(s);busy=false;
+      if(side!==shown)turnTo(side);else req()};
+  },450)};
 const frame=()=>{ticking=false;if(!wide.matches)return;
   const m=innerHeight*.5,cs=lis.map(li=>{const r=li.getBoundingClientRect();return r.top+r.height/2});
   let f=0;if(m<=cs[0])f=0;else if(m>=cs[7])f=7;else for(let i=0;i<7;i++)if(m>=cs[i]&&m<cs[i+1]){f=i+(m-cs[i])/(cs[i+1]-cs[i]);break}
   const s=f>=3.5?1:0,local=Math.min(Math.max(f-s*4,-.5),3.5);
-  const r=.96-(local+.5)*.135;arm.style.rotate=armAngle(Math.min(Math.max(r,.42),.96)).toFixed(2)+'deg';
-  if(s!==side){side=s;flip.classList.toggle('b',s===1);nowS.textContent=s?'Side B':'Side A'}
+  const r=.96-(local+.5)*.135;
+  if(side===-1){side=shown=s;flip.classList.toggle('b',s===1);nowS.textContent=sideName(s)}
+  else if(s!==side){side=s;if(!busy)turnTo(s)}
+  if(!busy)arm.style.rotate=armAngle(Math.min(Math.max(r,.42),.96)).toFixed(2)+'deg';
   const k=Math.round(f);if(k!==cur){cur=k;tracks.forEach((b,i)=>b.classList.toggle('cur',i===k));nowK.textContent=tracks[k].dataset.k;nowT.textContent=tracks[k].dataset.t}
   if(!still){const rot=(scrollY*.16)%360;for(const g of rings)g.style.setProperty('--rot',rot.toFixed(1)+'deg')}};
 let ticking=false;const req=()=>{if(!ticking){ticking=true;requestAnimationFrame(frame)}};
