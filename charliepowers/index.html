@@ -33,7 +33,7 @@
 </script>
 <style>
 /* website-design-principles · Charlie Powers · idea: the light on the 1 delicate 0 cover; the page opens in the redwoods at night and the glowing wings spill out of the cover, then scrolling walks out into morning mist · look: night #0d1210, candle #f1dfb2, mist #e7e5df, Bodoni Moda + Hanken Grotesk */
-/* devices (premium-devices.md): signature = the light spilling out of the cover onto the page, once on load. Supporting = film grain (hero and the join band), the tracklist as a ruled index driving one video window. Brand mark = his own lotus logo. */
+/* devices (premium-devices.md): signature = the light spilling out of the cover onto the page, once on load. Supporting = film grain (hero and the join band), all eight videos in one gliding reel. Brand mark = his own lotus logo. */
 /* Rules adapted from Hallmark (MIT) and unslop by Damir Sokolovsky (CC BY 4.0). */
 :root{
   color-scheme:light;
@@ -45,7 +45,7 @@
   --glass-night:rgb(13 18 16 / .62); --glass-night-solid:rgb(13 18 16 / .95); --edge-night:rgb(255 255 255 / .1); --sheen:rgb(255 255 255 / .08);
   --display:"Bodoni Moda",Didot,"Bodoni 72",Georgia,serif; --body:"Hanken Grotesk",system-ui,-apple-system,sans-serif;
   --radius:4px; --container:1160px; --gutter:clamp(20px,4vw,52px);
-  --bar-h:62px; --bot:max(10px,env(safe-area-inset-bottom));
+  --bar-h:72px; --bot:max(10px,env(safe-area-inset-bottom));
   --ease:cubic-bezier(.2,.8,.2,1); --soft:cubic-bezier(.16,.7,.2,1);
   --grain:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 1 0 0 0 0 1 0 0 0 0 1 0 0 0 .55 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
 }
@@ -69,8 +69,7 @@ p{margin:0;text-wrap:pretty} a{color:inherit} button{font:inherit;color:inherit}
 .top.scrolled .in{height:calc(var(--bar-h) - 10px)}
 .mark{display:inline-flex;align-items:center;gap:12px;text-decoration:none;font-family:var(--display);font-size:1.2rem;white-space:nowrap;transform-origin:left center;transition:scale .25s var(--ease)}
 .top.scrolled .mark{scale:.94}
-.mark .logo{width:30px;height:30px;overflow:hidden;flex:none}
-.mark .logo img{width:100%;height:100%;scale:2.1;translate:0 9%}
+.mark .logo{height:48px;width:auto;flex:none}
 .top nav{display:flex;gap:2px;margin-left:auto;font-size:.9375rem}
 .top nav a{padding:8px 12px;text-decoration:none;color:var(--on-night-2);border-bottom:1px solid transparent;transition:color .2s}
 .top nav a:hover,.top nav a[aria-current=true]{color:var(--on-night);border-bottom-color:var(--rule-night)}
@@ -93,6 +92,7 @@ p{margin:0;text-wrap:pretty} a{color:inherit} button{font:inherit;color:inherit}
 .hero{position:relative;isolation:isolate;color:var(--on-night);padding-block:clamp(56px,7vw,104px) clamp(150px,16vw,230px)}
 .hero::before{content:"";position:absolute;inset:-80px 0 0;z-index:-3;background:radial-gradient(120% 70% at 75% 30%,var(--night-2),var(--night) 60%);-webkit-mask-image:linear-gradient(#000 calc(100% - 210px),transparent);mask-image:linear-gradient(#000 calc(100% - 110px),transparent)}
 .hero::after{content:"";position:absolute;inset:-80px 0 0;z-index:-1;pointer-events:none;background:var(--grain);opacity:.06;mix-blend-mode:overlay;-webkit-mask-image:linear-gradient(#000 40%,transparent 92%);mask-image:linear-gradient(#000 40%,transparent 92%)}
+.sigil{display:block;align-self:flex-start;height:clamp(96px,8vw,132px);width:auto;margin-bottom:clamp(18px,2vw,28px);filter:drop-shadow(0 0 22px rgb(var(--glow) / .28))}
 .hero .grid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(40px,6vw,96px);align-items:center}
 .hero .copy{display:flex;flex-direction:column;gap:24px;position:relative;z-index:2}
 h1{font-size:clamp(3.6rem,1.2rem + 7vw,7.6rem);line-height:.92;letter-spacing:-.035em;font-weight:400}
@@ -180,7 +180,7 @@ section{padding-block:clamp(72px,9vw,128px)}
 footer{position:relative;margin-top:-1px;padding-block:0 56px;font-size:.9375rem;color:var(--on-night-2);background:var(--night)}
 footer .in{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:18px 32px;padding-top:28px;box-shadow:0 -1px 0 var(--rule-night)}
 footer .who{display:flex;align-items:center;gap:14px}
-footer .who img{width:56px;height:56px}
+footer .who img{height:72px;width:auto}
 footer nav{display:flex;flex-wrap:wrap;gap:6px 22px}
 footer a{text-decoration:none}
 footer a:hover{color:var(--on-night)}
@@ -204,7 +204,7 @@ footer :focus-visible{outline-color:var(--candle)}
 html.prerise main>section:not(.hero),html.prerise footer{opacity:0}
 @media(prefers-reduced-motion:no-preference){
   .hero .copy>*{animation:lift .9s var(--ease) both}
-  .hero .copy>:nth-child(2){animation-delay:.12s}.hero .copy>:nth-child(3){animation-delay:.24s}
+  .hero .copy>:nth-child(2){animation-delay:.12s}.hero .copy>:nth-child(3){animation-delay:.24s}.hero .copy>:nth-child(4){animation-delay:.36s}
   .cover .art{animation:arrive 1.4s var(--soft) both}
   .cover .art img{animation:settle 3s var(--soft) both}
   /* the light: it gathers at the wings, then opens out past the frame, once */
@@ -227,7 +227,9 @@ html.prerise main>section:not(.hero),html.prerise footer{opacity:0}
 }
 
 @media(max-width:900px){
-  :root{--bar-h:56px}
+  :root{--bar-h:64px}
+  .mark .logo{height:42px}
+  .sigil{height:84px}
   .top nav,.top .btn{display:none}
   .menu-btn{display:inline-flex;margin-left:auto;align-items:center;justify-content:center;min-height:44px;min-width:74px;padding:0 16px;border:1px solid var(--rule-night);border-radius:999px;background:transparent;color:var(--on-night);font-size:.9375rem;cursor:pointer}
   footer{padding-bottom:calc(var(--bot) + 104px)}
@@ -255,7 +257,7 @@ html.prerise main>section:not(.hero),html.prerise footer{opacity:0}
 <div class="banner">Preview by Pickard Sites · not yet live</div>
 <header class="top">
   <div class="wrap in">
-    <a class="mark" href="#" aria-label="Charlie Powers, back to top"><span class="logo"><img src="https://charliepowers.net/_assets/82AD0919-3C0A-4058-A137-94FDCD0F16BE?fit=clip&amp;q=80&amp;w=160&amp;auto=compress,format" width="30" height="30" alt=""></span><span>Charlie Powers</span></a>
+    <a class="mark" href="#" aria-label="Charlie Powers, back to top"><img class="logo" src="logo.png" width="194" height="280" alt=""><span>Charlie Powers</span></a>
     <nav aria-label="Main">
       <a href="#music" data-s="music">Music</a>
       <a href="#about" data-s="about">About</a>
@@ -276,6 +278,7 @@ html.prerise main>section:not(.hero),html.prerise footer{opacity:0}
   <section class="hero" aria-labelledby="h1">
     <div class="wrap grid">
       <div class="copy">
+        <img class="sigil" src="logo.png" width="194" height="280" alt="Charlie Powers logo: a lotus around the letter O, with the characters 天理 below">
         <h1 id="h1"><span class="l">Charlie</span> <span class="l">Powers</span></h1>
         <p class="lede">Alternative R&amp;B from Oceanside, California. The new album, <b>1 delicate 0</b>, is out now.</p>
         <div class="actions" id="heroActions">
@@ -356,7 +359,7 @@ html.prerise main>section:not(.hero),html.prerise footer{opacity:0}
 
 <footer>
   <div class="wrap in">
-    <p class="who"><img src="https://charliepowers.net/_assets/82AD0919-3C0A-4058-A137-94FDCD0F16BE?fit=clip&amp;q=80&amp;w=160&amp;auto=compress,format" width="56" height="56" alt="">Charlie Powers, Oceanside, California</p>
+    <p class="who"><img src="logo.png" width="194" height="280" alt="">Charlie Powers, Oceanside, California</p>
     <nav aria-label="Elsewhere">
       <a href="https://music.apple.com/us/artist/charlie-powers/1086294332">Apple Music</a>
       <a href="https://www.youtube.com/channel/UCTnRswZ4Jqwc7mkWq0RJIPQ">YouTube</a>
