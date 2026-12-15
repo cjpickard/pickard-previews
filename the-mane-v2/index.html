@@ -125,7 +125,10 @@ h2[tabindex="-1"]:focus{outline:none}
 
 /* services */
 .cards{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px}
-.card .ph{height:var(--svc-img,clamp(200px,calc(100svh - 500px),330px))}
+.card .ph{height:clamp(180px,calc(100svh - 565px),320px)}
+.card .ph img{object-position:50% 55%}
+.card:nth-child(2) .ph img{object-position:50% 60%}
+.card:nth-child(3) .ph img{object-position:50% 42%}
 #services .sec-head{margin-bottom:32px}
 .card .ph img{transition:transform .7s var(--ease)}
 .card:hover .ph img{transform:scale(1.03)}
@@ -584,7 +587,7 @@ if(jump&&'IntersectionObserver' in window){
   const inner=top.querySelector('.in');
   const barH=()=>top.offsetHeight-inner.offsetHeight+60; /* the bar settles at 60px once scrolled */
   const dockH=()=>{const d=document.querySelector('.dock');return d&&d.offsetParent!==null?d.offsetHeight:0};
-  const y=el=>el.getBoundingClientRect().top+scrollY;
+  const y=el=>{let t=0;for(let e=el;e;e=e.offsetParent)t+=e.offsetTop;return t}; /* layout position, ignoring the fade-in offset */
   const go=(to,smooth)=>scrollTo({top:Math.max(0,Math.round(to)),behavior:smooth&&!still?'smooth':'auto'});
   let seq=0;
   const stop=()=>{seq++};
@@ -595,7 +598,7 @@ if(jump&&'IntersectionObserver' in window){
     const n=++seq,gap=phone()?22:52,head=sec.querySelector('.sec-head')||sec.querySelector('.wrap')||sec;
     let to=y(head)-barH()-gap;
     if(id==='services'){
-      const cards=sec.querySelector('.cards'),block=cards.getBoundingClientRect().bottom-head.getBoundingClientRect().top;
+      const cards=sec.querySelector('.cards'),block=y(cards)+cards.offsetHeight-y(head);
       const room=innerHeight-barH()-dockH();
       to=y(head)-barH()-Math.max(phone()?14:24,(room-block)/2);
     }
