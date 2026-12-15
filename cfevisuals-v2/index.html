@@ -217,7 +217,7 @@ html.prerise .scenes,html.prerise .credits{opacity:0}
 <main>
   <section class="cold" id="cold" aria-labelledby="h1">
     <div class="film-box" id="filmBox">
-      <img id="poster" src="https://i.vimeocdn.com/video/1046709868-2d35e076916a4b06ec57b76e4725ba8741024fa60c70694c77ed510a1553a26d-d_1920x1080?region=us" width="1920" height="1080" alt="A singer at the microphone beside a fiddle player, under warm string lights, from the Little Drummer Boy music video." fetchpriority="high">
+      <img id="poster" src="hero-still.jpg" srcset="hero-still-960.jpg 960w, hero-still.jpg 1920w" sizes="(max-width:640px) 260vw, 110vw" width="1920" height="804" alt="The whole band playing in a ring on a dark stage under three chandeliers, from the Little Drummer Boy music video." fetchpriority="high">
     </div>
     <div class="corners">
       <a class="mark" href="#" aria-label="CFE Visuals">
@@ -321,7 +321,7 @@ const topbar=document.getElementById('top'),corner=document.getElementById('corn
 
 /* cover-fit the letterboxed 16:9 film so its black bars and subtitles fall outside the screen */
 const phone=matchMedia('(max-width:640px)');
-const fitEl=el=>{const W=box.clientWidth,H=box.clientHeight,band=.5625*.744;const vw=Math.max(W,H/band)*1.03,vh=vw*.5625;const px=phone.matches?.55:.5;el.style.width=vw+'px';el.style.height=vh+'px';el.style.left=((W-vw)*px)+'px';el.style.top=((H-vh)/2)+'px'};
+const fitEl=el=>{const W=box.clientWidth,H=box.clientHeight,band=.5625*.744;const vw=Math.max(W,H/band)*1.03,vh=vw*.5625;const px=phone.matches?.55:.5;const h=el===poster?vw*band:vh;el.style.width=vw+'px';el.style.height=h+'px';el.style.left=((W-vw)*px)+'px';el.style.top=((H-h)/2)+'px'};
 const fitAll=()=>{for(const el of box.children)fitEl(el)};
 fitAll();addEventListener('resize',fitAll,{passive:true});
 
@@ -366,8 +366,8 @@ if(!still){
     box.appendChild(f);fitEl(f);
     const s=document.createElement('script');s.src='https://player.vimeo.com/api/player.js';
     s.onload=()=>{try{
-      const pl=new Vimeo.Player(f);const go=()=>pl.play().catch(()=>{});pl.ready().then(go).catch(()=>{});for(const ev of ['touchstart','pointerdown','scroll','keydown'])addEventListener(ev,go,{once:true,passive:true});let held=false;
-      pl.on('timeupdate',function once(d){if(d.seconds>.05){f.classList.add('on');pauseBtn.hidden=false;pl.off('timeupdate',once)}});
+      const pl=new Vimeo.Player(f);const at=2.4;const go=()=>pl.play().catch(()=>{});pl.ready().then(()=>pl.setCurrentTime(at)).then(go,go);for(const ev of ['touchstart','pointerdown','scroll','keydown'])addEventListener(ev,go,{once:true,passive:true});let held=false;
+      pl.on('timeupdate',function once(d){if(d.seconds>at+.05){f.classList.add('on');pauseBtn.hidden=false;pl.off('timeupdate',once)}});
       pauseBtn.addEventListener('click',()=>{held=!held;held?pl.pause().catch(()=>{}):pl.play().catch(()=>{});pauseBtn.textContent=held?'Play':'Pause'});
       new IntersectionObserver(es=>{for(const e of es){if(held)return;e.isIntersecting?pl.play().catch(()=>{}):pl.pause().catch(()=>{})}}).observe(cold);
     }catch(e){}};

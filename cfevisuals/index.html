@@ -215,7 +215,7 @@ html.prerise main>section:not(.hero),html.prerise footer{opacity:0}
   <section class="hero wrap" aria-labelledby="h1">
     <figure>
       <div class="screen">
-        <img src="https://i.vimeocdn.com/video/1046709868-2d35e076916a4b06ec57b76e4725ba8741024fa60c70694c77ed510a1553a26d-d_1280x720?region=us" width="1280" height="720" alt="A singer at the microphone beside a fiddle player, under warm string lights, from the Little Drummer Boy video." fetchpriority="high">
+        <img id="poster" src="hero-still.jpg" srcset="hero-still-960.jpg 960w, hero-still.jpg 1920w" sizes="(max-width:1300px) 100vw, 1280px" width="1920" height="804" alt="The whole band playing in a ring on a dark stage under three chandeliers, from the Little Drummer Boy music video." fetchpriority="high">
       </div>
       <figcaption class="reel-cap"><span>Little Drummer Boy, a music video, January 2021</span><a class="textlink" href="https://vimeo.com/505828480">Watch it on Vimeo</a></figcaption>
     </figure>
@@ -309,18 +309,22 @@ const dock=document.querySelector('.dock'),heroRow=document.getElementById('hero
 if('IntersectionObserver' in window&&heroRow){new IntersectionObserver(es=>{for(const e of es)dock.classList.toggle('away',e.isIntersecting||e.boundingClientRect.top>0)}).observe(heroRow)}else dock.classList.remove('away');
 
 /* the film itself plays in the screen: muted, looping, no controls; the sharp still stays underneath until it is really playing */
-const screen=document.querySelector('.screen');
+const screen=document.querySelector('.screen'),poster=document.getElementById('poster');
+/* the still is a frame from the film's picture band; size it exactly where the playing film's picture will sit, so one fades into the other */
+const geo=()=>{const W=screen.clientWidth,H=screen.clientHeight,band=.5625*.744;const vw=Math.max(W,H/band)*1.03,vh=vw*.5625,bh=vw*band;const px=matchMedia('(max-width:600px)').matches?.56:.5;return{W,H,vw,vh,bh,left:(W-vw)*px}};
+const fitPoster=()=>{if(!screen||!poster)return;const g=geo();Object.assign(poster.style,{inset:'auto',width:g.vw+'px',height:g.bh+'px',left:g.left+'px',top:((g.H-g.bh)/2)+'px'})};
+fitPoster();addEventListener('resize',fitPoster,{passive:true});
 if(screen&&!still){
   const f=document.createElement('iframe');
   f.className='film';f.title='Little Drummer Boy, playing without sound';f.setAttribute('aria-hidden','true');f.tabIndex=-1;
   f.allow='autoplay; fullscreen; picture-in-picture';f.setAttribute('playsinline','');
-  const fit=()=>{const W=screen.clientWidth,H=screen.clientHeight,band=.5625*.744;const vw=Math.max(W,H/band)*1.03,vh=vw*.5625;const px=matchMedia('(max-width:600px)').matches?.56:.5;f.style.width=vw+'px';f.style.height=vh+'px';f.style.left=((W-vw)*px)+'px';f.style.top=((H-vh)/2)+'px'};
+  const fit=()=>{const g=geo();f.style.width=g.vw+'px';f.style.height=g.vh+'px';f.style.left=g.left+'px';f.style.top=((g.H-g.vh)/2)+'px'};
   fit();addEventListener('resize',fit,{passive:true});
   const start=()=>{
     f.src='https://player.vimeo.com/video/505828480?background=1&autoplay=1&loop=1&muted=1&autopause=0&playsinline=1&dnt=1&quality=1080p';
     screen.appendChild(f);
     const s=document.createElement('script');s.src='https://player.vimeo.com/api/player.js';
-    s.onload=()=>{try{const pl=new Vimeo.Player(f);const go=()=>pl.play().catch(()=>{});pl.ready().then(go).catch(()=>{});for(const ev of ['touchstart','pointerdown','scroll','keydown'])addEventListener(ev,go,{once:true,passive:true});pl.on('timeupdate',function once(d){if(d.seconds>.05){f.classList.add('on');pl.off('timeupdate',once)}});
+    s.onload=()=>{try{const pl=new Vimeo.Player(f);const at=2.4;const go=()=>pl.play().catch(()=>{});pl.ready().then(()=>pl.setCurrentTime(at)).then(go,go);for(const ev of ['touchstart','pointerdown','scroll','keydown'])addEventListener(ev,go,{once:true,passive:true});pl.on('timeupdate',function once(d){if(d.seconds>at+.05){f.classList.add('on');pl.off('timeupdate',once)}});
       new IntersectionObserver(es=>{for(const e of es)e.isIntersecting?pl.play().catch(()=>{}):pl.pause().catch(()=>{})}).observe(screen)}catch(e){}};
     document.head.appendChild(s);
   };
