@@ -105,7 +105,7 @@ p{margin:0;text-wrap:pretty} a{color:inherit} button{font:inherit;color:inherit}
 /* the order of a visit: numbered caption column beside the content */
 section{padding-block:clamp(72px,9vw,128px)}
 .step{display:grid;grid-template-columns:minmax(0,4fr) minmax(0,8fr);gap:28px clamp(28px,5vw,80px);align-items:start}
-.step .num{font-family:var(--font-display);font-size:1rem;color:var(--caramel-ink);display:block;margin-bottom:14px;font-variant-numeric:tabular-nums}
+.step .num{font-family:var(--font-body);font-weight:500;letter-spacing:.06em;font-size:.9375rem;color:var(--caramel-ink);display:block;margin-bottom:14px;font-variant-numeric:tabular-nums}
 .step .side{position:sticky;top:calc(var(--bar-h) + 32px)}
 .step .side p{margin-top:18px;color:var(--ink-2);max-width:34ch}
 .step .side .tlink{display:inline-block;margin-top:20px}
@@ -126,7 +126,7 @@ section{padding-block:clamp(72px,9vw,128px)}
 .team li{text-align:center}
 .team .ph{aspect-ratio:2/3;border-radius:999px 999px 2px 2px;overflow:hidden;background:var(--sand)}
 .team img{width:100%;height:100%;object-fit:cover;object-position:50% 22%}
-.team .tile{display:grid;place-items:center;height:100%;background:var(--sage);color:var(--on-sage);font-family:var(--font-display);font-size:1.25rem;padding:12px}
+.team .tile{display:grid;place-items:center;height:100%;background:var(--sage);color:var(--on-sage);font-family:var(--font-display);font-size:2.75rem;padding:12px}
 .team span{display:block;margin-top:10px;font-weight:500}
 .people .grid{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:clamp(28px,5vw,72px);align-items:end}
 
@@ -170,11 +170,9 @@ section{padding-block:clamp(72px,9vw,128px)}
 .tabs{display:none}
 
 /* reveal */
-.rise{opacity:0;translate:0 28px;transition:opacity .9s var(--ease),translate .9s var(--ease)}
-.rise.shown{opacity:1;translate:0 0}
 .rise .st{opacity:0;translate:0 18px;transition:opacity .7s var(--ease),translate .9s var(--ease);transition-delay:calc(var(--i,0) * 90ms + 120ms)}
 .rise.shown .st{opacity:1;translate:0 0}
-html.prerise main>section:not(.hero),html.prerise .visit{opacity:0}
+html.prerise main>section:not(.hero) .st,html.prerise .visit .st{opacity:0}
 @media(prefers-reduced-motion:no-preference){
   .hero .head>*{animation:lift .9s var(--ease) both}
   .hero .head>:nth-child(2){animation-delay:.14s}
@@ -212,7 +210,7 @@ html.prerise main>section:not(.hero),html.prerise .visit{opacity:0}
   .owners{max-width:260px}
   .team{grid-template-columns:repeat(3,minmax(0,1fr));gap:22px 12px}
   .team span{font-size:.9375rem}
-  .team .tile{font-size:1rem}
+  .team .tile{font-size:2rem}
   .index li{grid-template-columns:minmax(0,1fr) auto;padding:20px 0}
   .index li p{grid-column:1/-1;grid-row:2}
   .rules dl div{grid-template-columns:minmax(0,1fr)}
@@ -318,9 +316,9 @@ html.prerise main>section:not(.hero),html.prerise .visit{opacity:0}
         <li><div class="ph"><img src="https://images.squarespace-cdn.com/content/v1/61df4f751578af4ca617b6cb/84b10126-b5ce-4f5c-8a92-0e8aa0401053/IMG_0711.jpeg?format=500w" width="500" height="750" alt="Portrait of Riley" loading="lazy"></div><span>Riley</span></li>
         <li><div class="ph"><img src="https://images.squarespace-cdn.com/content/v1/61df4f751578af4ca617b6cb/129787db-180c-4efb-b484-25ba4363886a/IMG_0695.png?format=500w" width="500" height="750" alt="Portrait of Terez" loading="lazy"></div><span>Terez</span></li>
         <li><div class="ph"><img src="https://images.squarespace-cdn.com/content/v1/61df4f751578af4ca617b6cb/d230d60d-5671-4087-b0f1-b9354d427e2c/IMG_0702.png?format=500w" width="500" height="750" alt="Portrait of America" loading="lazy"></div><span>America</span></li>
-        <li><div class="ph"><div class="tile" aria-hidden="true">Ryan James</div></div><span>Ryan James</span></li>
-        <li><div class="ph"><div class="tile" aria-hidden="true">Erika</div></div><span>Erika</span></li>
-        <li><div class="ph"><div class="tile" aria-hidden="true">Alex</div></div><span>Alex</span></li>
+        <li><div class="ph"><div class="tile" aria-hidden="true">R</div></div><span>Ryan James</span></li>
+        <li><div class="ph"><div class="tile" aria-hidden="true">E</div></div><span>Erika</span></li>
+        <li><div class="ph"><div class="tile" aria-hidden="true">A</div></div><span>Alex</span></li>
       </ul>
     </div>
   </section>
