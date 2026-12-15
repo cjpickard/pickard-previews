@@ -13,7 +13,7 @@
 <meta property="og:image" content="https://i.vimeocdn.com/video/1046709868-2d35e076916a4b06ec57b76e4725ba8741024fa60c70694c77ed510a1553a26d-d_1280x720?region=us">
 <meta name="theme-color" content="#0b0d0f">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="preconnect" href="https://player.vimeo.com"><link rel="preconnect" href="https://i.vimeocdn.com">
+<link rel="preconnect" href="https://player.vimeo.com"><link rel="preload" as="script" href="https://player.vimeo.com/api/player.js"><link rel="preconnect" href="https://i.vimeocdn.com">
 <link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@100..125,400..600&family=Source+Serif+4:opsz,wght@8..60,400;8..60,500&display=swap" rel="stylesheet">
 <script type="application/ld+json">
 {"@context":"https://schema.org","@type":"Organization","name":"CFE Visuals","url":"https://www.cfevisuals.com/","email":"steven@cfevisuals.com","logo":"https://images.squarespace-cdn.com/content/v1/5f6518e1dea62e457a86c0b6/1612313800593-FK583W3FMR96DJLI6EID/CFE+LOGO+%28Transparent+2nd+Pass%29+copy.png?format=1500w","description":"A team of filmmakers making commercials, music videos, church films and property videos.","sameAs":["https://www.instagram.com/cfevisuals/","https://vimeo.com/user123475608","https://www.facebook.com/Cfe-visuals-103653568117160"]}
@@ -82,7 +82,7 @@ p{margin:0;text-wrap:pretty} a{color:inherit} button{font:inherit;color:inherit}
 .cold{position:relative;isolation:isolate;height:calc(100svh - 30px);min-height:560px;max-height:1100px;overflow:hidden;background:#000;color:#fff}
 .cold .film-box{position:absolute;inset:0;z-index:-2;overflow:hidden}
 .cold .film-box img,.cold .film-box iframe{position:absolute;max-width:none;border:0}
-.cold .film-box iframe{opacity:0;transition:opacity 1.4s var(--ease);pointer-events:none}
+.cold .film-box iframe{opacity:0;transition:opacity .5s var(--ease);pointer-events:none}
 .cold .film-box iframe.on{opacity:1}
 .cold::after{content:"";position:absolute;inset:0;z-index:-1;pointer-events:none;background:linear-gradient(0deg,var(--scrim) 0%,rgb(6 7 8 / .35) 34%,transparent 58%),linear-gradient(180deg,rgb(6 7 8 / .55) 0%,transparent 22%)}
 .cold .corners{position:absolute;inset:0 0 auto;display:flex;justify-content:space-between;align-items:center;padding:calc(var(--top) + 22px) var(--edge) 0}
@@ -356,24 +356,24 @@ if(!still&&'IntersectionObserver' in window){
 document.documentElement.classList.remove('prerise');
 
 /* the cold open: his film, muted, looping, paused when it scrolls away, with a pause button */
-if(!still&&!(navigator.connection&&navigator.connection.saveData)){
+if(!still){
   const f=document.createElement('iframe');
   f.title='Little Drummer Boy, playing without sound';f.setAttribute('aria-hidden','true');f.tabIndex=-1;
-  f.allow='autoplay; fullscreen; picture-in-picture';
+  f.allow='autoplay; fullscreen; picture-in-picture';f.setAttribute('playsinline','');
   const pauseBtn=document.getElementById('pauseBtn');
   const start=()=>{
     f.src='https://player.vimeo.com/video/505828480?background=1&autoplay=1&loop=1&muted=1&autopause=0&playsinline=1&dnt=1&quality=1080p';
     box.appendChild(f);fitEl(f);
     const s=document.createElement('script');s.src='https://player.vimeo.com/api/player.js';
     s.onload=()=>{try{
-      const pl=new Vimeo.Player(f);let held=false;
-      pl.on('timeupdate',function once(d){if(d.seconds>.3){f.classList.add('on');pauseBtn.hidden=false;pl.off('timeupdate',once)}});
+      const pl=new Vimeo.Player(f);const go=()=>pl.play().catch(()=>{});pl.ready().then(go).catch(()=>{});for(const ev of ['touchstart','pointerdown','scroll','keydown'])addEventListener(ev,go,{once:true,passive:true});let held=false;
+      pl.on('timeupdate',function once(d){if(d.seconds>.05){f.classList.add('on');pauseBtn.hidden=false;pl.off('timeupdate',once)}});
       pauseBtn.addEventListener('click',()=>{held=!held;held?pl.pause().catch(()=>{}):pl.play().catch(()=>{});pauseBtn.textContent=held?'Play':'Pause'});
       new IntersectionObserver(es=>{for(const e of es){if(held)return;e.isIntersecting?pl.play().catch(()=>{}):pl.pause().catch(()=>{})}}).observe(cold);
     }catch(e){}};
     document.head.appendChild(s);
   };
-  if(document.readyState==='complete')setTimeout(start,400);else addEventListener('load',()=>setTimeout(start,400));
+  start();
 }
 }
 </script>
