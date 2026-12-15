@@ -142,7 +142,7 @@ p{margin:0;text-wrap:pretty} a{color:inherit} button{font:inherit;color:inherit}
 .player-col{--D:min(34vw,430px,58svh);position:sticky;top:calc(var(--bar-h) + max(24px,(100svh - var(--bar-h) - var(--D) - 70px) / 2));padding-right:calc(var(--D) * .1)}
 .player{position:relative;width:var(--D);height:var(--D);perspective:1600px}
 .flip{position:absolute;inset:0;transform-style:preserve-3d}
-.flip .rim{position:absolute;left:50%;top:0;width:2.2%;height:100%;margin-left:-1.1%;border-radius:40% / 1.5%;transform:rotateY(90deg);background:linear-gradient(90deg,#b9b4a6,#f2efe6 45%,#e2ddd0 55%,#b9b4a6)}
+.flip .rim{position:absolute;left:50%;top:0;width:2.2%;height:100%;margin-left:-1.1%;border-radius:40% / 1.5%;transform:rotateY(90deg);opacity:0;background:linear-gradient(90deg,#b9b4a6,#f2efe6 45%,#e2ddd0 55%,#b9b4a6)}
 .floor{position:absolute;inset:4%;border-radius:50%;box-shadow:0 44px 80px -30px #000}
 .now #nowS{transition:color .3s}
 .player-col.turning .now #nowS{color:var(--fern)}
@@ -453,7 +453,7 @@ viewer.addEventListener('click',e=>{if(e.target===viewer)viewer.close()});
 viewer.addEventListener('close',()=>{vScreen.replaceChildren();if(opener)opener.focus({preventScroll:true})});
 
 /* the record: the arm follows the song in the middle of the screen, moving inward like a needle; at side B the record turns over */
-const player=document.getElementById('player'),pcol=document.querySelector('.player-col'),flip=document.getElementById('flip'),arm=document.getElementById('arm'),nowK=document.getElementById('nowK'),nowT=document.getElementById('nowT'),nowS=document.getElementById('nowS');
+const rim=document.querySelector('.flip .rim'),floor=document.querySelector('.player .floor'),const player=document.getElementById('player'),pcol=document.querySelector('.player-col'),flip=document.getElementById('flip'),arm=document.getElementById('arm'),nowK=document.getElementById('nowK'),nowT=document.getElementById('nowT'),nowS=document.getElementById('nowS');
 const rings=[...document.querySelectorAll('.player .ring')];
 const wide=matchMedia('(min-width:901px)');
 const lis=tracks.map(b=>b.closest('li'));
@@ -478,6 +478,7 @@ const frame=()=>{ticking=false;if(!wide.matches)return;
   const lift=Math.sin(Math.PI*p); /* 0 on a side, 1 while the record is edge-on */
   arm.style.rotate=(groove+(88-groove)*Math.min(1,lift*1.6)).toFixed(2)+'deg';
   flip.style.transform=`translateY(${(-4*lift).toFixed(2)}%) scale(${(1+.05*lift).toFixed(4)}) rotateY(${(p*180).toFixed(2)}deg)`;
+  rim.style.opacity=Math.max(0,1-Math.abs(p-.5)*9).toFixed(3);floor.style.opacity=(1-lift*.8).toFixed(3);floor.style.scale=(1-lift*.12).toFixed(3);
   const turning=p>0&&p<1;pcol.classList.toggle('turning',turning);
   const lab=turning?'Turning over':sideName(s);if(lab!==lastLabel){lastLabel=lab;nowS.textContent=lab}
   const k=Math.round(f);if(k!==cur){cur=k;tracks.forEach((b,i)=>b.classList.toggle('cur',i===k));nowK.textContent=tracks[k].dataset.k;nowT.textContent=tracks[k].dataset.t}
