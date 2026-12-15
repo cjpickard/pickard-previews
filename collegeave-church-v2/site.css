@@ -259,3 +259,5 @@ fieldset{border:0;padding:0;margin:0}
   *,*::before,*::after{transition:none!important;animation:none!important}
   .prerise .st,.prerise .board-group li{opacity:1;transform:none}
 }
+.btn[aria-current]{background:var(--ink);color:var(--paper);text-decoration:none}
+@media (min-width:861px){#new .pair>div:first-child{position:sticky;top:calc(var(--bar) + 40px)}}
