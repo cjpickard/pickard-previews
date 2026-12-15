@@ -270,6 +270,8 @@ dialog[open] .pc{animation:pcin .35s var(--ease)}
   .amt:last-child{grid-column:1 / -1}
   .amt b{font-size:1.5rem}
   .amt small{font-size:.6875rem;white-space:nowrap;letter-spacing:.06em}
+  .amt:not(:last-child){justify-content:center;position:relative}
+  .amt:not(:last-child) small{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
   .visit{padding-block:8px calc(110px + env(safe-area-inset-bottom))}
   .vcard{grid-template-columns:1fr;gap:28px}
   .vcard dl div{grid-template-columns:88px 1fr}
