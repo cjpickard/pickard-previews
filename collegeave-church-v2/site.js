@@ -40,14 +40,16 @@
   var rail = document.querySelector('.rail');
   if (rail) {
     var links = rail.querySelectorAll('li'), parts = Array.prototype.map.call(rail.querySelectorAll('a'), function(a){ return document.querySelector(a.getAttribute('href')); });
-    var fill = document.getElementById('railFill'), body = document.querySelector('.order-body'), tick = false;
+    var fill = document.getElementById('railFill'), tick = false;
     var draw = function(){
       tick = false;
       var mid = innerHeight * 0.4, cur = 0;
       parts.forEach(function(p, i){ if (p.getBoundingClientRect().top <= mid) cur = i; });
       links.forEach(function(l, i){ l.classList.toggle('on', i === cur); });
-      var r = body.getBoundingClientRect(), p = (mid - r.top) / r.height;
-      fill.style.setProperty('--p', (Math.max(0, Math.min(1, p)) * 100).toFixed(2) + '%');
+      var pr = parts[cur].getBoundingClientRect(), f = Math.max(0, Math.min(1, (mid - pr.top) / pr.height)), li = links[cur];
+      fill.style.setProperty('--p', (li.offsetTop + f * li.offsetHeight).toFixed(1) + 'px');
+      var rr = rail.getBoundingClientRect(), dk = parts[parts.length - 1].getBoundingClientRect().top <= rr.top + rr.height / 2;
+      rail.classList.toggle('dark', dk);
     };
     addEventListener('scroll', function(){ if (!tick) { tick = true; requestAnimationFrame(draw); } }, {passive:true});
     addEventListener('resize', draw); draw();
