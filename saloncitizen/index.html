@@ -1,0 +1,441 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>CITIZEN Salon | Hair salon and creative space in Oceanside</title>
+<meta name="description" content="CITIZEN is a hair salon and creative space on South Coast Highway in Oceanside. Sixteen stylists, Davines colour and care, free consultations.">
+<meta name="robots" content="noindex">
+<link rel="canonical" href="https://www.saloncitizen.com/">
+<meta property="og:title" content="CITIZEN Salon + Creative Space, Oceanside">
+<meta property="og:description" content="Your new salon home on South Coast Highway.">
+<meta property="og:image" content="https://images.squarespace-cdn.com/content/v1/61df4f751578af4ca617b6cb/860c9be4-83ad-4372-9df7-f30466cb772d/IMG_0705.jpeg?format=1500w">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Marcellus&family=Jost:wght@400;500&display=swap" rel="stylesheet">
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"HairSalon","name":"CITIZEN Salon + Creative Space","url":"https://www.saloncitizen.com/","email":"saloncitizen@gmail.com","image":"https://images.squarespace-cdn.com/content/v1/61df4f751578af4ca617b6cb/860c9be4-83ad-4372-9df7-f30466cb772d/IMG_0705.jpeg","logo":"https://images.squarespace-cdn.com/content/v1/61df4f751578af4ca617b6cb/203158ca-1561-41bd-8bf3-4d10ef92bcd7/CITIZENtransparent.png","address":{"@type":"PostalAddress","streetAddress":"1319 S Coast Hwy","addressLocality":"Oceanside","addressRegion":"CA","postalCode":"92054","addressCountry":"US"},"sameAs":["https://www.instagram.com/citizen.salon","https://www.facebook.com/saloncitizen","https://www.vagaro.com/saloncitizen"],"amenityFeature":[{"@type":"LocationFeatureSpecification","name":"Free WiFi","value":true},{"@type":"LocationFeatureSpecification","name":"Wheelchair accessible","value":true}]}
+</script>
+<script>
+(function(){
+  if('scrollRestoration' in history) history.scrollRestoration='manual';
+  if(location.hash) history.replaceState(null,'',location.pathname+location.search);
+  addEventListener('load',function(){scrollTo(0,0)});
+  if('IntersectionObserver' in window && !matchMedia('(prefers-reduced-motion: reduce)').matches) document.documentElement.classList.add('prerise');
+})();
+</script>
+<style>
+/* website-design-principles · CITIZEN Salon · idea: the page is a walk into their salon home, through their own arched door · look: their warm paper, caramel and sage; Marcellus over Jost */
+/* Rules adapted from Hallmark (MIT) and unslop by Damir Sokolovsky (CC BY 4.0). */
+:root{
+  color-scheme:light;
+  --paper:#f9f5f4; --paper-2:#f2ebe5; --sand:#e8ddd1; --ink:#262221; --ink-2:#4a4340; --muted:#6e6561;
+  --rule:rgb(38 34 33 / .14); --rule-strong:rgb(38 34 33 / .3);
+  --caramel:#9a734c; --caramel-ink:#7f5c3a; --sage:#506459; --sage-2:#5c7165; --on-sage:#f9f5f4;
+  --focus:#7f5c3a;
+  --font-display:"Marcellus",Georgia,serif;
+  --font-body:"Jost",system-ui,-apple-system,sans-serif;
+  --container:1180px; --gutter:clamp(18px,4vw,48px);
+  --strip-h:34px; --bar-h:68px; --bot:max(8px,env(safe-area-inset-bottom));
+  --ease:cubic-bezier(.2,.8,.2,1);
+  --text-display:clamp(2.6rem,1.4rem + 4.2vw,5.1rem); --text-h2:clamp(2rem,1.4rem + 2.2vw,3.2rem);
+  --p:0;
+}
+*,*::before,*::after{box-sizing:border-box}
+html{overflow-x:clip;scroll-behavior:smooth;scroll-padding-top:calc(var(--bar-h) + 20px);-webkit-text-size-adjust:100%}
+body{margin:0;overflow-x:clip;background:var(--paper);color:var(--ink);font:18px/1.6 var(--font-body);-webkit-font-smoothing:antialiased}
+img{display:block;max-width:100%;height:auto}
+h1,h2,h3{font-family:var(--font-display);font-weight:400;margin:0;line-height:1.08;letter-spacing:-.005em;text-wrap:balance}
+h1{font-size:var(--text-display)} h2{font-size:var(--text-h2)} h3{font-size:1.35rem;line-height:1.2}
+p{margin:0;text-wrap:pretty} a{color:inherit} button{font:inherit;color:inherit}
+:focus-visible{outline:2px solid var(--focus);outline-offset:3px}
+.wrap{max-width:var(--container);margin-inline:auto;padding-inline:var(--gutter)}
+.lede{font-size:clamp(1.125rem,1.05rem + .35vw,1.35rem);color:var(--ink-2);max-width:36ch}
+.small{font-size:.9375rem;color:var(--muted)}
+.tlink{font-weight:500;text-decoration:underline;text-underline-offset:5px;text-decoration-thickness:1px;text-decoration-color:var(--rule-strong)}
+.tlink:hover{text-decoration-color:currentColor}
+
+/* buttons: their square caramel block, darkened a step so white text passes AA */
+.btn{display:inline-flex;align-items:center;justify-content:center;min-height:54px;padding:0 28px;border-radius:2px;background:var(--caramel-ink);color:#fff;font-weight:500;font-size:1.0625rem;letter-spacing:.01em;text-decoration:none;white-space:nowrap;box-shadow:inset 0 1px 0 rgb(255 255 255 / .22),0 8px 20px -12px rgb(38 34 33 / .55);transition:background-color .2s var(--ease),transform .12s}
+.btn:hover{background:var(--ink)}
+.btn:active{transform:scale(.98)}
+
+.banner{background:var(--ink);color:var(--paper);font-size:.8125rem;text-align:center;padding:6px 12px}
+
+/* top: a sage information strip over a header built from ruled cells (borrowed from The Hoxton) */
+.strip{height:var(--strip-h);background:var(--sage);color:var(--on-sage);font-size:.875rem;display:flex;align-items:center;justify-content:space-between;gap:24px;padding-inline:var(--gutter)}
+.strip a{text-decoration:none}
+.top{position:sticky;top:0;z-index:30;height:var(--bar-h);display:grid;grid-template-columns:auto 1fr auto;background:rgb(249 245 244 / .94);-webkit-backdrop-filter:blur(14px);backdrop-filter:blur(14px);border-bottom:1px solid var(--rule);transition:height .3s var(--ease)}
+.top.scrolled{--bar-h:58px}
+.top .logo{display:flex;align-items:center;padding:0 clamp(18px,3vw,36px);border-right:1px solid var(--rule)}
+.top .logo img{height:40px;width:auto;transition:height .3s var(--ease)}
+.top.scrolled .logo img{height:32px}
+.top nav{display:flex;align-items:stretch;justify-content:center;font-size:1rem}
+.top nav a{display:flex;align-items:center;padding:0 clamp(10px,1.3vw,20px);text-decoration:none;color:var(--ink-2);box-shadow:inset 0 -2px 0 transparent;transition:box-shadow .2s,color .2s}
+.top nav a:hover{color:var(--ink)}
+.top nav a[aria-current=true]{color:var(--ink);box-shadow:inset 0 -2px 0 var(--caramel)}
+.top .book{display:flex;align-items:center;padding:0 clamp(20px,2.6vw,34px);background:var(--caramel-ink);color:#fff;text-decoration:none;font-weight:500;white-space:nowrap;transition:background-color .2s}
+.top .book:hover{background:var(--ink)}
+.menu-btn{display:none;width:58px;border:0;border-left:1px solid var(--rule);background:none;cursor:pointer;place-items:center}
+.menu-btn span,.menu-btn span::before,.menu-btn span::after{display:block;width:20px;height:1.5px;background:var(--ink);transition:transform .2s,background-color .2s}
+.menu-btn span{position:relative}
+.menu-btn span::before,.menu-btn span::after{content:"";position:absolute;left:0}
+.menu-btn span::before{top:-6px}.menu-btn span::after{top:6px}
+.menu-btn[aria-expanded=true] span{background:transparent}
+.menu-btn[aria-expanded=true] span::before{transform:translateY(6px) rotate(45deg)}
+.menu-btn[aria-expanded=true] span::after{transform:translateY(-6px) rotate(-45deg)}
+.sheet{position:fixed;z-index:29;top:var(--bar-h);left:0;right:0;background:var(--paper);border-bottom:1px solid var(--rule);padding:6px var(--gutter) 18px;display:none;box-shadow:0 24px 40px -30px rgb(38 34 33 / .5)}
+.sheet.open{display:block;animation:drop .2s var(--ease)}
+.sheet a{display:flex;align-items:center;justify-content:space-between;min-height:56px;border-bottom:1px solid var(--rule);text-decoration:none;font-family:var(--font-display);font-size:1.5rem}
+.sheet a span{font-family:var(--font-body);font-size:.875rem;color:var(--muted)}
+@keyframes drop{from{opacity:0;transform:translateY(-6px)}}
+
+/* hero: headline over their own arched door, with the team inside */
+.hero{padding-top:clamp(36px,5vw,64px)}
+.hero .head{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);gap:20px clamp(24px,5vw,72px);align-items:end}
+.hero .act{display:flex;flex-direction:column;gap:22px;align-items:flex-start}
+.door{position:relative;margin:clamp(28px,4vw,48px) auto 0;
+  width:calc(100% - (1 - var(--p)) * max(2 * var(--gutter), 100% - var(--container) + 2 * var(--gutter)));
+  max-width:2500px;aspect-ratio:3/2;max-height:calc(100svh - var(--bar-h));overflow:hidden;
+  border-radius:calc((1 - var(--p)) * 50%) calc((1 - var(--p)) * 50%) 0 0 / calc((1 - var(--p)) * 34%) calc((1 - var(--p)) * 34%) 0 0;
+  background:var(--sand)}
+.door img{width:100%;height:100%;object-fit:cover;object-position:50% 62%}
+.cap{margin-top:12px;font-size:.875rem;color:var(--muted)}
+.hero .cap{text-align:center}
+
+/* the order of a visit: numbered caption column beside the content */
+section{padding-block:clamp(72px,9vw,128px)}
+.step{display:grid;grid-template-columns:minmax(0,4fr) minmax(0,8fr);gap:28px clamp(28px,5vw,80px);align-items:start}
+.step .num{font-family:var(--font-display);font-size:1rem;color:var(--caramel-ink);display:block;margin-bottom:14px;font-variant-numeric:tabular-nums}
+.step .side{position:sticky;top:calc(var(--bar-h) + 32px)}
+.step .side p{margin-top:18px;color:var(--ink-2);max-width:34ch}
+.step .side .tlink{display:inline-block;margin-top:20px}
+
+/* 01 come in */
+.come{background:linear-gradient(var(--paper),var(--paper-2) 40%)}
+.come figure{margin:0;max-width:740px}
+.come figure img{width:100%;aspect-ratio:1484/914;object-fit:cover;border-radius:2px}
+.quote{margin:36px 0 0;max-width:30ch}
+.quote p{font-family:var(--font-display);font-size:clamp(1.5rem,1.2rem + 1vw,2rem);line-height:1.25}
+.quote footer{margin-top:12px;font-size:.9375rem;color:var(--muted);padding:0;border:0}
+
+/* 02 the people */
+.people{background:linear-gradient(var(--paper-2),var(--paper) 30%)}
+.owners{margin:0;max-width:400px}
+.owners img{width:100%;aspect-ratio:2/3;object-fit:cover;object-position:50% 30%;border-radius:200px 200px 2px 2px}
+.team{list-style:none;padding:0;margin:clamp(40px,5vw,64px) 0 0;display:grid;grid-template-columns:repeat(auto-fill,minmax(132px,1fr));gap:28px 18px}
+.team li{text-align:center}
+.team .ph{aspect-ratio:2/3;border-radius:999px 999px 2px 2px;overflow:hidden;background:var(--sand)}
+.team img{width:100%;height:100%;object-fit:cover;object-position:50% 22%}
+.team .tile{display:grid;place-items:center;height:100%;background:var(--sage);color:var(--on-sage);font-family:var(--font-display);font-size:1.25rem;padding:12px}
+.team span{display:block;margin-top:10px;font-weight:500}
+.people .grid{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:clamp(28px,5vw,72px);align-items:end}
+
+/* 03 the menu: ruled index */
+.menu{background:linear-gradient(var(--paper),var(--sand) 55%,var(--sand))}
+.index{list-style:none;padding:0;margin:0;border-top:1px solid var(--rule-strong)}
+.index li{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.6fr) auto;gap:8px 28px;align-items:baseline;padding:24px 0;border-bottom:1px solid var(--rule-strong)}
+.index h3{font-size:1.6rem}
+.index p{color:var(--ink-2)}
+.index b{font-weight:500;color:var(--caramel-ink);white-space:nowrap}
+.menu .after{margin-top:28px;display:flex;flex-wrap:wrap;gap:16px 28px;align-items:center}
+
+/* 04 Davines: the sage room */
+.partner{background:linear-gradient(var(--sand),var(--sage) 22%,var(--sage) 78%,var(--paper-2));color:var(--on-sage);padding-block:clamp(120px,14vw,200px)}
+.partner .step .num{color:#e6d6c2}
+.partner .side p{color:rgb(249 245 244 / .86)}
+.partner .tlink{text-decoration-color:rgb(249 245 244 / .5)}
+.partner .badge{width:150px;margin:0}
+.partner .pair{display:flex;gap:clamp(24px,4vw,56px);align-items:center;flex-wrap:wrap}
+.partner .pair p{font-family:var(--font-display);font-size:clamp(1.4rem,1.15rem + .9vw,1.9rem);line-height:1.3;max-width:24ch}
+
+/* 05 house rules */
+.rules{background:var(--paper-2)}
+.rules dl{margin:0;border-top:1px solid var(--rule-strong)}
+.rules dl div{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,2fr);gap:6px 28px;padding:20px 0;border-bottom:1px solid var(--rule-strong)}
+.rules dt{font-family:var(--font-display);font-size:1.3rem}
+.rules dd{margin:0;color:var(--ink-2)}
+
+/* visit card */
+.visit{background:linear-gradient(var(--paper-2),var(--paper) 35%);padding-block:clamp(72px,9vw,120px) 40px}
+.card{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:36px clamp(28px,5vw,80px);padding:clamp(28px,4vw,56px);background:#fff;border:1px solid var(--rule);border-radius:2px}
+.card img.mark{height:54px;width:auto;margin-bottom:26px}
+.card address{font-style:normal;font-size:1.25rem;line-height:1.5}
+.card .cols{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:28px}
+.card h3{font-size:1.15rem;margin-bottom:8px}
+.card .cols p{color:var(--ink-2)}
+.card .cols a{display:inline-block;padding:2px 0}
+.fine{margin-top:28px;font-size:.875rem;color:var(--muted);display:flex;flex-wrap:wrap;gap:8px 24px;justify-content:space-between}
+
+/* phone tab bar */
+.tabs{display:none}
+
+/* reveal */
+.rise{opacity:0;translate:0 28px;transition:opacity .9s var(--ease),translate .9s var(--ease)}
+.rise.shown{opacity:1;translate:0 0}
+.rise .st{opacity:0;translate:0 18px;transition:opacity .7s var(--ease),translate .9s var(--ease);transition-delay:calc(var(--i,0) * 90ms + 120ms)}
+.rise.shown .st{opacity:1;translate:0 0}
+html.prerise main>section:not(.hero),html.prerise .visit{opacity:0}
+@media(prefers-reduced-motion:no-preference){
+  .hero .head>*{animation:lift .9s var(--ease) both}
+  .hero .head>:nth-child(2){animation-delay:.14s}
+  .door img{animation:settle 2.4s var(--ease) both}
+}
+@keyframes settle{from{scale:1.06}to{scale:1}}
+@keyframes lift{from{opacity:0;translate:0 16px}}
+@media(prefers-reduced-motion:reduce){
+  html{scroll-behavior:auto}
+  .rise,.rise .st{opacity:1;translate:none}
+  *,*::before,*::after{animation:none!important;transition:none!important}
+}
+
+@media(max-width:1060px){
+  .top nav a:nth-child(4){display:none}
+}
+@media(max-width:900px){
+  :root{--bar-h:60px}
+  .strip{justify-content:center}
+  .strip .r{display:none}
+  .top{grid-template-columns:1fr auto}
+  .top.scrolled{--bar-h:56px}
+  .top .logo{border-right:0}
+  .top .logo img{height:34px}
+  .top.scrolled .logo img{height:30px}
+  .top nav,.top .book{display:none}
+  .menu-btn{display:grid}
+  body{padding-bottom:calc(var(--bot) + 72px)}
+  .hero .head{grid-template-columns:minmax(0,1fr)}
+  .hero .act{gap:18px}
+  .hero .act .btn{width:100%}
+  .door{aspect-ratio:4/3.3;border-radius:calc((1 - var(--p)) * 50%) calc((1 - var(--p)) * 50%) 0 0 / calc((1 - var(--p)) * 30%) calc((1 - var(--p)) * 30%) 0 0}
+  .step,.people .grid,.card{grid-template-columns:minmax(0,1fr)}
+  .step .side{position:static}
+  .owners{max-width:260px}
+  .team{grid-template-columns:repeat(3,minmax(0,1fr));gap:22px 12px}
+  .team span{font-size:.9375rem}
+  .team .tile{font-size:1rem}
+  .index li{grid-template-columns:minmax(0,1fr) auto;padding:20px 0}
+  .index li p{grid-column:1/-1;grid-row:2}
+  .rules dl div{grid-template-columns:minmax(0,1fr)}
+  .card .cols{grid-template-columns:minmax(0,1fr)}
+  .menu .after .btn{width:100%}
+  .tabs{display:grid;grid-template-columns:repeat(3,minmax(0,1fr)) 1.35fr;position:fixed;z-index:30;left:0;right:0;bottom:0;padding:0 0 var(--bot);background:rgb(249 245 244 / .96);-webkit-backdrop-filter:blur(14px);backdrop-filter:blur(14px);border-top:1px solid var(--rule);translate:0 var(--dock-y,0px)}
+  .tabs a{display:flex;align-items:center;justify-content:center;min-height:62px;text-decoration:none;font-weight:500;font-size:.9375rem;color:var(--ink-2);border-right:1px solid var(--rule)}
+  .tabs a[aria-current=true]{color:var(--ink);box-shadow:inset 0 2px 0 var(--caramel)}
+  .tabs a.go{background:var(--caramel-ink);color:#fff;border-right:0}
+  .tabs.away{opacity:0;pointer-events:none}
+}
+@media(max-width:380px){.team{gap:18px 10px}.tabs a{font-size:.875rem}}
+</style>
+</head>
+<body>
+<div class="banner">Preview by Pickard Sites · not yet live</div>
+
+<div class="strip" role="note">
+  <span>Free 15-minute consultations</span>
+  <span class="r">Rated 5.0 from 432 reviews on Vagaro (December 2026)</span>
+</div>
+<header class="top" id="top">
+  <a class="logo" href="#" aria-label="CITIZEN Salon + Creative Space, back to top"><img src="https://images.squarespace-cdn.com/content/v1/61df4f751578af4ca617b6cb/203158ca-1561-41bd-8bf3-4d10ef92bcd7/CITIZENtransparent.png?format=500w" width="500" height="281" alt="CITIZEN Salon + Creative Space"></a>
+  <nav aria-label="Main">
+    <a href="#come-in" data-s="come-in">Come in</a>
+    <a href="#people" data-s="people">Stylists</a>
+    <a href="#menu" data-s="menu">Services</a>
+    <a href="#davines" data-s="davines">Davines</a>
+    <a href="#rules" data-s="rules">House rules</a>
+    <a href="#visit" data-s="visit">Visit</a>
+  </nav>
+  <a class="book" href="https://www.vagaro.com/saloncitizen/book-now">Book an appointment</a>
+  <button class="menu-btn" id="menuBtn" type="button" aria-expanded="false" aria-controls="sheet" aria-label="Open menu"><span></span></button>
+</header>
+<div class="sheet" id="sheet">
+  <a href="#come-in" data-s="come-in">Come in <span>01</span></a>
+  <a href="#people" data-s="people">Stylists <span>02</span></a>
+  <a href="#menu" data-s="menu">Services <span>03</span></a>
+  <a href="#davines" data-s="davines">Davines <span>04</span></a>
+  <a href="#rules" data-s="rules">House rules <span>05</span></a>
+  <a href="#visit" data-s="visit">Visit</a>
+</div>
+
+<main>
+  <section class="hero" id="hero" style="padding-bottom:0">
+    <div class="wrap head">
+      <h1>Your new salon home in Oceanside</h1>
+      <div class="act">
+        <p class="lede">Sixteen stylists under one bright roof on South Coast Highway, each growing in their own craft.</p>
+        <a class="btn" href="https://www.vagaro.com/saloncitizen/book-now">Book an appointment</a>
+      </div>
+    </div>
+    <div class="door" id="door">
+      <img src="https://images.squarespace-cdn.com/content/v1/61df4f751578af4ca617b6cb/860c9be4-83ad-4372-9df7-f30466cb772d/IMG_0705.jpeg?format=2500w" srcset="https://images.squarespace-cdn.com/content/v1/61df4f751578af4ca617b6cb/860c9be4-83ad-4372-9df7-f30466cb772d/IMG_0705.jpeg?format=1000w 1000w, https://images.squarespace-cdn.com/content/v1/61df4f751578af4ca617b6cb/860c9be4-83ad-4372-9df7-f30466cb772d/IMG_0705.jpeg?format=1500w 1500w, https://images.squarespace-cdn.com/content/v1/61df4f751578af4ca617b6cb/860c9be4-83ad-4372-9df7-f30466cb772d/IMG_0705.jpeg?format=2500w 2500w" sizes="100vw" width="2500" height="1667" alt="The CITIZEN stylists together in a white photo studio, some seated on wooden stools" fetchpriority="high">
+    </div>
+    <p class="cap wrap">The CITIZEN team</p>
+  </section>
+
+  <section class="come" id="come-in">
+    <div class="wrap step">
+      <div class="side st" style="--i:0">
+        <span class="num">01</span>
+        <h2>Come in and settle</h2>
+        <p>Tall windows, plants everywhere and a green velvet sofa to wait on. WiFi and snacks are on us.</p>
+      </div>
+      <div>
+        <figure class="st" style="--i:1">
+          <img src="https://images.squarespace-cdn.com/content/v1/61df4f751578af4ca617b6cb/1a395f1b-64b8-40ca-99dd-32648c7fb73d/waiting+area?format=1500w" width="1484" height="914" alt="The CITIZEN waiting area: a green velvet sofa, rattan pendant lamps and palms outside tall windows" loading="lazy">
+          <figcaption class="cap">The waiting area on South Coast Highway</figcaption>
+        </figure>
+        <blockquote class="quote st" style="--i:2">
+          <p>“Light, bright and very welcoming.”</p>
+          <footer>Jamie N., in a review on Vagaro, July 2026</footer>
+        </blockquote>
+      </div>
+    </div>
+  </section>
+
+  <section class="people" id="people">
+    <div class="wrap">
+      <div class="grid">
+        <figure class="owners st" style="--i:0">
+          <img src="https://images.squarespace-cdn.com/content/v1/61df4f751578af4ca617b6cb/fc1b4418-0f73-41bf-b781-6c9bdb226cb2/IMG_0713.jpeg?format=1000w" width="1000" height="1500" alt="Lucas, Lauren and Clinton, the three owners of CITIZEN" loading="lazy">
+          <figcaption class="cap">Lucas, Lauren and Clinton, partners since 2020</figcaption>
+        </figure>
+        <div class="step" style="display:block">
+          <div class="side st" style="--i:1;position:static">
+            <span class="num">02</span>
+            <h2>The people who make it home</h2>
+            <p>Every stylist keeps their own menu and their own book. Not sure who fits you? Write to us and we will point you to the right chair.</p>
+            <a class="tlink" href="mailto:saloncitizen@gmail.com?subject=Which%20stylist%20is%20right%20for%20me%3F">Ask for a recommendation</a>
+          </div>
+        </div>
+      </div>
+      <ul class="team st" style="--i:2" aria-label="Stylists">
+        <li><div class="ph"><img src="https://images.squarespace-cdn.com/content/v1/61df4f751578af4ca617b6cb/ccf82b67-7e9f-4b4b-8b61-276e986f0150/IMG_0697.png?format=500w" width="500" height="750" alt="Portrait of Stacie" loading="lazy"></div><span>Stacie</span></li>
+        <li><div class="ph"><img src="https://images.squarespace-cdn.com/content/v1/61df4f751578af4ca617b6cb/cf629fe3-ec8a-4402-9cdd-a9c6c4d13580/IMG_0700.png?format=500w" width="500" height="750" alt="Portrait of Julia" loading="lazy"></div><span>Julia</span></li>
+        <li><div class="ph"><img src="https://images.squarespace-cdn.com/content/v1/61df4f751578af4ca617b6cb/27a1b923-30d4-495c-b3a0-aff99328c3af/IMG_0699.png?format=500w" width="500" height="750" alt="Portrait of Kelsey" loading="lazy"></div><span>Kelsey</span></li>
+        <li><div class="ph"><img src="https://images.squarespace-cdn.com/content/v1/61df4f751578af4ca617b6cb/2ea5b386-c890-4917-ae13-1f99d2dc3cd5/IMG_0698.png?format=500w" width="500" height="750" alt="Portrait of Kaitlyn" loading="lazy"></div><span>Kaitlyn</span></li>
+        <li><div class="ph"><img src="https://images.squarespace-cdn.com/content/v1/61df4f751578af4ca617b6cb/ff1455bf-74da-49da-97d7-c58af43ed6b3/IMG_0696.png?format=500w" width="500" height="750" alt="Portrait of Juliette" loading="lazy"></div><span>Juliette</span></li>
+        <li><div class="ph"><img src="https://images.squarespace-cdn.com/content/v1/61df4f751578af4ca617b6cb/d243abc2-f3ec-445c-9d29-12c2da6cb22b/IMG_0694.png?format=500w" width="500" height="750" alt="Portrait of Mary" loading="lazy"></div><span>Mary</span></li>
+        <li><div class="ph"><img src="https://images.squarespace-cdn.com/content/v1/61df4f751578af4ca617b6cb/9aa1ee76-4646-4b6e-8a05-3f68f8836a43/IMG_0703.png?format=500w" width="500" height="750" alt="Portrait of Annalise" loading="lazy"></div><span>Annalise</span></li>
+        <li><div class="ph"><img src="https://images.squarespace-cdn.com/content/v1/61df4f751578af4ca617b6cb/84b10126-b5ce-4f5c-8a92-0e8aa0401053/IMG_0711.jpeg?format=500w" width="500" height="750" alt="Portrait of Riley" loading="lazy"></div><span>Riley</span></li>
+        <li><div class="ph"><img src="https://images.squarespace-cdn.com/content/v1/61df4f751578af4ca617b6cb/129787db-180c-4efb-b484-25ba4363886a/IMG_0695.png?format=500w" width="500" height="750" alt="Portrait of Terez" loading="lazy"></div><span>Terez</span></li>
+        <li><div class="ph"><img src="https://images.squarespace-cdn.com/content/v1/61df4f751578af4ca617b6cb/d230d60d-5671-4087-b0f1-b9354d427e2c/IMG_0702.png?format=500w" width="500" height="750" alt="Portrait of America" loading="lazy"></div><span>America</span></li>
+        <li><div class="ph"><div class="tile" aria-hidden="true">Ryan James</div></div><span>Ryan James</span></li>
+        <li><div class="ph"><div class="tile" aria-hidden="true">Erika</div></div><span>Erika</span></li>
+        <li><div class="ph"><div class="tile" aria-hidden="true">Alex</div></div><span>Alex</span></li>
+      </ul>
+    </div>
+  </section>
+
+  <section class="menu" id="menu">
+    <div class="wrap step">
+      <div class="side st" style="--i:0">
+        <span class="num">03</span>
+        <h2>Start with a free consultation</h2>
+        <p>Prices depend on your stylist, your hair and its colour history. You will see each one when you book.</p>
+      </div>
+      <div class="st" style="--i:1">
+        <ul class="index">
+          <li><h3>Consultation</h3><p>Fifteen minutes to look at your hair and plan your visit.</p><b>Free</b></li>
+          <li><h3>Colour</h3><p>Balayage, highlights, colour, touch-ups and gloss.</p><b>By stylist</b></li>
+          <li><h3>Cuts and styling</h3><p>Haircuts, blowouts, styling and treatments.</p><b>By stylist</b></li>
+          <li><h3>The big day</h3><p>Makeup, special events and extensions.</p><b>By stylist</b></li>
+        </ul>
+        <div class="after"><a class="tlink" href="https://www.vagaro.com/saloncitizen/services">See prices and times</a></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="partner" id="davines">
+    <div class="wrap step">
+      <div class="side st" style="--i:0">
+        <span class="num">04</span>
+        <h2>A Davines Sustainable Beauty Partner</h2>
+        <p>We colour and care with Davines and Paul Mitchell, chosen for your hair and for the planet.</p>
+        <a class="tlink" href="https://us.davines.com/pages/for-you-and-for-the-planet">Why Davines</a>
+      </div>
+      <div class="pair st" style="--i:1">
+        <img class="badge" src="https://images.squarespace-cdn.com/content/v1/61df4f751578af4ca617b6cb/fcdc1efc-4f72-4345-8249-bc78af098993/lighter.png" width="300" height="440" alt="Davines Sustainable Beauty Partner badge" loading="lazy">
+        <p>Your favourite Davines care is here to take home, too.</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="rules" id="rules">
+    <div class="wrap step">
+      <div class="side st" style="--i:0">
+        <span class="num">05</span>
+        <h2>A few house rules</h2>
+        <p>Your time in the chair is held just for you.</p>
+      </div>
+      <dl class="st" style="--i:1">
+        <div><dt>Reminders</dt><dd>A text and an email 72 hours before your visit.</dd></div>
+        <div><dt>Changes</dt><dd>Free up to 48 hours ahead. Later than that is 50% of the service.</dd></div>
+        <div><dt>Missed visits</dt><dd>The full price of the service.</dd></div>
+        <div><dt>Running late</dt><dd>Let your stylist know and we will fit in all we can.</dd></div>
+      </dl>
+    </div>
+  </section>
+</main>
+
+<footer class="visit" id="visit">
+  <div class="wrap">
+    <div class="card st" style="--i:0">
+      <div>
+        <img class="mark" src="https://images.squarespace-cdn.com/content/v1/61df4f751578af4ca617b6cb/203158ca-1561-41bd-8bf3-4d10ef92bcd7/CITIZENtransparent.png?format=500w" width="500" height="281" alt="CITIZEN Salon + Creative Space" loading="lazy">
+        <address>1319 S Coast Hwy<br>Oceanside, CA 92054</address>
+        <p style="margin-top:14px"><a class="tlink" href="https://www.google.com/maps/search/?api=1&amp;query=CITIZEN%20Salon%201319%20S%20Coast%20Hwy%20Oceanside%20CA">Get directions</a></p>
+      </div>
+      <div class="cols">
+        <div><h3>Parking</h3><p>Use the side lot or Godfrey St. The lot behind us belongs to the Sprinter.</p></div>
+        <div><h3>Write to us</h3><p><a href="mailto:saloncitizen@gmail.com">saloncitizen@gmail.com</a><br><a href="https://www.instagram.com/citizen.salon">Instagram</a> and <a href="https://www.facebook.com/saloncitizen">Facebook</a></p></div>
+        <div><h3>Your appointments</h3><p><a href="https://www.vagaro.com/saloncitizen">Manage them on Vagaro</a></p></div>
+        <div><h3>Join the team</h3><p><a href="mailto:saloncitizen@gmail.com?subject=Working%20at%20CITIZEN">Licensed stylist? Tell us about your work</a></p></div>
+      </div>
+    </div>
+    <div class="fine"><span>CITIZEN Salon + Creative Space, Oceanside</span><span>Concept homepage by Pickard Sites</span></div>
+  </div>
+</footer>
+
+<nav class="tabs" aria-label="Quick links">
+  <a href="#people" data-s="people">Stylists</a>
+  <a href="#menu" data-s="menu">Services</a>
+  <a href="#visit" data-s="visit">Visit</a>
+  <a class="go" href="https://www.vagaro.com/saloncitizen/book-now">Book</a>
+</nav>
+
+<script>
+{
+const topbar=document.getElementById('top'),sheet=document.getElementById('sheet'),menuBtn=document.getElementById('menuBtn');
+const still=matchMedia('(prefers-reduced-motion: reduce)').matches;
+const setMenu=open=>{sheet.classList.toggle('open',open);menuBtn.setAttribute('aria-expanded',open);menuBtn.setAttribute('aria-label',open?'Close menu':'Open menu')};
+menuBtn.addEventListener('click',e=>{e.stopPropagation();setMenu(!sheet.classList.contains('open'))});
+sheet.addEventListener('click',e=>{if(e.target.closest('a'))setMenu(false)});
+document.addEventListener('keydown',e=>{if(e.key==='Escape')setMenu(false)});
+document.addEventListener('click',e=>{if(!sheet.contains(e.target)&&!menuBtn.contains(e.target))setMenu(false)});
+
+/* the door opens with the scroll: a pure function of scroll position */
+const door=document.getElementById('door'),root=document.documentElement;
+let start=0,dist=1;
+const measure=()=>{root.style.setProperty('--p',0);const r=door.getBoundingClientRect();start=0;dist=Math.max(1,r.top+scrollY-topbar.offsetHeight-24);update()};
+const update=()=>{topbar.classList.toggle('scrolled',scrollY>40);if(still)return;const p=Math.min(1,Math.max(0,(scrollY-start)/dist));root.style.setProperty('--p',p.toFixed(4))};
+addEventListener('scroll',update,{passive:true});addEventListener('resize',measure);addEventListener('load',measure);measure();
+
+const links=[...document.querySelectorAll('[data-s]')];
+const spy=new IntersectionObserver(es=>{for(const e of es)if(e.isIntersecting)for(const a of links)a.setAttribute('aria-current',a.dataset.s===e.target.id)},{rootMargin:'-45% 0px -50% 0px'});
+for(const id of new Set(links.map(a=>a.dataset.s))){const el=document.getElementById(id);if(el)spy.observe(el)}
+
+if(!still&&'IntersectionObserver' in window){
+  const rise=new IntersectionObserver(es=>{for(const e of es)if(e.isIntersecting){e.target.classList.add('shown');rise.unobserve(e.target)}},{rootMargin:'0px 0px -6% 0px'});
+  for(const el of document.querySelectorAll('main>section:not(.hero),.visit')){el.classList.add('rise');rise.observe(el)}
+}
+root.classList.remove('prerise');
+
+/* phone tab bar: stays on the visible bottom, hides while typing */
+const tabs=document.querySelector('.tabs'),vv=window.visualViewport;
+const typing=()=>{const a=document.activeElement;return !!(a&&a.matches('input,textarea,select'))};
+const place=()=>{let y=0;if(vv&&vv.scale<1.02){const gap=Math.round(innerHeight-vv.height-vv.offsetTop);if(Math.abs(gap)>2&&Math.abs(gap)<innerHeight/2)y=-gap}tabs.style.setProperty('--dock-y',y+'px');tabs.classList.toggle('away',typing())};
+if(vv){vv.addEventListener('resize',place);vv.addEventListener('scroll',place)}
+addEventListener('scroll',place,{passive:true});place();
+}
+</script>
+</body>
+</html>
