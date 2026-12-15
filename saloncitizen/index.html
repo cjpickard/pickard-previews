@@ -35,7 +35,7 @@
   --font-display:"Marcellus",Georgia,serif;
   --font-body:"Jost",system-ui,-apple-system,sans-serif;
   --container:1180px; --gutter:clamp(18px,4vw,48px);
-  --bar-h:80px; --bot:max(8px,env(safe-area-inset-bottom));
+  --bar-h:88px; --bot:max(8px,env(safe-area-inset-bottom));
   --ease:cubic-bezier(.2,.8,.2,1);
   --text-display:clamp(2.6rem,1.4rem + 4.2vw,5.1rem); --text-h2:clamp(2rem,1.4rem + 2.2vw,3.2rem);
   --p:0;
@@ -63,10 +63,10 @@ p{margin:0;text-wrap:pretty} a{color:inherit} button{font:inherit;color:inherit}
 
 /* top: a header built from ruled cells (borrowed from The Hoxton), their logo in the centre cell */
 .top{position:sticky;top:0;z-index:30;height:var(--bar-h);display:grid;grid-template-columns:minmax(0,1fr) auto minmax(0,1fr);background:rgb(249 245 244 / .94);-webkit-backdrop-filter:blur(14px);backdrop-filter:blur(14px);border-bottom:1px solid var(--rule);transition:height .3s var(--ease)}
-.top.scrolled{--bar-h:64px}
+.top.scrolled{--bar-h:68px}
 .top .logo{display:flex;align-items:center;justify-content:center;padding:0 clamp(22px,3vw,40px);border-inline:1px solid var(--rule)}
-.top .logo img{height:60px;width:auto;transition:height .3s var(--ease)}
-.top.scrolled .logo img{height:46px}
+.top .logo img{height:88px;width:auto;transition:height .3s var(--ease)}
+.top.scrolled .logo img{height:68px}
 .top .nav-l{justify-content:flex-start;padding-left:calc(var(--gutter) - clamp(10px,1.3vw,20px))}
 .top .end{display:flex;justify-content:flex-end;min-width:0}
 .top nav{display:flex;align-items:stretch;justify-content:center;font-size:1rem}
@@ -205,8 +205,8 @@ html.prerise main>section:not(.hero) .st,html.prerise .visit .st{opacity:0}
   .top .logo{grid-column:2;border-inline:0}
   .menu-btn{grid-column:3}
   .top.scrolled{--bar-h:56px}
-  .top .logo img{height:44px}
-  .top.scrolled .logo img{height:38px}
+  .top .logo img{height:60px}
+  .top.scrolled .logo img{height:54px}
   .top nav,.top .end{display:none}
   .menu-btn{display:grid}
   body{padding-bottom:calc(var(--bot) + 72px)}
