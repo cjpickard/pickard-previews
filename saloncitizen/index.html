@@ -35,7 +35,7 @@
   --font-display:"Marcellus",Georgia,serif;
   --font-body:"Jost",system-ui,-apple-system,sans-serif;
   --container:1180px; --gutter:clamp(18px,4vw,48px);
-  --strip-h:34px; --bar-h:68px; --bot:max(8px,env(safe-area-inset-bottom));
+  --bar-h:80px; --bot:max(8px,env(safe-area-inset-bottom));
   --ease:cubic-bezier(.2,.8,.2,1);
   --text-display:clamp(2.6rem,1.4rem + 4.2vw,5.1rem); --text-h2:clamp(2rem,1.4rem + 2.2vw,3.2rem);
   --p:0;
@@ -61,14 +61,14 @@ p{margin:0;text-wrap:pretty} a{color:inherit} button{font:inherit;color:inherit}
 
 .banner{background:var(--ink);color:var(--paper);font-size:.8125rem;text-align:center;padding:6px 12px}
 
-/* top: a sage information strip over a header built from ruled cells (borrowed from The Hoxton) */
-.strip{height:var(--strip-h);background:var(--sage);color:var(--on-sage);font-size:.875rem;display:flex;align-items:center;justify-content:space-between;gap:24px;padding-inline:var(--gutter)}
-.strip a{text-decoration:none}
-.top{position:sticky;top:0;z-index:30;height:var(--bar-h);display:grid;grid-template-columns:auto 1fr auto;background:rgb(249 245 244 / .94);-webkit-backdrop-filter:blur(14px);backdrop-filter:blur(14px);border-bottom:1px solid var(--rule);transition:height .3s var(--ease)}
-.top.scrolled{--bar-h:58px}
-.top .logo{display:flex;align-items:center;padding:0 clamp(18px,3vw,36px);border-right:1px solid var(--rule)}
-.top .logo img{height:40px;width:auto;transition:height .3s var(--ease)}
-.top.scrolled .logo img{height:32px}
+/* top: a header built from ruled cells (borrowed from The Hoxton), their logo in the centre cell */
+.top{position:sticky;top:0;z-index:30;height:var(--bar-h);display:grid;grid-template-columns:minmax(0,1fr) auto minmax(0,1fr);background:rgb(249 245 244 / .94);-webkit-backdrop-filter:blur(14px);backdrop-filter:blur(14px);border-bottom:1px solid var(--rule);transition:height .3s var(--ease)}
+.top.scrolled{--bar-h:64px}
+.top .logo{display:flex;align-items:center;justify-content:center;padding:0 clamp(22px,3vw,40px);border-inline:1px solid var(--rule)}
+.top .logo img{height:60px;width:auto;transition:height .3s var(--ease)}
+.top.scrolled .logo img{height:46px}
+.top .nav-l{justify-content:flex-start;padding-left:calc(var(--gutter) - clamp(10px,1.3vw,20px))}
+.top .end{display:flex;justify-content:flex-end;min-width:0}
 .top nav{display:flex;align-items:stretch;justify-content:center;font-size:1rem}
 .top nav a{display:flex;align-items:center;padding:0 clamp(10px,1.3vw,20px);text-decoration:none;color:var(--ink-2);box-shadow:inset 0 -2px 0 transparent;transition:box-shadow .2s,color .2s}
 .top nav a:hover{color:var(--ink)}
@@ -99,6 +99,12 @@ p{margin:0;text-wrap:pretty} a{color:inherit} button{font:inherit;color:inherit}
   border-radius:calc((1 - var(--p)) * 50%) calc((1 - var(--p)) * 50%) 0 0 / calc((1 - var(--p)) * 34%) calc((1 - var(--p)) * 34%) 0 0;
   background:var(--sand)}
 .door img{width:100%;height:100%;object-fit:cover;object-position:50% 62%}
+/* two glass notes float on the team photo, where there is a photo to blur */
+.floats{position:absolute;left:0;right:0;bottom:clamp(16px,2.4vw,32px);padding-inline:clamp(16px,2.6vw,36px);display:flex;justify-content:space-between;align-items:flex-end;gap:12px;pointer-events:none}
+.glass{display:inline-flex;align-items:center;gap:10px;padding:11px 20px;border-radius:999px;color:#fff;font-size:.9375rem;font-weight:500;line-height:1.3;background:rgb(38 34 33 / .26);-webkit-backdrop-filter:blur(18px) saturate(1.5);backdrop-filter:blur(18px) saturate(1.5);border:1px solid rgb(255 255 255 / .32);box-shadow:inset 0 1px 0 rgb(255 255 255 / .28),0 14px 34px -18px rgb(0 0 0 / .55);text-shadow:0 1px 2px rgb(0 0 0 / .25);animation:floatin 1.2s .7s var(--ease) both}
+.glass:nth-child(2){animation-delay:.95s}
+@keyframes floatin{from{opacity:0;transform:translateY(10px)}}
+.glass::before{content:"";width:6px;height:6px;border-radius:50%;background:#e6d6c2;flex:none}
 .cap{margin-top:12px;font-size:.875rem;color:var(--muted)}
 .hero .cap{text-align:center}
 
@@ -120,15 +126,15 @@ section{padding-block:clamp(72px,9vw,128px)}
 
 /* 02 the people */
 .people{background:linear-gradient(var(--paper-2),var(--paper) 30%)}
-.owners{margin:0;max-width:400px}
+.owners{margin:0 auto;max-width:400px}
+.owners .cap{text-align:center}
 .owners img{width:100%;aspect-ratio:2/3;object-fit:cover;object-position:50% 30%;border-radius:200px 200px 2px 2px}
-.team{list-style:none;padding:0;margin:clamp(40px,5vw,64px) 0 0;display:grid;grid-template-columns:repeat(auto-fill,minmax(132px,1fr));gap:28px 18px}
-.team li{text-align:center}
+.team{--n:5;--g:18px;list-style:none;padding:0;margin:clamp(48px,6vw,80px) 0 0;display:flex;flex-wrap:wrap;justify-content:center;gap:28px var(--g)}
+.team li{text-align:center;flex:0 0 calc((100% - (var(--n) - 1) * var(--g)) / var(--n))}
 .team .ph{aspect-ratio:2/3;border-radius:999px 999px 2px 2px;overflow:hidden;background:var(--sand)}
 .team img{width:100%;height:100%;object-fit:cover;object-position:50% 22%}
 .team .tile{display:grid;place-items:center;height:100%;background:var(--sage);color:var(--on-sage);font-family:var(--font-display);font-size:2.75rem;padding:12px}
 .team span{display:block;margin-top:10px;font-weight:500}
-.people .grid{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:clamp(28px,5vw,72px);align-items:end}
 
 /* 03 the menu: ruled index */
 .menu{background:linear-gradient(var(--paper),var(--sand) 55%,var(--sand))}
@@ -145,8 +151,9 @@ section{padding-block:clamp(72px,9vw,128px)}
 .partner .side p{color:rgb(249 245 244 / .86)}
 .partner .tlink{text-decoration-color:rgb(249 245 244 / .5)}
 .partner .badge{width:150px;margin:0;background:#ece8e4;border-radius:2px;box-shadow:0 18px 36px -22px rgb(0 0 0 / .55)}
-.partner .pair{display:flex;gap:clamp(24px,4vw,56px);align-items:center;flex-wrap:wrap}
-.partner .pair p{font-family:var(--font-display);font-size:clamp(1.4rem,1.15rem + .9vw,1.9rem);line-height:1.3;max-width:24ch}
+.partner .pair{display:flex;gap:clamp(20px,4vw,56px);align-items:center}
+.partner .badge{flex:none}
+.partner .pair p{flex:1;min-width:0;font-family:var(--font-display);font-size:clamp(1.4rem,1.15rem + .9vw,1.9rem);line-height:1.3;max-width:24ch}
 
 /* 05 house rules */
 .rules{background:var(--paper-2)}
@@ -186,29 +193,34 @@ html.prerise main>section:not(.hero) .st,html.prerise .visit .st{opacity:0}
   *,*::before,*::after{animation:none!important;transition:none!important}
 }
 
-@media(max-width:1060px){
-  .top nav a:nth-child(4){display:none}
+@media(max-width:1180px){
+  .top .nav-r a:first-child{display:none}
+}
+@media(max-width:1000px){
+  .top .nav-l a:first-child{display:none}
 }
 @media(max-width:900px){
   :root{--bar-h:60px}
-  .strip{justify-content:center}
-  .strip .r{display:none}
-  .top{grid-template-columns:1fr auto}
+  .top{grid-template-columns:58px minmax(0,1fr) 58px}
+  .top .logo{grid-column:2;border-inline:0}
+  .menu-btn{grid-column:3}
   .top.scrolled{--bar-h:56px}
-  .top .logo{border-right:0}
-  .top .logo img{height:34px}
-  .top.scrolled .logo img{height:30px}
-  .top nav,.top .book{display:none}
+  .top .logo img{height:44px}
+  .top.scrolled .logo img{height:38px}
+  .top nav,.top .end{display:none}
   .menu-btn{display:grid}
   body{padding-bottom:calc(var(--bot) + 72px)}
   .hero .head{grid-template-columns:minmax(0,1fr)}
   .hero .act{gap:18px}
   .hero .act .btn{width:100%}
+  .floats{flex-direction:column;align-items:flex-start;gap:8px;bottom:14px;padding-inline:14px}
+  .glass{font-size:.8125rem;padding:8px 14px;gap:8px}
   .door{aspect-ratio:4/3.3;border-radius:calc((1 - var(--p)) * 50%) calc((1 - var(--p)) * 50%) 0 0 / calc((1 - var(--p)) * 30%) calc((1 - var(--p)) * 30%) 0 0}
-  .step,.people .grid,.card{grid-template-columns:minmax(0,1fr)}
+  .step,.card{grid-template-columns:minmax(0,1fr)}
   .step .side{position:static}
   .owners{max-width:260px}
-  .team{grid-template-columns:repeat(3,minmax(0,1fr));gap:22px 12px}
+  .partner .badge{width:112px}
+  .team{--n:3;--g:12px;row-gap:22px}
   .team span{font-size:.9375rem}
   .team .tile{font-size:2rem}
   .index li{grid-template-columns:minmax(0,1fr) auto;padding:20px 0}
@@ -222,27 +234,27 @@ html.prerise main>section:not(.hero) .st,html.prerise .visit .st{opacity:0}
   .tabs a.go{background:var(--caramel-ink);color:#fff;border-right:0}
   .tabs.away{opacity:0;pointer-events:none}
 }
-@media(max-width:380px){.team{gap:18px 10px}.tabs a{font-size:.875rem}}
+@media(max-width:380px){.team{--g:10px;row-gap:18px}.tabs a{font-size:.875rem}}
 </style>
 </head>
 <body>
 <div class="banner">Preview by Pickard Sites · not yet live</div>
 
-<div class="strip" role="note">
-  <span>Free 15-minute consultations</span>
-  <span class="r">Rated 5.0 from 432 reviews on Vagaro (December 2026)</span>
-</div>
 <header class="top" id="top">
-  <a class="logo" href="#" aria-label="CITIZEN Salon + Creative Space, back to top"><img src="https://images.squarespace-cdn.com/content/v1/61df4f751578af4ca617b6cb/203158ca-1561-41bd-8bf3-4d10ef92bcd7/CITIZENtransparent.png?format=500w" width="500" height="281" alt="CITIZEN Salon + Creative Space"></a>
-  <nav aria-label="Main">
+  <nav class="nav-l" aria-label="Main">
     <a href="#come-in" data-s="come-in">Come in</a>
     <a href="#people" data-s="people">Stylists</a>
     <a href="#menu" data-s="menu">Services</a>
-    <a href="#davines" data-s="davines">Davines</a>
-    <a href="#rules" data-s="rules">House rules</a>
-    <a href="#visit" data-s="visit">Visit</a>
   </nav>
-  <a class="book" href="https://www.vagaro.com/saloncitizen/book-now">Book an appointment</a>
+  <a class="logo" href="#" aria-label="CITIZEN Salon + Creative Space, back to top"><img src="https://images.squarespace-cdn.com/content/v1/61df4f751578af4ca617b6cb/203158ca-1561-41bd-8bf3-4d10ef92bcd7/CITIZENtransparent.png?format=500w" width="500" height="281" alt="CITIZEN Salon + Creative Space"></a>
+  <div class="end">
+    <nav class="nav-r" aria-label="More">
+      <a href="#davines" data-s="davines">Davines</a>
+      <a href="#rules" data-s="rules">House rules</a>
+      <a href="#visit" data-s="visit">Visit</a>
+    </nav>
+    <a class="book" href="https://www.vagaro.com/saloncitizen/book-now">Book an appointment</a>
+  </div>
   <button class="menu-btn" id="menuBtn" type="button" aria-expanded="false" aria-controls="sheet" aria-label="Open menu"><span></span></button>
 </header>
 <div class="sheet" id="sheet">
@@ -265,6 +277,10 @@ html.prerise main>section:not(.hero) .st,html.prerise .visit .st{opacity:0}
     </div>
     <div class="door" id="door">
       <img src="https://images.squarespace-cdn.com/content/v1/61df4f751578af4ca617b6cb/860c9be4-83ad-4372-9df7-f30466cb772d/IMG_0705.jpeg?format=2500w" srcset="https://images.squarespace-cdn.com/content/v1/61df4f751578af4ca617b6cb/860c9be4-83ad-4372-9df7-f30466cb772d/IMG_0705.jpeg?format=1000w 1000w, https://images.squarespace-cdn.com/content/v1/61df4f751578af4ca617b6cb/860c9be4-83ad-4372-9df7-f30466cb772d/IMG_0705.jpeg?format=1500w 1500w, https://images.squarespace-cdn.com/content/v1/61df4f751578af4ca617b6cb/860c9be4-83ad-4372-9df7-f30466cb772d/IMG_0705.jpeg?format=2500w 2500w" sizes="100vw" width="2500" height="1667" alt="The CITIZEN stylists together in a white photo studio, some seated on wooden stools" fetchpriority="high">
+      <div class="floats">
+        <p class="glass">Free 15-minute consultations</p>
+        <p class="glass">Rated 5.0 from 432 reviews on Vagaro (December 2026)</p>
+      </div>
     </div>
     <p class="cap wrap">The CITIZEN team</p>
   </section>
@@ -290,36 +306,34 @@ html.prerise main>section:not(.hero) .st,html.prerise .visit .st{opacity:0}
   </section>
 
   <section class="people" id="people">
-    <div class="wrap">
-      <div class="grid">
-        <figure class="owners st" style="--i:0">
+    <div class="wrap step">
+      <div class="side st" style="--i:0">
+        <span class="num">02</span>
+        <h2>The people who make it home</h2>
+        <p>Every stylist keeps their own menu and their own book. Not sure who fits you? Write to us and we will point you to the right chair.</p>
+        <a class="tlink" href="mailto:saloncitizen@gmail.com?subject=Which%20stylist%20is%20right%20for%20me%3F">Ask for a recommendation</a>
+      </div>
+      <div>
+        <figure class="owners st" style="--i:1">
           <img src="https://images.squarespace-cdn.com/content/v1/61df4f751578af4ca617b6cb/fc1b4418-0f73-41bf-b781-6c9bdb226cb2/IMG_0713.jpeg?format=1000w" width="1000" height="1500" alt="Lucas, Lauren and Clinton, the three owners of CITIZEN" loading="lazy">
           <figcaption class="cap">Lucas, Lauren and Clinton, partners since 2020</figcaption>
         </figure>
-        <div class="step" style="display:block">
-          <div class="side st" style="--i:1;position:static">
-            <span class="num">02</span>
-            <h2>The people who make it home</h2>
-            <p>Every stylist keeps their own menu and their own book. Not sure who fits you? Write to us and we will point you to the right chair.</p>
-            <a class="tlink" href="mailto:saloncitizen@gmail.com?subject=Which%20stylist%20is%20right%20for%20me%3F">Ask for a recommendation</a>
-          </div>
-        </div>
+        <ul class="team st" style="--i:2" aria-label="Stylists">
+          <li><div class="ph"><img src="https://images.squarespace-cdn.com/content/v1/61df4f751578af4ca617b6cb/ccf82b67-7e9f-4b4b-8b61-276e986f0150/IMG_0697.png?format=500w" width="500" height="750" alt="Portrait of Stacie" loading="lazy"></div><span>Stacie</span></li>
+          <li><div class="ph"><img src="https://images.squarespace-cdn.com/content/v1/61df4f751578af4ca617b6cb/cf629fe3-ec8a-4402-9cdd-a9c6c4d13580/IMG_0700.png?format=500w" width="500" height="750" alt="Portrait of Julia" loading="lazy"></div><span>Julia</span></li>
+          <li><div class="ph"><div class="tile" aria-hidden="true">R</div></div><span>Ryan James</span></li>
+          <li><div class="ph"><img src="https://images.squarespace-cdn.com/content/v1/61df4f751578af4ca617b6cb/27a1b923-30d4-495c-b3a0-aff99328c3af/IMG_0699.png?format=500w" width="500" height="750" alt="Portrait of Kelsey" loading="lazy"></div><span>Kelsey</span></li>
+          <li><div class="ph"><img src="https://images.squarespace-cdn.com/content/v1/61df4f751578af4ca617b6cb/2ea5b386-c890-4917-ae13-1f99d2dc3cd5/IMG_0698.png?format=500w" width="500" height="750" alt="Portrait of Kaitlyn" loading="lazy"></div><span>Kaitlyn</span></li>
+          <li><div class="ph"><img src="https://images.squarespace-cdn.com/content/v1/61df4f751578af4ca617b6cb/ff1455bf-74da-49da-97d7-c58af43ed6b3/IMG_0696.png?format=500w" width="500" height="750" alt="Portrait of Juliette" loading="lazy"></div><span>Juliette</span></li>
+          <li><div class="ph"><div class="tile" aria-hidden="true">E</div></div><span>Erika</span></li>
+          <li><div class="ph"><img src="https://images.squarespace-cdn.com/content/v1/61df4f751578af4ca617b6cb/d243abc2-f3ec-445c-9d29-12c2da6cb22b/IMG_0694.png?format=500w" width="500" height="750" alt="Portrait of Mary" loading="lazy"></div><span>Mary</span></li>
+          <li><div class="ph"><img src="https://images.squarespace-cdn.com/content/v1/61df4f751578af4ca617b6cb/9aa1ee76-4646-4b6e-8a05-3f68f8836a43/IMG_0703.png?format=500w" width="500" height="750" alt="Portrait of Annalise" loading="lazy"></div><span>Annalise</span></li>
+          <li><div class="ph"><img src="https://images.squarespace-cdn.com/content/v1/61df4f751578af4ca617b6cb/84b10126-b5ce-4f5c-8a92-0e8aa0401053/IMG_0711.jpeg?format=500w" width="500" height="750" alt="Portrait of Riley" loading="lazy"></div><span>Riley</span></li>
+          <li><div class="ph"><img src="https://images.squarespace-cdn.com/content/v1/61df4f751578af4ca617b6cb/129787db-180c-4efb-b484-25ba4363886a/IMG_0695.png?format=500w" width="500" height="750" alt="Portrait of Terez" loading="lazy"></div><span>Terez</span></li>
+          <li><div class="ph"><div class="tile" aria-hidden="true">A</div></div><span>Alex</span></li>
+          <li><div class="ph"><img src="https://images.squarespace-cdn.com/content/v1/61df4f751578af4ca617b6cb/d230d60d-5671-4087-b0f1-b9354d427e2c/IMG_0702.png?format=500w" width="500" height="750" alt="Portrait of America" loading="lazy"></div><span>America</span></li>
+        </ul>
       </div>
-      <ul class="team st" style="--i:2" aria-label="Stylists">
-        <li><div class="ph"><img src="https://images.squarespace-cdn.com/content/v1/61df4f751578af4ca617b6cb/ccf82b67-7e9f-4b4b-8b61-276e986f0150/IMG_0697.png?format=500w" width="500" height="750" alt="Portrait of Stacie" loading="lazy"></div><span>Stacie</span></li>
-        <li><div class="ph"><img src="https://images.squarespace-cdn.com/content/v1/61df4f751578af4ca617b6cb/cf629fe3-ec8a-4402-9cdd-a9c6c4d13580/IMG_0700.png?format=500w" width="500" height="750" alt="Portrait of Julia" loading="lazy"></div><span>Julia</span></li>
-        <li><div class="ph"><img src="https://images.squarespace-cdn.com/content/v1/61df4f751578af4ca617b6cb/27a1b923-30d4-495c-b3a0-aff99328c3af/IMG_0699.png?format=500w" width="500" height="750" alt="Portrait of Kelsey" loading="lazy"></div><span>Kelsey</span></li>
-        <li><div class="ph"><img src="https://images.squarespace-cdn.com/content/v1/61df4f751578af4ca617b6cb/2ea5b386-c890-4917-ae13-1f99d2dc3cd5/IMG_0698.png?format=500w" width="500" height="750" alt="Portrait of Kaitlyn" loading="lazy"></div><span>Kaitlyn</span></li>
-        <li><div class="ph"><img src="https://images.squarespace-cdn.com/content/v1/61df4f751578af4ca617b6cb/ff1455bf-74da-49da-97d7-c58af43ed6b3/IMG_0696.png?format=500w" width="500" height="750" alt="Portrait of Juliette" loading="lazy"></div><span>Juliette</span></li>
-        <li><div class="ph"><img src="https://images.squarespace-cdn.com/content/v1/61df4f751578af4ca617b6cb/d243abc2-f3ec-445c-9d29-12c2da6cb22b/IMG_0694.png?format=500w" width="500" height="750" alt="Portrait of Mary" loading="lazy"></div><span>Mary</span></li>
-        <li><div class="ph"><img src="https://images.squarespace-cdn.com/content/v1/61df4f751578af4ca617b6cb/9aa1ee76-4646-4b6e-8a05-3f68f8836a43/IMG_0703.png?format=500w" width="500" height="750" alt="Portrait of Annalise" loading="lazy"></div><span>Annalise</span></li>
-        <li><div class="ph"><img src="https://images.squarespace-cdn.com/content/v1/61df4f751578af4ca617b6cb/84b10126-b5ce-4f5c-8a92-0e8aa0401053/IMG_0711.jpeg?format=500w" width="500" height="750" alt="Portrait of Riley" loading="lazy"></div><span>Riley</span></li>
-        <li><div class="ph"><img src="https://images.squarespace-cdn.com/content/v1/61df4f751578af4ca617b6cb/129787db-180c-4efb-b484-25ba4363886a/IMG_0695.png?format=500w" width="500" height="750" alt="Portrait of Terez" loading="lazy"></div><span>Terez</span></li>
-        <li><div class="ph"><img src="https://images.squarespace-cdn.com/content/v1/61df4f751578af4ca617b6cb/d230d60d-5671-4087-b0f1-b9354d427e2c/IMG_0702.png?format=500w" width="500" height="750" alt="Portrait of America" loading="lazy"></div><span>America</span></li>
-        <li><div class="ph"><div class="tile" aria-hidden="true">R</div></div><span>Ryan James</span></li>
-        <li><div class="ph"><div class="tile" aria-hidden="true">E</div></div><span>Erika</span></li>
-        <li><div class="ph"><div class="tile" aria-hidden="true">A</div></div><span>Alex</span></li>
-      </ul>
     </div>
   </section>
 
