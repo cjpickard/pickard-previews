@@ -312,7 +312,7 @@ if('IntersectionObserver' in window&&heroRow){new IntersectionObserver(es=>{for(
 const screen=document.querySelector('.screen'),poster=document.getElementById('poster');
 /* the still is a frame from the film's picture band; size it exactly where the playing film's picture will sit, so one fades into the other */
 const geo=()=>{const W=screen.clientWidth,H=screen.clientHeight,band=.5625*.744;const vw=Math.max(W,H/band)*1.03,vh=vw*.5625,bh=vw*band;const px=matchMedia('(max-width:600px)').matches?.56:.5;return{W,H,vw,vh,bh,left:(W-vw)*px}};
-const fitPoster=()=>{if(!screen||!poster)return;const g=geo();Object.assign(poster.style,{inset:'auto',width:g.vw+'px',height:g.bh+'px',left:g.left+'px',top:((g.H-g.bh)/2)+'px'})};
+const fitPoster=()=>{if(!screen||!poster)return;const g=geo();Object.assign(poster.style,{inset:'auto',maxWidth:'none',width:g.vw+'px',height:g.bh+'px',left:g.left+'px',top:((g.H-g.bh)/2)+'px'})};
 fitPoster();addEventListener('resize',fitPoster,{passive:true});
 if(screen&&!still){
   const f=document.createElement('iframe');
