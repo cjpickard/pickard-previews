@@ -160,6 +160,10 @@ p{margin:0;text-wrap:pretty} a{color:inherit} button{font:inherit;color:inherit;
 .work .b img{object-position:50% 72%}
 .work figcaption{position:absolute;left:12px;bottom:12px;padding:6px 11px;border-radius:99px;font-size:.8125rem;font-weight:600;background:var(--glass);-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px);box-shadow:inset 0 1px 0 var(--edge)}
 .work-foot{margin-top:24px}
+.wed .side .btn{margin-top:22px}
+.wed-list{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:28px 40px;margin:0}
+.wed-list dt{font-family:var(--font-display);font-weight:600;text-transform:uppercase;letter-spacing:.04em;font-size:1.125rem}
+.wed-list dd{margin:6px 0 0;color:var(--ink-2);max-width:36ch}
 
 /* about */
 .about{display:grid;grid-template-columns:minmax(0,7fr) minmax(0,5fr);gap:56px;align-items:center}
@@ -257,6 +261,8 @@ dialog[open] .pc{animation:pcin .35s var(--ease)}
   .card,.chair{scroll-snap-align:start}
   .card h3{font-size:1.5rem}
   .menu-list{grid-template-columns:1fr;gap:20px;margin-top:48px;padding-top:32px}
+  .wed-list{grid-template-columns:1fr;gap:18px}
+  .wed .side .btn{width:100%;min-height:54px}
   .face .open{opacity:1;transform:none}
   .work{grid-template-columns:repeat(2,minmax(0,1fr));grid-auto-rows:150px;gap:10px}
   .work .a{grid-column:1;grid-row:span 3}
@@ -303,7 +309,7 @@ dialog[open] .pc{animation:pcin .35s var(--ease)}
     <nav class="menu" aria-label="Main">
       <a href="#services">Services</a>
       <a href="#stylists">Stylists</a>
-      <a href="#work">Portfolio</a>
+      <a href="#work">Weddings</a>
       <a href="#about">About</a>
       <a href="#gift">Gift cards</a>
       <a class="btn" href="#stylists">Book</a>
@@ -312,7 +318,7 @@ dialog[open] .pc{animation:pcin .35s var(--ease)}
   <nav class="jump" aria-label="Sections">
     <a href="#services">Services</a>
     <a href="#stylists">Stylists</a>
-    <a href="#work">Portfolio</a>
+    <a href="#work">Weddings</a>
     <a href="#about">About</a>
     <a href="#gift">Gift cards</a>
     <a href="#visit">Visit</a>
@@ -441,8 +447,8 @@ dialog[open] .pc{animation:pcin .35s var(--ease)}
   <section class="sec" id="work" aria-labelledby="workH">
     <div class="wrap">
       <div class="sec-head rise">
-        <div><p class="eyebrow">Portfolio</p><h2 id="workH">Wedding days and everyday hair</h2></div>
-        <p>Wedding parties book through <a class="quiet" href="https://www.themanebridal.com">The Mane Bridal</a>.</p>
+        <div><p class="eyebrow">The Mane Bridal</p><h2 id="workH">Bridal hair and makeup</h2></div>
+        <p>Hair and makeup for you and your whole bridal party, in the private suite above the salon or at your venue.</p>
       </div>
       <div class="work">
         <figure class="a"><div class="ph reveal"><img src="https://images.squarespace-cdn.com/content/v1/5fa9a8c06807267cfaa67a73/1767326556204-GI4VGMN6RAWMJ80P039U/image-asset.jpeg?format=750w" width="750" height="1125" alt="A smiling bride with a soft blonde updo and veil by a tall window" loading="lazy"></div><figcaption>Bridal updo</figcaption></figure>
@@ -450,7 +456,20 @@ dialog[open] .pc{animation:pcin .35s var(--ease)}
         <figure class="c"><div class="ph reveal" style="--d:200ms"><img src="https://images.squarespace-cdn.com/content/v1/5fa9a8c06807267cfaa67a73/bfb2382d-8c42-4344-a957-14b1e67a5a77/IMG_3548.jpeg?format=750w" width="750" height="750" alt="A couple kissing in a green field, the bride's blonde hair in soft half-up waves" loading="lazy"></div><figcaption>Half-up waves</figcaption></figure>
         <figure class="d"><div class="ph reveal" style="--d:120ms"><img src="https://images.squarespace-cdn.com/content/v1/5fa9a8c06807267cfaa67a73/7a4d4a6d-c3d9-4709-a4ba-10f91a8d5647/ALoft+Wedding+Day-0129.jpeg?format=1500w" width="1500" height="1000" alt="A groom lifting his bride on a rainy brick street downtown" loading="lazy"></div></figure>
       </div>
-      <div class="work-foot rise"><a class="quiet" href="https://www.instagram.com/themanebloomington/">More work on Instagram</a></div>
+      <div class="menu-list wed rise">
+        <div class="side">
+          <h3>Plan your wedding day</h3>
+          <p>Send a few details about your day and the wedding coordinator will reach out.</p>
+          <a class="btn" href="https://www.themanebridal.com/contact">Send a wedding inquiry<svg viewBox="0 0 14 14" aria-hidden="true"><path d="M2 7h10M8 3l4 4-4 4"/></svg></a>
+        </div>
+        <dl class="wed-list">
+          <div><dt>Suite or venue</dt><dd>Get ready in the private bridal suite above The Mane, or the team comes to you. The suite can be reserved for the day.</dd></div>
+          <div><dt>Trials</dt><dd>Held in the bridal suite before the wedding. Not required, but recommended.</dd></div>
+          <div><dt>Hair and makeup</dt><dd>Custom bridal party packages, with airbrush or traditional makeup.</dd></div>
+          <div><dt>Destination weddings</dt><dd>The team travels, with video consultations to plan your look first.</dd></div>
+        </dl>
+      </div>
+      <div class="work-foot rise"><a class="quiet" href="https://www.instagram.com/themanebridal/">Bridal work on Instagram</a></div>
     </div>
   </section>
 
