@@ -40,7 +40,7 @@
   --rule:rgb(235 232 222 / .12); --rule-strong:rgb(235 232 222 / .3);
   --fern:#a9c98f; --fern-ink:#10170e;
   --bone:#e6e2d6; --bone-2:#dcd7c9; --bone-ink:#141a16; --bone-muted:#566058; --bone-rule:rgb(20 26 22 / .16);
-  --vinyl:#090b0a; --label:#22301f; --label-2:#162014;
+  --vinyl:#e8e4d8; --label:#b6d39c; --label-2:#97b87d;
   --font:"Switzer",system-ui,-apple-system,"Segoe UI",sans-serif;
   --container:1200px; --gutter:clamp(18px,4vw,48px);
   --bar-h:72px; --top:env(safe-area-inset-top); --bot:max(14px,env(safe-area-inset-bottom));
@@ -95,15 +95,15 @@ p{margin:0;text-wrap:pretty} a{color:inherit} button{font:inherit;color:inherit}
 .disc{position:relative;aspect-ratio:1;border-radius:50%;background:var(--vinyl)}
 .face{position:absolute;inset:0;border-radius:50%;overflow:hidden;
   background:
-   radial-gradient(circle closest-side,transparent 0 41%,rgb(255 255 255 / .05) 41.5% 42%,transparent 42.5% 55.3%,rgb(255 255 255 / .07) 55.5% 56.1%,transparent 56.3% 68.8%,rgb(255 255 255 / .07) 69% 69.6%,transparent 69.8% 82.3%,rgb(255 255 255 / .07) 82.5% 83.1%,transparent 83.3% 96%,rgb(255 255 255 / .1) 96.4% 97%,transparent 97.4%),
-   repeating-radial-gradient(circle at 50% 50%,#0a0c0b 0 1.2px,#151816 1.2px 2.4px);
-  box-shadow:inset 0 0 0 1px rgb(255 255 255 / .06)}
-.disc .shine{position:absolute;inset:0;border-radius:50%;pointer-events:none;background:conic-gradient(from 25deg,transparent 0deg,rgb(235 232 222 / .1) 28deg,transparent 64deg,transparent 180deg,rgb(235 232 222 / .07) 212deg,transparent 246deg);mix-blend-mode:screen}
-.label{position:absolute;inset:33%;border-radius:50%;display:grid;place-items:center;background:radial-gradient(circle at 40% 35%,var(--label),var(--label-2));box-shadow:0 0 0 1px rgb(169 201 143 / .28),inset 0 0 0 1px rgb(0 0 0 / .3)}
-.label::after{content:"";position:absolute;inset:47.5%;border-radius:50%;background:var(--vinyl)}
-.label .logo{position:relative;width:27%;height:auto}
+   radial-gradient(circle closest-side,transparent 0 41%,rgb(20 26 22 / .1) 41.5% 42%,transparent 42.5% 55.3%,rgb(20 26 22 / .14) 55.5% 56.1%,transparent 56.3% 68.8%,rgb(20 26 22 / .14) 69% 69.6%,transparent 69.8% 82.3%,rgb(20 26 22 / .14) 82.5% 83.1%,transparent 83.3% 96%,rgb(20 26 22 / .2) 96.4% 97%,transparent 97.4%),
+   repeating-radial-gradient(circle at 50% 50%,#ebe7dc 0 1.2px,#ddd8cb 1.2px 2.4px);
+  box-shadow:inset 0 0 0 1px rgb(20 26 22 / .12)}
+.disc .shine{position:absolute;inset:0;border-radius:50%;pointer-events:none;background:conic-gradient(from 25deg,transparent 0deg,rgb(255 255 255 / .45) 28deg,transparent 64deg,transparent 180deg,rgb(255 255 255 / .3) 212deg,transparent 246deg)}
+.label{position:absolute;inset:33%;border-radius:50%;display:grid;place-items:center;background:radial-gradient(circle at 40% 35%,var(--label),var(--label-2));box-shadow:0 0 0 1px rgb(20 26 22 / .25),inset 0 0 0 1px rgb(255 255 255 / .25)}
+.label::after{content:"";position:absolute;inset:47.5%;border-radius:50%;background:var(--paper)}
+.label .logo{position:relative;width:27%;height:auto;filter:brightness(0);opacity:.86}
 .label .ring{position:absolute;inset:4%;width:92%;height:92%;rotate:var(--rot,0deg)}
-.label .ring text{fill:var(--fern);font:500 7.4px var(--font);letter-spacing:.14em;text-transform:lowercase}
+.label .ring text{fill:var(--fern-ink);font:500 7.4px var(--font);letter-spacing:.14em;text-transform:lowercase}
 
 /* front: the sleeve on the table, the record sliding out of it */
 .front{position:relative;isolation:isolate;overflow:hidden;min-height:calc(100svh - 30px);padding:calc(var(--bar-h) + var(--top) + clamp(20px,4svh,48px)) var(--gutter) clamp(32px,5svh,56px);display:grid;align-content:center;justify-items:center;gap:clamp(24px,4svh,40px)}
@@ -118,7 +118,7 @@ p{margin:0;text-wrap:pretty} a{color:inherit} button{font:inherit;color:inherit}
 .cover-vid iframe,.cover-vid>div{position:absolute;top:50%;left:50%;width:177.78%;height:100%;translate:-50% -50%;scale:1.22;border:0}
 .sleeve .actions{position:absolute;z-index:2;left:0;right:0;bottom:clamp(16px,2.2vw,26px);display:flex;justify-content:center;padding-inline:14px}
 .deck .disc{position:absolute;z-index:1;top:3%;left:calc(var(--s) * var(--out));width:calc(var(--s) * .94);box-shadow:0 26px 50px -24px rgb(0 0 0 / .9)}
-.sheen{position:absolute;inset:0;pointer-events:none;opacity:0;-webkit-mask:url(logo.png) center/contain no-repeat;mask:url(logo.png) center/contain no-repeat;background:linear-gradient(110deg,transparent 38%,rgb(214 236 196 / .95) 50%,transparent 62%);background-size:320% 100%;background-position:130% 0}
+.sheen{position:absolute;inset:0;pointer-events:none;opacity:0;-webkit-mask:url(logo.png) center/contain no-repeat;mask:url(logo.png) center/contain no-repeat;background:linear-gradient(110deg,transparent 38%,rgb(255 255 255 / .95) 50%,transparent 62%);background-size:320% 100%;background-position:130% 0}
 .logo-wrap{position:relative;width:27%;display:grid}
 .logo-wrap .logo{width:100%;height:auto}
 
@@ -141,17 +141,14 @@ p{margin:0;text-wrap:pretty} a{color:inherit} button{font:inherit;color:inherit}
 .player-col{--D:min(34vw,430px,58svh);position:sticky;top:calc(var(--bar-h) + max(24px,(100svh - var(--bar-h) - var(--D) - 70px) / 2));padding-right:calc(var(--D) * .1)}
 .player{position:relative;width:var(--D);height:var(--D);perspective:1600px}
 .flip{position:absolute;inset:0;transform-style:preserve-3d}
-.flip .rim{position:absolute;left:50%;top:0;width:2.2%;height:100%;margin-left:-1.1%;border-radius:40% / 1.5%;transform:rotateY(90deg);background:linear-gradient(90deg,#030403,#262c28 45%,#1a1f1c 55%,#030403)}
-.floor{position:absolute;inset:4%;border-radius:50%;box-shadow:0 44px 80px -30px #000;transition:opacity .6s var(--ease),scale .6s var(--ease)}
-.player.turning .floor{opacity:.3;scale:.9}
-.player.turning .arm{box-shadow:0 18px 22px -6px rgb(0 0 0 / .7)}
+.flip .rim{position:absolute;left:50%;top:0;width:2.2%;height:100%;margin-left:-1.1%;border-radius:40% / 1.5%;transform:rotateY(90deg);background:linear-gradient(90deg,#b9b4a6,#f2efe6 45%,#e2ddd0 55%,#b9b4a6)}
+.floor{position:absolute;inset:4%;border-radius:50%;box-shadow:0 44px 80px -30px #000}
 .now #nowS{transition:color .3s}
 .player-col.turning .now #nowS{color:var(--fern)}
-.flip.b{transform:rotateY(180deg)}
 .flip .disc{position:absolute;inset:0;backface-visibility:hidden;-webkit-backface-visibility:hidden}
 .flip .disc.side-b{transform:rotateY(180deg)}
-.arm{position:absolute;z-index:3;left:calc(var(--D) * 1.04);top:calc(var(--D) * .06);width:calc(var(--D) * .62);height:3px;margin-top:-1.5px;transform-origin:0 50%;border-radius:2px;background:linear-gradient(90deg,#b9bdb3,#e6e3da);box-shadow:0 6px 14px -4px rgb(0 0 0 / .8);transition:rotate .5s var(--soft),box-shadow .5s var(--ease)}
-.arm::after{content:"";position:absolute;right:-6px;top:50%;width:16px;height:9px;translate:0 -50%;border-radius:2px;background:#e6e3da}
+.arm{position:absolute;z-index:3;left:calc(var(--D) * 1.04);top:calc(var(--D) * .06);width:calc(var(--D) * .62);height:3px;margin-top:-1.5px;transform-origin:0 50%;border-radius:2px;background:linear-gradient(90deg,#4c544e,#7d857e);box-shadow:0 6px 12px -4px rgb(0 0 0 / .55)}
+.arm::after{content:"";position:absolute;right:-6px;top:50%;width:16px;height:9px;translate:0 -50%;border-radius:2px;background:#2a302b}
 .pivot{position:absolute;z-index:4;left:calc(var(--D) * 1.04 - 13px);top:calc(var(--D) * .06 - 13px);width:26px;height:26px;border-radius:50%;background:radial-gradient(circle at 40% 35%,#3a443c,#1a211c);box-shadow:0 0 0 1px var(--rule-strong),0 8px 16px -6px #000}
 .now{margin-top:22px;display:flex;justify-content:space-between;gap:16px;width:var(--D);font-size:.875rem;color:var(--muted)}
 .now b{font-weight:500;color:var(--ink)}
@@ -459,7 +456,7 @@ const player=document.getElementById('player'),pcol=document.querySelector('.pla
 const rings=[...document.querySelectorAll('.player .ring')];
 const wide=matchMedia('(min-width:901px)');
 const lis=tracks.map(b=>b.closest('li'));
-let side=-1,cur=-1,shown=0,busy=false;
+let cur=-1;
 /* where a tonearm of fixed length, pivoting outside the record, meets a given groove */
 const P={x:1.04,y:.06},C={x:.5,y:.5},L=.62;
 const armAngle=r=>{const a=r*.5,dx=P.x-C.x,dy=P.y-C.y,d=Math.hypot(dx,dy);
@@ -467,32 +464,21 @@ const armAngle=r=>{const a=r*.5,dx=P.x-C.x,dy=P.y-C.y,d=Math.hypot(dx,dy);
   const mx=C.x+l*dx/d,my=C.y+l*dy/d;
   const t1={x:mx+h*dy/d,y:my-h*dx/d},t2={x:mx-h*dy/d,y:my+h*dx/d};
   const t=t1.y<t2.y?t1:t2;const g=Math.atan2(t.y-P.y,t.x-P.x)*180/Math.PI;return g<0?g+360:g};
-/* turning the record over: the arm lifts away, the record rises, turns over to show the other side, settles, and the arm drops back */
+/* everything follows the scroll exactly: the arm sits on the song in the middle of the screen; between A4 and B1 the record turns over, its progress set by the scroll itself */
 const sideName=s=>s?'Side B':'Side A';
-const turnTo=s=>{
-  if(still){flip.classList.toggle('b',s===1);shown=s;nowS.textContent=sideName(s);return}
-  busy=true;player.classList.add('turning');pcol.classList.add('turning');
-  nowS.textContent=s?'Turning over to side B':'Back to side A';
-  arm.style.rotate='88deg'; /* parked beside the record, off the vinyl */
-  const from=shown?180:0,to=s?180:0;
-  setTimeout(()=>{
-    const a=flip.animate([
-      {transform:`translateY(0) scale(1) rotateY(${from}deg)`},
-      {transform:`translateY(-4%) scale(1.05) rotateY(${from}deg)`,offset:.22},
-      {transform:`translateY(-4%) scale(1.05) rotateY(${to}deg)`,offset:.78},
-      {transform:`translateY(0) scale(1) rotateY(${to}deg)`}],{duration:1700,easing:'cubic-bezier(.45,0,.25,1)',fill:'forwards'});
-    a.onfinish=()=>{flip.classList.toggle('b',s===1);a.cancel();shown=s;
-      player.classList.remove('turning');pcol.classList.remove('turning');nowS.textContent=sideName(s);busy=false;
-      if(side!==shown)turnTo(side);else req()};
-  },450)};
+const W0=3.2,W1=3.8; /* the stretch of scroll, between A4 and B1, over which the record turns */
+let lastLabel='';
 const frame=()=>{ticking=false;if(!wide.matches)return;
   const m=innerHeight*.5,cs=lis.map(li=>{const r=li.getBoundingClientRect();return r.top+r.height/2});
   let f=0;if(m<=cs[0])f=0;else if(m>=cs[7])f=7;else for(let i=0;i<7;i++)if(m>=cs[i]&&m<cs[i+1]){f=i+(m-cs[i])/(cs[i+1]-cs[i]);break}
-  const s=f>=3.5?1:0,local=Math.min(Math.max(f-s*4,-.5),3.5);
-  const r=.96-(local+.5)*.135;
-  if(side===-1){side=shown=s;flip.classList.toggle('b',s===1);nowS.textContent=sideName(s)}
-  else if(s!==side){side=s;if(!busy)turnTo(s)}
-  if(!busy)arm.style.rotate=armAngle(Math.min(Math.max(r,.42),.96)).toFixed(2)+'deg';
+  let p=Math.min(Math.max((f-W0)/(W1-W0),0),1);if(still)p=f>=3.5?1:0;
+  const s=p>=.5?1:0,local=Math.min(Math.max(f-s*4,-.5),3.5);
+  const groove=armAngle(Math.min(Math.max(.96-(local+.5)*.135,.42),.96));
+  const lift=Math.sin(Math.PI*p); /* 0 on a side, 1 while the record is edge-on */
+  arm.style.rotate=(groove+(88-groove)*Math.min(1,lift*1.6)).toFixed(2)+'deg';
+  flip.style.transform=`translateY(${(-4*lift).toFixed(2)}%) scale(${(1+.05*lift).toFixed(4)}) rotateY(${(p*180).toFixed(2)}deg)`;
+  const turning=p>0&&p<1;pcol.classList.toggle('turning',turning);
+  const lab=turning?'Turning over':sideName(s);if(lab!==lastLabel){lastLabel=lab;nowS.textContent=lab}
   const k=Math.round(f);if(k!==cur){cur=k;tracks.forEach((b,i)=>b.classList.toggle('cur',i===k));nowK.textContent=tracks[k].dataset.k;nowT.textContent=tracks[k].dataset.t}
   if(!still){const rot=(scrollY*.16)%360;for(const g of rings)g.style.setProperty('--rot',rot.toFixed(1)+'deg')}};
 let ticking=false;const req=()=>{if(!ticking){ticking=true;requestAnimationFrame(frame)}};
