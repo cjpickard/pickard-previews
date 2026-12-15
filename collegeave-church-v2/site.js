@@ -23,6 +23,10 @@
       dock.classList.add('away');
       new IntersectionObserver(function(e){ dock.classList.toggle('away', e[0].isIntersecting || e[0].boundingClientRect.top > 0); }).observe(acts);
     }
+    // and out of the way while someone types in a form
+    var fld = function(t){ return t && /^(INPUT|SELECT|TEXTAREA)$/.test(t.tagName); };
+    document.addEventListener('focusin', function(e){ if (fld(e.target)) document.body.classList.add('typing'); });
+    document.addEventListener('focusout', function(e){ if (fld(e.target)) document.body.classList.remove('typing'); });
   }
   // reveal the parts inside each section as it comes into view
   var secs = document.querySelectorAll('.part, .sec, .strip');
