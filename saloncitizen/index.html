@@ -83,7 +83,7 @@ p{margin:0;text-wrap:pretty} a{color:inherit} button{font:inherit;color:inherit}
 .menu-btn[aria-expanded=true] span{background:transparent}
 .menu-btn[aria-expanded=true] span::before{transform:translateY(6px) rotate(45deg)}
 .menu-btn[aria-expanded=true] span::after{transform:translateY(-6px) rotate(-45deg)}
-.sheet{position:fixed;z-index:29;top:var(--bar-h);left:0;right:0;background:var(--paper);border-bottom:1px solid var(--rule);padding:6px var(--gutter) 18px;display:none;box-shadow:0 24px 40px -30px rgb(38 34 33 / .5)}
+.sheet{position:fixed;z-index:29;top:var(--sheet-top,var(--bar-h));left:0;right:0;background:var(--paper);border-bottom:1px solid var(--rule);padding:6px var(--gutter) 18px;display:none;box-shadow:0 24px 40px -30px rgb(38 34 33 / .5)}
 .sheet.open{display:block;animation:drop .2s var(--ease)}
 .sheet a{display:flex;align-items:center;justify-content:space-between;min-height:56px;border-bottom:1px solid var(--rule);text-decoration:none;font-family:var(--font-display);font-size:1.5rem}
 .sheet a span{font-family:var(--font-body);font-size:.875rem;color:var(--muted)}
@@ -420,7 +420,7 @@ html.prerise main>section:not(.hero) .st,html.prerise .visit .st{opacity:0}
 {
 const topbar=document.getElementById('top'),sheet=document.getElementById('sheet'),menuBtn=document.getElementById('menuBtn');
 const still=matchMedia('(prefers-reduced-motion: reduce)').matches;
-const setMenu=open=>{sheet.classList.toggle('open',open);menuBtn.setAttribute('aria-expanded',open);menuBtn.setAttribute('aria-label',open?'Close menu':'Open menu')};
+const setMenu=open=>{if(open)sheet.style.setProperty('--sheet-top',Math.round(topbar.getBoundingClientRect().bottom)+'px');sheet.classList.toggle('open',open);menuBtn.setAttribute('aria-expanded',open);menuBtn.setAttribute('aria-label',open?'Close menu':'Open menu')};
 menuBtn.addEventListener('click',e=>{e.stopPropagation();setMenu(!sheet.classList.contains('open'))});
 sheet.addEventListener('click',e=>{if(e.target.closest('a'))setMenu(false)});
 document.addEventListener('keydown',e=>{if(e.key==='Escape')setMenu(false)});
