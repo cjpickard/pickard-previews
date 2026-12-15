@@ -588,7 +588,17 @@ if(jump&&'IntersectionObserver' in window){
   const barH=()=>top.offsetHeight-inner.offsetHeight+60; /* the bar settles at 60px once scrolled */
   const dockH=()=>{const d=document.querySelector('.dock');return d&&d.offsetParent!==null?d.offsetHeight:0};
   const y=el=>{let t=0;for(let e=el;e;e=e.offsetParent)t+=e.offsetTop;return t}; /* layout position, ignoring the fade-in offset */
-  const go=(to,smooth)=>scrollTo({top:Math.max(0,Math.round(to)),behavior:smooth&&!still?'smooth':'auto'});
+  /* our own eased scroll, so nothing else on the page can cut it short */
+  const root=document.documentElement;let anim=0;
+  const jumpTo=v=>{root.style.scrollBehavior='auto';scrollTo(0,v);root.style.scrollBehavior=''};
+  const ease=t=>t<.5?4*t*t*t:1-Math.pow(-2*t+2,3)/2;
+  const go=(to,smooth)=>{
+    to=Math.max(0,Math.min(Math.round(to),root.scrollHeight-innerHeight));cancelAnimationFrame(anim);
+    if(!smooth||still){jumpTo(to);return}
+    const from=scrollY,d=to-from,dur=Math.min(1500,Math.max(700,Math.abs(d)*.5)),n=seq;let t0=0;
+    const step=now=>{if(n!==seq)return;if(!t0)t0=now;const t=Math.min(1,(now-t0)/dur);jumpTo(from+d*ease(t));if(t<1)anim=requestAnimationFrame(step)};
+    anim=requestAnimationFrame(step);
+  };
   let seq=0;
   const stop=()=>{seq++};
   ['wheel','touchstart','keydown'].forEach(ev=>addEventListener(ev,stop,{passive:true}));
