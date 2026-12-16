@@ -88,7 +88,7 @@ section{padding-block:clamp(64px,9vw,120px)}
 .sheet.open{display:flex;flex-direction:column;animation:drop .18s var(--ease)}
 .sheet a{display:flex;align-items:baseline;gap:14px;padding:14px 0;border-bottom:1px solid var(--rule);text-decoration:none;font-family:var(--font-display);font-weight:500;font-size:2rem;line-height:1.1}
 .sheet a span{font-family:var(--font-body);font-size:.875rem;color:var(--muted);min-width:2ch}
-.sheet .btn{margin-top:24px;font-family:var(--font-body);font-size:1rem;font-weight:600;border-bottom:2px solid var(--accent);padding:0 22px;min-height:52px;justify-content:center}
+.sheet .btn{align-items:center;margin-top:24px;font-family:var(--font-body);font-size:1rem;font-weight:600;border-bottom:2px solid var(--accent);padding:0 22px;min-height:52px;justify-content:center}
 @keyframes drop{from{opacity:0;transform:translateY(-6px)}}
 
 /* first screen: the pool owns the screen, the front desk panel sits over it */
@@ -145,7 +145,7 @@ section{padding-block:clamp(64px,9vw,120px)}
 .rates td{padding:15px 0;border-bottom:1px solid var(--rule-strong);vertical-align:top}
 .rates td:first-child{font-family:var(--font-display);font-weight:500;font-size:1.2rem}
 .rates td small{display:block;font-family:var(--font-body);font-size:.875rem;color:var(--muted);margin-top:2px}
-.rates td:last-child{font-weight:600}
+.rates td:last-child{font-weight:600;white-space:nowrap}
 .after{display:flex;flex-wrap:wrap;gap:12px 28px;align-items:center;margin-top:28px;color:var(--ink-2)}
 
 /* 04 membership */
@@ -203,7 +203,7 @@ html.prerise main>section:not(.cover),html.prerise footer{opacity:0}
   :root{--bar-h:58px}
   .index,.top .btn{display:none}
   .menu-btn{display:block}
-  body{padding-bottom:calc(var(--bot) + 76px)}
+  footer{padding-bottom:calc(var(--bot) + 100px)}
   .cover{display:block;min-height:0}
   .cover>img{position:relative;height:50svh;z-index:0}
   .cover::before{display:none}
@@ -328,7 +328,7 @@ html.prerise main>section:not(.cover),html.prerise footer{opacity:0}
       <table class="rates st" style="--i:2">
         <thead><tr><th scope="col">Room</th><th scope="col">Guests</th><th scope="col">Rate</th></tr></thead>
         <tbody>
-          <tr><td>Multipurpose Rooms 1 and 2<small>Book one or both</small><small class="seats">115 guests each, 230 together</small></td><td>115 each, 230 together</td><td>$450 each, $900 both</td></tr>
+          <tr><td>Multipurpose Rooms 1 and 2<small>Book one or both</small><small class="seats">115 guests each, 230 together</small></td><td>115 each, 230 together</td><td>$450 each<small>$900 for both</small></td></tr>
           <tr><td>Castille Room<small>Patio $125, kitchen $50</small><small class="seats">115 guests</small></td><td>115</td><td>$450</td></tr>
           <tr><td>BBQ area<small class="seats">40 guests</small></td><td>40</td><td>$300</td></tr>
           <tr><td>Club 21 Room<small>Adults 21 and over</small><small class="seats">60 guests</small></td><td>60</td><td>$275</td></tr>
