@@ -187,7 +187,6 @@ input:focus-visible,textarea:focus-visible{outline:0;border-color:var(--sun);box
 .rise{opacity:0;translate:0 24px;transition:opacity .9s var(--ease),translate .9s var(--ease)}
 .rise.shown{opacity:1;translate:0 0}
 html.prerise .day,html.prerise .ask,html.prerise .credits{opacity:0}
-.path .lit{transition:stroke-dashoffset 2.4s var(--ease)}
 .kinds button{transition:color .2s var(--ease),opacity .6s var(--ease),translate .7s var(--ease);transition-delay:0s,calc(.5s + var(--i,0) * 160ms),calc(.5s + var(--i,0) * 160ms)}
 .day.rise:not(.shown) .kinds button{opacity:0;translate:0 8px}
 @media(prefers-reduced-motion:no-preference){
@@ -298,7 +297,7 @@ html.prerise .day,html.prerise .ask,html.prerise .credits{opacity:0}
       <div class="path" id="path">
         <svg class="arc" viewBox="0 0 1000 120" preserveAspectRatio="none" aria-hidden="true">
           <path class="track" id="track" d="M100 110 Q500 -50 900 110"/>
-          <path class="lit" id="lit" d="M100 110 Q500 -50 900 110"/>
+          <path class="lit" id="lit" d="M100 110"/>
         </svg>
         <span class="rider" id="rider" aria-hidden="true"><svg class="sun" viewBox="0 0 24 24"><path d="M12 12A1 1 0 0 1 14 12A2 2 0 0 1 10 12A3 3 0 0 1 16 12A3.6 3.6 0 0 1 8.8 12.6"/><path d="M19.1 13.0 L22.5 13.5 M18.0 16.7 L19.6 18.0 M14.7 18.7 L16.0 21.8 M10.9 19.5 L10.7 21.6 M7.6 17.7 L5.5 20.4 M5.0 14.8 L3.0 15.6 M4.9 11.0 L1.5 10.5 M6.0 7.3 L4.4 6.0 M9.3 5.3 L8.0 2.2 M13.1 4.5 L13.3 2.4 M16.4 6.3 L18.5 3.6 M19.0 9.2 L21.0 8.4"/></svg></span>
       </div>
@@ -454,18 +453,20 @@ new IntersectionObserver(es=>{atAsk=es.some(e=>e.isIntersecting);setCorner()},{r
 /* the sun's path: five stops, the sun travels to the kind you pick */
 const track=document.getElementById('track'),lit=document.getElementById('lit'),rider=document.getElementById('rider'),pathBox=document.getElementById('path');
 const tabs=[...document.querySelectorAll('.kinds [role=tab]')];
-const L=track.getTotalLength();const stops=tabs.map((_,i)=>L*(.1+.8*i/(tabs.length-1)));
+const P0=[100,110],P1=[500,-50],P2=[900,110];
+const pt=t=>{const u=1-t;return [u*u*P0[0]+2*u*t*P1[0]+t*t*P2[0],u*u*P0[1]+2*u*t*P1[1]+t*t*P2[1]]};
+const stops=tabs.map((_,i)=>i/(tabs.length-1));/* x runs straight along this arc, so each stop sits over its label */
 const dots=stops.map(()=>{const c=document.createElement('span');c.className='dot';c.setAttribute('aria-hidden','true');pathBox.insertBefore(c,rider);return c});
-lit.style.strokeDasharray=L;lit.style.strokeDashoffset=L;
-let at=stops[0],anim=0;
-const xy=s=>{const p=track.getPointAtLength(s);const r=pathBox.querySelector('svg').getBoundingClientRect();return `translate(${p.x/1000*r.width}px,${p.y/120*r.height}px)`};
-const place=s=>{rider.style.transform=xy(s)};
+let at=0,anim=0;
+const xy=t=>{const p=pt(t);const r=pathBox.querySelector('svg').getBoundingClientRect();return `translate(${p[0]/1000*r.width}px,${p[1]/120*r.height}px)`};
+const drawLit=t=>{if(t<=0){lit.setAttribute('d','M100 110');return}const c=[P0[0]+(P1[0]-P0[0])*t,P0[1]+(P1[1]-P0[1])*t],e=pt(t);lit.setAttribute('d',`M${P0[0]} ${P0[1]} Q${c[0]} ${c[1]} ${e[0]} ${e[1]}`)};
+const place=t=>{rider.style.transform=xy(t);drawLit(t)};
 const placeDots=()=>dots.forEach((d,i)=>d.style.transform=xy(stops[i]));
 const glide=to=>{cancelAnimationFrame(anim);if(still){at=to;place(at);return}const from=at,t0=performance.now(),d=900;
   const step=t=>{const k=Math.min(1,(t-t0)/d),e=1-Math.pow(1-k,3);at=from+(to-from)*e;place(at);if(k<1)anim=requestAnimationFrame(step)};anim=requestAnimationFrame(step)};
 placeDots();place(at);addEventListener('resize',()=>{placeDots();place(at)},{passive:true});
 const select=(i,focus)=>{tabs.forEach((t,j)=>{const on=i===j;t.setAttribute('aria-selected',on);t.tabIndex=on?0:-1;dots[j].classList.toggle('on',j<=i);const p=document.getElementById(t.getAttribute('aria-controls'));p.hidden=!on;if(on&&!still){p.classList.remove('panel-in');void p.offsetWidth;p.classList.add('panel-in')}});
-  lit.style.strokeDashoffset=L-stops[i];glide(stops[i]);if(focus){tabs[i].focus();tabs[i].scrollIntoView({block:'nearest',inline:'nearest'})}};
+  glide(stops[i]);if(focus){tabs[i].focus();tabs[i].scrollIntoView({block:'nearest',inline:'nearest'})}};
 tabs.forEach((t,i)=>{t.addEventListener('click',()=>select(i));t.addEventListener('keydown',e=>{const n=e.key==='ArrowRight'?i+1:e.key==='ArrowLeft'?i-1:e.key==='Home'?0:e.key==='End'?tabs.length-1:null;if(n===null)return;e.preventDefault();select((n+tabs.length)%tabs.length,true)})});
 
 /* the sun rises along the path once, when the path itself is well in view */
@@ -494,7 +495,7 @@ const check=()=>{let first=null;const bad=(el,b)=>{el.classList.toggle('bad',b);
 form.addEventListener('input',e=>{const f=e.target.closest('.f');if(f&&f.classList.contains('bad'))check()});
 const fields=()=>{const d=new FormData(form);return {kind:d.get('kind')||'',name:d.get('name').trim(),email:d.get('email').trim(),org:d.get('org').trim(),when:d.get('when').trim(),details:d.get('details').trim(),website:d.get('website')}};
 const thanks=(title,line)=>{const b=document.getElementById('formBox');b.innerHTML='<div class="done" tabindex="-1"><h3></h3><p></p></div>';b.querySelector('h3').textContent=title;b.querySelector('p').textContent=line;b.firstChild.focus()};
-const byEmail=v=>{const body=[`Project: ${v.kind}`,`Name: ${v.name}`,`Email: ${v.email}`,v.org&&`${orgLab.firstChild.nodeValue.trim()}: ${v.org}`,v.when&&`Date or timing: ${v.when}`,'',v.details].filter(x=>x!=='' && x!==false && x!==undefined).join('\n');
+const byEmail=v=>{const body=[`Project: ${v.kind}`,`Name: ${v.name}`,`Email: ${v.email}`,v.org?`${orgLab.firstChild.nodeValue.trim()}: ${v.org}`:null,v.when?`Date or timing: ${v.when}`:null,'',v.details].filter(x=>x!==null).join('\n');
   location.href=`mailto:${TO}?subject=${encodeURIComponent(v.kind+' inquiry from '+v.name)}&body=${encodeURIComponent(body)}`;
   statusEl.className='status';statusEl.textContent='Your email app should open with your answers filled in. Press send there.'};
 form.addEventListener('submit',async e=>{e.preventDefault();if(!check())return;const v=fields();
