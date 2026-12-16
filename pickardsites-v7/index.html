@@ -43,7 +43,7 @@
   --rail:236px; --wrap:1040px; --gutter:clamp(18px,4vw,48px); --bar-h:56px;
   --bot:max(10px,env(safe-area-inset-bottom));
   --ease:cubic-bezier(.2,.8,.2,1);
-  --t-h1:clamp(2.15rem,1.05rem + 2.6vw,3.35rem); --t-h2:clamp(1.65rem,1.1rem + 1.4vw,2.35rem);
+  --t-h1:clamp(2.15rem,1rem + 2.5vw,3.15rem); --t-h2:clamp(1.65rem,1.1rem + 1.4vw,2.35rem);
 }
 *,*::before,*::after{box-sizing:border-box}
 html{overflow-x:clip;scroll-behavior:smooth;scroll-padding-top:calc(var(--bar-h) + 20px);-webkit-text-size-adjust:100%}
@@ -70,6 +70,7 @@ a{color:inherit} button{font:inherit;color:inherit}
 .btn:active{transform:scale(.98)}
 
 .banner{background:var(--ink);color:var(--paper);font-size:.8125rem;text-align:center;padding:6px 12px}
+.b-sm{display:none}
 
 /* glass: only where page content scrolls beneath (the phone action) */
 .glass{background:var(--glass);-webkit-backdrop-filter:blur(20px) saturate(150%);backdrop-filter:blur(20px) saturate(150%);border:1px solid var(--edge);box-shadow:0 14px 34px -18px var(--drop),inset 0 1px 0 var(--sheen)}
@@ -104,8 +105,8 @@ a{color:inherit} button{font:inherit;color:inherit}
 .f figcaption{display:flex;gap:12px;color:var(--muted);line-height:1.35}
 .f figcaption .mono:first-child{color:var(--ink-2)}
 .f.lead{grid-column:span 2}
-.lead .pic{background:none;overflow:visible;display:flex;flex-direction:column;justify-content:flex-end;gap:16px;padding:28px;min-height:100%}
-.lead h1{max-width:13ch}
+.lead .pic{background:none;overflow:visible;display:flex;flex-direction:column;justify-content:flex-end;gap:16px;padding:28px}
+.lead h1{max-width:16ch}
 .lead .acts{display:flex;align-items:center;flex-wrap:wrap;gap:14px 22px;margin-top:6px}
 .lead .acts .tlink{font-weight:500;font-size:.9688rem}
 .lead figcaption .mono:first-child{color:var(--gold-text)}
@@ -215,6 +216,8 @@ html.prerise main>section:not(.hero),html.prerise footer{opacity:0}
 @media(max-width:1023px){
   .shell{display:block}
   .rail{display:none}
+  .b-sm{display:block}
+  main>.banner{display:none}
   .bar{display:flex;position:sticky;top:0;z-index:30;height:var(--bar-h);align-items:center;justify-content:space-between;gap:16px;padding:0 var(--gutter);background:var(--paper);border-bottom:1px solid transparent;transition:border-color .25s}
   .bar.scrolled{border-bottom-color:var(--rule)}
   .bar .brand{transform-origin:left center;transition:scale .25s var(--ease)}
@@ -259,10 +262,9 @@ html.prerise main>section:not(.hero),html.prerise footer{opacity:0}
 </style>
 </head>
 <body>
-<div class="banner">Preview by Pickard Sites · not yet live</div>
-
 <svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false"><defs><filter id="pmS" x="-25%" y="-25%" width="150%" height="150%" color-interpolation-filters="sRGB"><feTurbulence type="fractalNoise" baseFrequency="0.16" numOctaves="2" seed="3" result="n"/><feDisplacementMap in="SourceGraphic" in2="n" scale="2.2" xChannelSelector="R" yChannelSelector="G" result="d"/><feTurbulence type="fractalNoise" baseFrequency="1.6 .5" numOctaves="1" seed="9" result="g"/><feColorMatrix in="g" type="matrix" values="0 0 0 0 0  0 0 0 0 0  0 0 0 0 0  0 0 0 -1.6 1.75" result="gm"/><feComposite in="d" in2="gm" operator="in"/></filter><symbol id="pmk" viewBox="0 0 28 28"><path d="M4.8 5.8c3.8-.4 8.6-.5 12.2 0 .6 3.2.6 7.6.1 10.8-3.9.5-8.6.5-12.3 0-.5-3.4-.5-7.6 0-10.8z" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/><path d="M11 11.6c3.8-.4 8.6-.5 12.2 0 .6 3.2.6 7.6.1 10.8-3.9.5-8.6.5-12.3 0-.5-3.4-.5-7.6 0-10.8z" fill="none" stroke="var(--gold)" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round"/></symbol></defs></svg>
 
+<div class="banner b-sm">Preview by Pickard Sites · not yet live</div>
 <header class="bar" id="bar">
   <a class="brand" href="#top" aria-label="Pickard Sites, back to top"><svg class="pm" viewBox="0 0 28 28" aria-hidden="true"><use href="#pmk" filter="url(#pmS)"/></svg>Pickard Sites</a>
   <button class="ix-btn" id="ixBtn" type="button" aria-expanded="false" aria-controls="ixSheet"><i aria-hidden="true"></i>Index</button>
@@ -303,6 +305,7 @@ html.prerise main>section:not(.hero),html.prerise footer{opacity:0}
 </aside>
 
 <main>
+  <div class="banner">Preview by Pickard Sites · not yet live</div>
   <section class="hero wrap" aria-labelledby="h1">
     <div class="cs">
       <figure class="f lead">
