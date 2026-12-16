@@ -480,13 +480,21 @@ const xy=t=>{const p=pt(t);const r=pathBox.querySelector('svg').getBoundingClien
 const drawLit=t=>{if(t<=0){lit.setAttribute('d','M100 110');return}const c=[P0[0]+(P1[0]-P0[0])*t,P0[1]+(P1[1]-P0[1])*t],e=pt(t);lit.setAttribute('d',`M${P0[0]} ${P0[1]} Q${c[0]} ${c[1]} ${e[0]} ${e[1]}`)};
 const place=t=>{rider.style.transform=xy(t);drawLit(t)};
 const placeDots=()=>dots.forEach((d,i)=>d.style.transform=xy(stops[i]));
-const glide=to=>{cancelAnimationFrame(anim);if(still){at=to;place(at);return}const from=at,t0=performance.now(),d=900;
+const glide=(to,d=900)=>{cancelAnimationFrame(anim);if(still){at=to;place(at);return}const from=at,t0=performance.now();
   const step=t=>{const k=Math.min(1,Math.max(0,(t-t0)/d)),e=1-Math.pow(1-k,3);at=from+(to-from)*e;place(at);if(k<1)anim=requestAnimationFrame(step)};anim=requestAnimationFrame(step)};
 placeDots();place(at);addEventListener('resize',()=>{placeDots();place(at)},{passive:true});
 let cur=-1;
 const setKind=i=>{if(i===cur)return;cur=i;tabs.forEach((t,j)=>{const on=i===j;t.setAttribute('aria-selected',on);t.tabIndex=on?0:-1;dots[j].classList.toggle('on',j<=i);const p=document.getElementById(t.getAttribute('aria-controls'));p.hidden=!on;if(on&&!still){p.classList.remove('panel-in');void p.offsetWidth;p.classList.add('panel-in')}});};
-const select=(i,focus)=>{setKind(i);
-  glide(stops[i]);if(focus){tabs[i].focus();tabs[i].scrollIntoView({block:'nearest',inline:'nearest'})}};
+const select=(i,focus,d)=>{setKind(i);
+  glide(stops[i],d);if(focus){tabs[i].focus();tabs[i].scrollIntoView({block:'nearest',inline:'nearest'})}};
+/* the sun tours the kinds on its own, slowly, until someone touches the section; it waits while the pointer rests on the films or the section is off screen */
+let touched=still,tour=0,seen=false,resting=false;
+const dayEl=document.querySelector('.day');
+const stopTour=()=>{touched=true;clearTimeout(tour)};
+const queueTour=()=>{clearTimeout(tour);if(touched)return;tour=setTimeout(()=>{if(touched)return;if(!seen||resting||document.hidden){queueTour();return}const n=(cur+1)%tabs.length;select(n,false,n===0?2600:1500);queueTour()},4600)};
+if('IntersectionObserver' in window)new IntersectionObserver(es=>{seen=es[0].isIntersecting},{threshold:.35}).observe(dayEl);else seen=true;
+dayEl.addEventListener('pointerdown',stopTour);dayEl.addEventListener('keydown',stopTour);
+const panelsEl=document.querySelector('.panels');panelsEl.addEventListener('pointerenter',e=>{if(e.pointerType==='mouse')resting=true});panelsEl.addEventListener('pointerleave',()=>{resting=false});
 /* drag the sun along its path; a tap on the path jumps there; a vertical swipe on a phone still scrolls */
 const tOf=x=>{const r=pathBox.querySelector('svg').getBoundingClientRect();return Math.min(1,Math.max(0,((x-r.left)/r.width*1000-100)/800))};
 const near=t=>Math.round(t*(tabs.length-1));
@@ -502,7 +510,7 @@ tabs.forEach((t,i)=>{t.addEventListener('click',()=>select(i));t.addEventListene
 const day=document.querySelector('.day');
 if(!still&&'IntersectionObserver' in window){
   day.classList.add('rise');
-  new IntersectionObserver((es,o)=>{if(es[0].isIntersecting){day.classList.add('shown');setTimeout(()=>select(0),400);o.disconnect()}},{rootMargin:'0px 0px -12% 0px'}).observe(day);
+  new IntersectionObserver((es,o)=>{if(es[0].isIntersecting){day.classList.add('shown');setTimeout(()=>{select(0);queueTour()},400);o.disconnect()}},{rootMargin:'0px 0px -12% 0px'}).observe(day);
   const rise=new IntersectionObserver(es=>{for(const e of es)if(e.isIntersecting){e.target.classList.add('shown');rise.unobserve(e.target)}},{rootMargin:'0px 0px -12% 0px'});
   for(const el of document.querySelectorAll('.ask,.credits')){el.classList.add('rise');rise.observe(el)}
 }else select(0);
