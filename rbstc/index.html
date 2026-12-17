@@ -112,6 +112,13 @@ section{padding-block:clamp(64px,9vw,120px)}
 
 /* 01 reserve */
 .reserve .lede{margin-bottom:24px}
+.howto{margin-top:36px;border-top:2px solid var(--ink)}
+.howto h3{padding:16px 0 6px}
+.howto ol{list-style:none;padding:0;margin:0;counter-reset:step}
+.howto li{counter-increment:step;display:grid;grid-template-columns:2.25rem minmax(0,1fr);padding:12px 0;border-bottom:1px solid var(--rule);text-wrap:pretty}
+.howto li::before{content:counter(step);font-family:var(--font-display);font-weight:600;font-size:1.25rem;line-height:1.35;color:var(--accent);font-variant-numeric:tabular-nums}
+.howto li b{font-weight:600}
+.howto p{margin-top:14px;color:var(--ink-2);font-size:.9375rem}
 .guests{border-top:2px solid var(--ink)}
 .guests h3{padding:16px 0 6px}
 .guests table{width:100%;border-collapse:collapse;font-variant-numeric:tabular-nums}
@@ -281,6 +288,16 @@ html.prerise main>section:not(.cover),html.prerise footer{opacity:0}
           <a class="btn" href="https://rbswim.clubautomation.com/member-portal/create-account">First time? Set up access</a>
         </div>
         <p class="label" style="margin-top:16px"><a href="https://apps.apple.com/us/app/id6446954315">Get the RB Swim and Tennis Club app for iPhone</a></p>
+        <div class="howto">
+          <h3>How to book</h3>
+          <ol>
+            <li><span><b>Set up access once.</b> Use <a href="https://rbswim.clubautomation.com/member-portal/create-account">first-time setup</a> to make your member login.</span></li>
+            <li><span><b>Sign in.</b> Use that login on the member portal or in the iPhone app.</span></li>
+            <li><span><b>Pick and book.</b> Choose a court, lane or room, then a time.</span></li>
+            <li><span><b>Bringing guests?</b> They check in at the back office with you.</span></li>
+          </ol>
+          <p>Trouble signing in? Call the front desk at <a href="tel:+18584875002">858-487-5002</a>.</p>
+        </div>
       </div>
       <div class="guests st" style="--i:1">
         <h3>Bringing guests</h3>
