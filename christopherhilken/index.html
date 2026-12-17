@@ -1,0 +1,302 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Chris Hilken | Pastor, apologist and speaker in San Diego</title>
+<meta name="description" content="Chris Hilken is senior pastor of College Avenue Church in San Diego and teaches apologetics. Invite him to speak on hard questions, grief and the gospel.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Libre+Caslon+Display&family=Schibsted+Grotesk:wght@400;500;600&display=swap" rel="stylesheet">
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"Person","name":"Christopher Hilken","alternateName":"Chris Hilken","jobTitle":"Senior pastor","worksFor":{"@type":"Church","name":"College Avenue Church","address":{"@type":"PostalAddress","addressLocality":"San Diego","addressRegion":"CA"}},"url":"https://christopherhilken.com","sameAs":["https://www.instagram.com/chrishilken/","https://www.facebook.com/chrishilken"],"knowsAbout":["Apologetics","Grief counseling","Preaching","Parenting"]}
+</script>
+<style>
+:root{
+  --paper:#f2efe8; --paper-2:#e9e4da; --ink:#1b1a17; --ink-2:#55514a; --rule:#cfc8bb;
+  --night:#1d2635; --night-ink:#ece7dd; --night-2:#a9b0bc;
+  --accent:#23395b; --accent-lit:#2e4a74;
+  --display:"Libre Caslon Display", Georgia, serif;
+  --body:"Schibsted Grotesk", system-ui, sans-serif;
+  --wrap:1180px; --gut:clamp(20px,4vw,48px); --bar:68px;
+}
+*{box-sizing:border-box;margin:0}
+html{scroll-behavior:smooth;scroll-padding-top:calc(var(--bar) + 24px)}
+body{background:var(--paper);color:var(--ink);font:400 17px/1.6 var(--body);-webkit-font-smoothing:antialiased}
+img,video{display:block;max-width:100%}
+a{color:inherit}
+:focus-visible{outline:2px solid var(--accent);outline-offset:3px;border-radius:2px}
+.banner{background:var(--ink);color:var(--paper);font-size:12.5px;text-align:center;padding:6px 12px;letter-spacing:.01em}
+.wrap{max-width:var(--wrap);margin:0 auto;padding:0 var(--gut)}
+
+/* Top bar: split corners */
+.bar{position:sticky;top:0;z-index:20;height:var(--bar);transition:background .4s,box-shadow .4s}
+.bar.settled{background:rgba(242,239,232,.86);backdrop-filter:blur(14px) saturate(1.2);-webkit-backdrop-filter:blur(14px) saturate(1.2);box-shadow:0 1px 0 var(--rule)}
+.bar .wrap{height:100%;display:flex;align-items:center;justify-content:space-between;gap:24px}
+.mark{font:400 22px/1 var(--display);text-decoration:none;letter-spacing:.005em}
+.bar nav{display:flex;align-items:center;gap:28px}
+.bar nav a{font-size:15px;text-decoration:none;color:var(--ink-2)}
+.bar nav a:hover{color:var(--ink)}
+.btn{display:inline-flex;align-items:center;justify-content:center;min-height:46px;padding:0 22px;border-radius:2px;background:var(--accent);color:#f6f3ec;text-decoration:none;font:500 15.5px/1 var(--body);border:0;cursor:pointer;
+  background-image:linear-gradient(180deg,rgba(255,255,255,.12),rgba(255,255,255,0) 55%);box-shadow:inset 0 1px 0 rgba(255,255,255,.16),0 1px 2px rgba(20,24,32,.18);transition:background-color .25s}
+.btn:hover{background-color:var(--accent-lit)}
+.bar nav .btn{min-height:40px;padding:0 18px;color:#f6f3ec}
+.quiet{font-weight:500;text-decoration:none;border-bottom:1px solid var(--rule);padding-bottom:2px;transition:border-color .25s}
+.quiet:hover{border-color:var(--ink)}
+.menu-btn{display:none;background:none;border:1px solid var(--rule);border-radius:2px;min-height:44px;padding:0 16px;font:500 15px var(--body);color:var(--ink)}
+
+/* First screen: the sermon title */
+.title{padding:clamp(40px,7vh,84px) 0 clamp(56px,9vh,104px)}
+.title .wrap{display:grid;grid-template-columns:minmax(0,1fr) 300px;gap:clamp(40px,7vw,110px);align-items:center}
+.preacher{font-size:15px;color:var(--ink-2);margin-bottom:22px}
+h1{font:400 clamp(46px,6.4vw,88px)/1.02 var(--display);letter-spacing:-.012em;max-width:11ch}
+h1 span{display:block}
+
+.lede{font-size:clamp(18px,1.5vw,20px);line-height:1.55;max-width:34em;margin:28px 0 34px;color:var(--ink)}
+.acts{display:flex;align-items:center;gap:26px;flex-wrap:wrap}
+
+.clip{margin:0}
+.frame{aspect-ratio:9/16;width:100%;border-radius:3px;overflow:hidden;background:var(--night);position:relative;box-shadow:0 30px 60px -30px rgba(27,26,23,.45),0 0 0 1px rgba(27,26,23,.08)}
+.frame video{width:100%;height:100%;object-fit:cover}
+.slot{position:absolute;inset:0;display:flex;flex-direction:column;justify-content:flex-end;padding:22px;color:var(--night-ink);
+  background:radial-gradient(120% 70% at 50% 18%,rgba(236,231,221,.10),rgba(236,231,221,0) 60%)}
+.slot b{font:400 28px/1.1 var(--display);margin-bottom:8px}
+.slot small{font-size:13.5px;color:var(--night-2);line-height:1.45}
+.clip figcaption{font-size:13.5px;color:var(--ink-2);margin-top:12px}
+
+/* The three points with the outline in the margin */
+.points{border-top:1px solid var(--rule)}
+.points>.wrap{display:grid;grid-template-columns:220px minmax(0,1fr);gap:clamp(32px,6vw,90px)}
+.outline{position:sticky;top:calc(var(--bar) + 40px);align-self:start;padding-top:72px;list-style:none;padding-left:0}
+.outline li{position:relative;padding:9px 0 9px 18px}
+.outline a{text-decoration:none;color:var(--ink-2);font-size:15px;transition:color .4s}
+.outline .n{font-family:var(--display);display:inline-block;width:30px}
+.outline li::before{content:"";position:absolute;left:0;top:9px;bottom:9px;width:2px;background:var(--accent);transform:scaleY(0);transform-origin:top;transition:transform .7s cubic-bezier(.2,.7,.2,1)}
+.outline li.on a{color:var(--ink)}
+.outline li.on::before{transform:scaleY(1)}
+
+.point{padding:72px 0 80px;border-bottom:1px solid var(--rule)}
+.point:last-child{border-bottom:0}
+.num{font:400 20px/1 var(--display);color:var(--accent);display:block;margin-bottom:14px}
+h2{font:400 clamp(34px,3.6vw,50px)/1.08 var(--display);letter-spacing:-.008em;margin-bottom:22px}
+.point p{max-width:36em;margin-bottom:16px}
+.talks{list-style:none;padding:0;margin-top:30px;border-top:1px solid var(--rule);max-width:40em}
+.talks li{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:20px;padding:15px 0;border-bottom:1px solid var(--rule);align-items:baseline}
+.talks span{font-size:14px;color:var(--ink-2);white-space:nowrap}
+
+/* Tonal band for the story */
+.band{background:var(--paper-2);margin:0 calc(var(--gut) * -1);padding-left:var(--gut);padding-right:var(--gut)}
+
+/* The invitation */
+.invite{background:var(--night);color:var(--night-ink);padding:clamp(72px,10vh,112px) 0}
+.invite .wrap{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(40px,7vw,110px)}
+.invite h2{color:var(--night-ink)}
+.invite p{color:var(--night-2);max-width:30em;margin-bottom:14px}
+.invite ul{list-style:none;padding:0;margin-top:22px;border-top:1px solid rgba(236,231,221,.16)}
+.invite li{padding:11px 0;border-bottom:1px solid rgba(236,231,221,.16);color:var(--night-ink);font-size:15.5px}
+form{display:grid;gap:16px;align-content:start}
+label{display:grid;gap:7px;font-size:14px;color:var(--night-2)}
+input,textarea{font:400 16px/1.4 var(--body);color:var(--night-ink);background:rgba(236,231,221,.06);border:1px solid rgba(236,231,221,.22);border-radius:2px;padding:13px 14px;width:100%}
+textarea{min-height:120px;resize:vertical}
+input:focus,textarea:focus{outline:none;border-color:var(--night-ink)}
+.row2{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+.invite .btn{background-color:var(--night-ink);color:var(--night);justify-self:start}
+.invite .btn:hover{background-color:#fff}
+.sent{font-size:14.5px;color:var(--night-ink);min-height:1.4em}
+
+/* Footer: the benediction */
+footer{padding:64px 0 120px}
+footer .wrap{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:30px;align-items:end}
+.bless{font:400 clamp(30px,3.4vw,44px)/1.1 var(--display);max-width:16ch}
+footer nav{display:flex;gap:24px;flex-wrap:wrap;font-size:15px}
+footer small{display:block;margin-top:14px;color:var(--ink-2);font-size:13.5px}
+
+/* Reveal */
+.rise{opacity:0;transform:translateY(14px);transition:opacity .9s ease,transform .9s cubic-bezier(.2,.7,.2,1)}
+.rise.in{opacity:1;transform:none}
+
+/* Phone */
+.dock,.sheet{display:none}
+@media (max-width:900px){
+  .bar nav{display:none}
+  .menu-btn{display:inline-flex;align-items:center}
+  .title .wrap{grid-template-columns:1fr;gap:40px}
+  .clip{max-width:240px}
+  .points>.wrap{grid-template-columns:1fr;gap:0}
+  .outline{display:none}
+  .point{padding:56px 0 60px}
+  .talks li{grid-template-columns:1fr;gap:2px}
+  .invite .wrap{grid-template-columns:1fr}
+  .row2{grid-template-columns:1fr}
+  footer .wrap{grid-template-columns:1fr}
+  .dock{display:flex;position:fixed;left:12px;right:12px;bottom:12px;z-index:30;padding:8px;border-radius:6px;
+    background:rgba(242,239,232,.78);backdrop-filter:blur(16px) saturate(1.3);-webkit-backdrop-filter:blur(16px) saturate(1.3);
+    box-shadow:0 10px 30px -12px rgba(27,26,23,.4),inset 0 0 0 1px rgba(255,255,255,.5);transform:translateY(140%);transition:transform .45s cubic-bezier(.2,.7,.2,1)}
+  .dock.show{transform:none}
+  .dock .btn{flex:1}
+  .sheet{position:fixed;inset:0;z-index:40;background:rgba(242,239,232,.97);flex-direction:column;padding:24px var(--gut);gap:6px}
+  .sheet.open{display:flex}
+  .sheet button{align-self:flex-end;background:none;border:1px solid var(--rule);min-height:44px;padding:0 16px;font:500 15px var(--body);border-radius:2px}
+  .sheet a{font:400 34px/1.5 var(--display);text-decoration:none}
+}
+@media (max-width:420px){ h1{font-size:44px} .acts{gap:18px} }
+@media (prefers-reduced-motion:reduce){
+  html{scroll-behavior:auto}
+  .rise{opacity:1;transform:none;transition:none}
+  .outline li::before,.dock,.bar{transition:none}
+}
+</style>
+</head>
+<body>
+<div class="banner">Preview by Pickard Sites · not yet live</div>
+
+<header class="bar" id="bar">
+  <div class="wrap">
+    <a class="mark" href="#top">Chris Hilken</a>
+    <nav aria-label="Main">
+      <a href="#questions">Talks</a>
+      <a href="#grief">Story</a>
+      <a href="#invite">Coaching</a>
+      <a class="btn" href="#invite">Invite Chris</a>
+    </nav>
+    <button class="menu-btn" id="menuBtn" aria-expanded="false" aria-controls="sheet">Menu</button>
+  </div>
+</header>
+<div class="sheet" id="sheet" role="dialog" aria-label="Menu">
+  <button id="menuClose">Close</button>
+  <a href="#questions">Hard questions</a>
+  <a href="#grief">Deep grief</a>
+  <a href="#grace">Good grace</a>
+  <a href="#invite">Invite Chris</a>
+</div>
+
+<main id="top">
+  <section class="title">
+    <div class="wrap">
+      <div>
+        <p class="preacher rise">Christopher Hilken, senior pastor of College Avenue Church, San Diego</p>
+        <h1 class="rise"><span>Hard questions,</span><span>deep grief,</span><span>good grace</span></h1>
+        <p class="lede rise">Chris is a pastor, an apologist and a father of five who knows grief from the inside. He speaks and coaches on the reasons for faith, on loss, and on the gospel that holds both.</p>
+        <div class="acts rise" id="heroActs">
+          <a class="btn" href="#invite">Invite Chris to speak</a>
+          <a class="quiet" href="#questions">See his talks</a>
+        </div>
+      </div>
+      <figure class="clip rise">
+        <div class="frame">
+          <!-- Portrait clip goes here: <video src="chris-preaching.mp4" poster="chris-preaching.jpg" muted playsinline loop autoplay></video> -->
+          <div class="slot"><b>Chris preaching</b><small>Portrait clip from Charlie's video goes in this frame.</small></div>
+        </div>
+        <figcaption>Preaching at College Avenue Church</figcaption>
+      </figure>
+    </div>
+  </section>
+
+  <div class="points">
+    <div class="wrap">
+      <ol class="outline" aria-label="On this page">
+        <li><a href="#questions"><span class="n">I</span>Hard questions</a></li>
+        <li><a href="#grief"><span class="n">II</span>Deep grief</a></li>
+        <li><a href="#grace"><span class="n">III</span>Good grace</a></li>
+      </ol>
+      <div>
+        <section class="point" id="questions">
+          <span class="num rise">I</span>
+          <h2 class="rise">Reasons to believe</h2>
+          <p class="rise">Chris is a trained apologist and teaches theology and apologetics at Summit Bible College. He takes the honest objections seriously and answers them plainly, for skeptics and for believers who have quietly wondered.</p>
+          <ol class="talks rise">
+            <li>Why it is reasonable to believe in the God of the Bible<span>Sermon</span></li>
+            <li>Is there good reason to believe God exists?<span>Class</span></li>
+            <li>Why is there suffering?<span>High Desert Church</span></li>
+          </ol>
+        </section>
+
+        <section class="point band" id="grief">
+          <span class="num rise">II</span>
+          <h2 class="rise">Grief he has walked</h2>
+          <p class="rise">In 2021 Chris's wife, Paige, died by suicide after a serious medical diagnosis. He stepped away from ministry for a year to grieve and to walk their five children through it, then came back to the pulpit.</p>
+          <p class="rise">He now counsels people through loss, one on one and in groups, and speaks to churches about grief without easy answers.</p>
+        </section>
+
+        <section class="point" id="grace">
+          <span class="num rise">III</span>
+          <h2 class="rise">The gospel, preached plainly</h2>
+          <p class="rise">Before College Avenue, Chris spent ten years at North Coast Church as a teaching pastor and young adult leader. He also co-leads Dad Tired, a podcast and movement for Christian fathers, with Jerrad Lopes.</p>
+          <ol class="talks rise">
+            <li>How can we have peace in the middle of chaos?<span>Sermon</span></li>
+            <li>The peace Jesus offers, and the peace the world offers<span>Sermon</span></li>
+            <li>God's will is often messy: the Christmas story<span>Sermon</span></li>
+          </ol>
+        </section>
+      </div>
+    </div>
+  </div>
+
+  <section class="invite" id="invite">
+    <div class="wrap">
+      <div>
+        <h2 class="rise">Invite Chris</h2>
+        <p class="rise">For conferences, churches and events. He also coaches pastors and leaders, one on one or in group workshops.</p>
+        <ul class="rise">
+          <li>Crafting messages</li>
+          <li>Speaking and teaching</li>
+          <li>Ministry growth</li>
+          <li>Youth leadership</li>
+          <li>Walking through grief</li>
+        </ul>
+      </div>
+      <form class="rise" id="inviteForm" novalidate>
+        <div class="row2">
+          <label>Your name<input name="name" autocomplete="name" required></label>
+          <label>Email<input name="email" type="email" autocomplete="email" required></label>
+        </div>
+        <div class="row2">
+          <label>Church or organization<input name="org" autocomplete="organization"></label>
+          <label>Event date<input name="date" type="date"></label>
+        </div>
+        <label>What are you planning?<textarea name="msg"></textarea></label>
+        <button class="btn" type="submit">Send the invitation</button>
+        <p class="sent" id="sent" aria-live="polite"></p>
+      </form>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <div>
+      <p class="bless">Grace and peace to you.</p>
+      <small>Chris Hilken, San Diego</small>
+    </div>
+    <nav aria-label="Elsewhere">
+      <a class="quiet" href="https://www.instagram.com/chrishilken/">Instagram</a>
+      <a class="quiet" href="https://www.facebook.com/chrishilken">Facebook</a>
+    </nav>
+  </div>
+</footer>
+
+<div class="dock" id="dock"><a class="btn" href="#invite">Invite Chris to speak</a></div>
+
+<script>
+history.scrollRestoration='manual'; window.scrollTo(0,0);
+const bar=document.getElementById('bar');
+addEventListener('scroll',()=>bar.classList.toggle('settled',scrollY>8),{passive:true});
+const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}}),{threshold:.15});
+document.querySelectorAll('.rise').forEach((el,i)=>{el.style.transitionDelay=(el.closest('.title')?i*90:0)+'ms';io.observe(el)});
+const lis=[...document.querySelectorAll('.outline li')];
+const ids=['questions','grief','grace'];
+const po=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){const k=ids.indexOf(e.target.id);lis.forEach((l,j)=>l.classList.toggle('on',j===k))}}),{rootMargin:'-45% 0px -50% 0px'});
+ids.forEach(id=>po.observe(document.getElementById(id)));
+const dock=document.getElementById('dock'),acts=document.getElementById('heroActs'),inv=document.getElementById('invite');
+let actsGone=false,invIn=false;const upd=()=>dock.classList.toggle('show',actsGone&&!invIn);
+new IntersectionObserver(([e])=>{actsGone=!e.isIntersecting&&e.boundingClientRect.top<0;upd()}).observe(acts);
+new IntersectionObserver(([e])=>{invIn=e.isIntersecting;upd()},{threshold:.2}).observe(inv);
+const sheet=document.getElementById('sheet'),mb=document.getElementById('menuBtn');
+mb.onclick=()=>{sheet.classList.add('open');mb.setAttribute('aria-expanded','true')};
+const close=()=>{sheet.classList.remove('open');mb.setAttribute('aria-expanded','false')};
+document.getElementById('menuClose').onclick=close;sheet.querySelectorAll('a').forEach(a=>a.onclick=close);
+document.getElementById('inviteForm').onsubmit=e=>{e.preventDefault();document.getElementById('sent').textContent='This is a preview, so nothing was sent.'};
+</script>
+</body>
+</html>
