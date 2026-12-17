@@ -58,11 +58,14 @@ h1 span{display:block}
 
 .clip{margin:0}
 .frame{aspect-ratio:9/16;width:100%;border-radius:3px;overflow:hidden;background:var(--night);position:relative;box-shadow:0 30px 60px -30px rgba(27,26,23,.45),0 0 0 1px rgba(27,26,23,.08)}
-.frame video{width:100%;height:100%;object-fit:cover}
-.slot{position:absolute;inset:0;display:flex;flex-direction:column;justify-content:flex-end;padding:22px;color:var(--night-ink);
+.frame video{display:block;width:100%;height:100%;object-fit:cover;object-position:50% 30%}
+.sound{position:absolute;right:12px;bottom:12px;min-height:36px;padding:0 14px;border:0;border-radius:2px;font:500 13.5px/1 var(--body);color:#f6f3ec;cursor:pointer;
+  background:rgba(29,38,53,.55);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);box-shadow:inset 0 0 0 1px rgba(255,255,255,.18)}
+.sound:hover{background:rgba(29,38,53,.75)}
+.has-clip{display:grid;grid-template-columns:minmax(0,1fr) 220px;column-gap:clamp(32px,5vw,64px);align-items:start}
+.has-clip>*{grid-column:1}
+.has-clip .side{grid-column:2;grid-row:1 / span 4;margin-top:6px}
   background:radial-gradient(120% 70% at 50% 18%,rgba(236,231,221,.10),rgba(236,231,221,0) 60%)}
-.slot b{font:400 28px/1.1 var(--display);margin-bottom:8px}
-.slot small{font-size:13.5px;color:var(--night-2);line-height:1.45}
 .clip figcaption{font-size:13.5px;color:var(--ink-2);margin-top:12px}
 
 /* The three points with the outline in the margin */
@@ -123,7 +126,12 @@ footer small{display:block;margin-top:14px;color:var(--ink-2);font-size:13.5px}
   .bar nav{display:none}
   .menu-btn{display:inline-flex;align-items:center}
   .title .wrap{grid-template-columns:1fr;gap:40px}
-  .clip{max-width:240px}
+  .title .wrap{gap:0}
+  .title .wrap>div{display:contents}
+  .preacher{order:0} .title h1{order:1} .title .clip{order:2;margin:28px 0 4px} .lede{order:3} .acts{order:4}
+  .title .frame{aspect-ratio:3/4}
+  .has-clip{display:block}
+  .has-clip .side{max-width:260px;margin-top:36px}
   .points>.wrap{grid-template-columns:1fr;gap:0}
   .outline{display:none}
   .point{padding:56px 0 60px}
@@ -187,8 +195,8 @@ footer small{display:block;margin-top:14px;color:var(--ink-2);font-size:13.5px}
       </div>
       <figure class="clip rise">
         <div class="frame">
-          <!-- Portrait clip goes here: <video src="chris-preaching.mp4" poster="chris-preaching.jpg" muted playsinline loop autoplay></video> -->
-          <div class="slot"><small>Portrait sermon clip goes here</small></div>
+          <video src="chris-preaching.mp4" poster="chris-preaching.jpg" muted playsinline loop autoplay preload="metadata" aria-label="Chris preaching"></video>
+          <button class="sound" type="button" aria-pressed="false">Sound on</button>
         </div>
         <figcaption>Chris preaching</figcaption>
       </figure>
@@ -221,7 +229,7 @@ footer small{display:block;margin-top:14px;color:var(--ink-2);font-size:13.5px}
           <p class="rise">He now counsels people through loss, one on one and in groups, and speaks to churches about grief without easy answers.</p>
         </section>
 
-        <section class="point" id="grace">
+        <section class="point has-clip" id="grace">
           <span class="num rise">III</span>
           <h2 class="rise">The gospel, preached plainly</h2>
           <p class="rise">Before College Avenue, Chris spent ten years at North Coast Church as a teaching pastor and young adult leader. He also co-leads Dad Tired, a podcast and movement for Christian fathers, with Jerrad Lopes.</p>
@@ -230,6 +238,13 @@ footer small{display:block;margin-top:14px;color:var(--ink-2);font-size:13.5px}
             <li>The peace Jesus offers, and the peace the world offers<span>Sermon</span></li>
             <li>God's will is often messy: the Christmas story<span>Sermon</span></li>
           </ol>
+          <figure class="clip side rise">
+            <div class="frame">
+              <video src="chris-teaching.mp4" poster="chris-teaching.jpg" muted playsinline loop preload="none" aria-label="Chris teaching"></video>
+              <button class="sound" type="button" aria-pressed="false">Sound on</button>
+            </div>
+            <figcaption>Chris teaching</figcaption>
+          </figure>
         </section>
       </div>
     </div>
@@ -298,6 +313,12 @@ const sheet=document.getElementById('sheet'),mb=document.getElementById('menuBtn
 mb.onclick=()=>{sheet.classList.add('open');mb.setAttribute('aria-expanded','true')};
 const close=()=>{sheet.classList.remove('open');mb.setAttribute('aria-expanded','false')};
 document.getElementById('menuClose').onclick=close;sheet.querySelectorAll('a').forEach(a=>a.onclick=close);
+const still=matchMedia('(prefers-reduced-motion: reduce)').matches;
+const vids=[...document.querySelectorAll('.frame video')];
+vids.forEach(v=>{v.removeAttribute('autoplay');const b=v.nextElementSibling;
+  new IntersectionObserver(([e])=>{if(e.isIntersecting){if(!still||!v.muted)v.play().catch(()=>{})}else v.pause()},{threshold:.35}).observe(v);
+  b.onclick=()=>{const on=v.muted;vids.forEach(o=>{o.muted=true;o.nextElementSibling.textContent='Sound on';o.nextElementSibling.setAttribute('aria-pressed','false')});
+    if(on){v.muted=false;v.play().catch(()=>{});b.textContent='Sound off';b.setAttribute('aria-pressed','true')}}});
 document.getElementById('inviteForm').onsubmit=e=>{e.preventDefault();document.getElementById('sent').textContent='This is a preview, so nothing was sent.'};
 </script>
 </body>
