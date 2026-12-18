@@ -34,7 +34,7 @@
 /* Rules adapted from Hallmark (MIT) and unslop by Damir Sokolovsky (CC BY 4.0). */
 :root{
   color-scheme:light;
-  --paper:#fcfbf4; --sky:#eef3f8; --leaf:#e7ebcd;
+  --paper:#fcfbf4; --sky:#eef3f8; --leaf:#e7ebcd; --sand:#f1e9d6;
   --ink:#2c3018; --ink-2:#4a4f33; --muted:#6a6e55;
   --rule:rgb(44 48 24 / .14); --rule-strong:rgb(44 48 24 / .3);
   --lime:#a3b12a; --lime-deep:#8c9a1c; --on-lime:#20240d;
@@ -138,13 +138,29 @@ section{padding-block:clamp(72px,9vw,120px)}
 .steps p{color:var(--ink-2);max-width:28ch;margin-inline:auto}
 .hours{text-align:center;margin-top:clamp(40px,5vw,60px);padding-top:26px;border-top:1px solid var(--rule);font-weight:600}
 
-/* where */
+/* where: the coast drawn as a map, sea on the left, sand on the right */
+.where{position:relative;isolation:isolate;overflow:hidden;background:var(--sand)}
+.where .shore{position:absolute;inset:0;width:100%;height:100%;z-index:-1;pointer-events:none}
+.where .sea{fill:url(#seaFill)}
+.where .surf{fill:none;stroke:#fff;stroke-width:2.5;stroke-linecap:round;opacity:.8}
+.where .surf2{fill:none;stroke:#fff;stroke-width:1.5;opacity:.3;stroke-dasharray:2 9;stroke-linecap:round}
 .where .in{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:clamp(32px,6vw,88px);align-items:start}
-.where .lede{margin-top:20px;color:var(--ink-2);max-width:32ch}
-.coast{list-style:none;margin:0;padding:0;columns:2;column-gap:clamp(24px,4vw,56px);border-top:2px solid var(--ink)}
-.coast li{break-inside:avoid;display:flex;justify-content:space-between;align-items:baseline;gap:12px;padding:12px 0;border-bottom:1px solid var(--rule);font-family:var(--serif);font-variation-settings:"SOFT" 100;font-size:1.15rem;font-weight:400}
-.coast li span{font-family:var(--sans);font-size:.8rem;font-weight:600;color:var(--muted)}
-.inland{margin-top:20px;color:var(--ink-2)}
+.where h2{color:var(--paper)}
+.where .lede{margin-top:20px;color:rgb(252 251 244 / .88);max-width:28ch}
+.coastmap{--k:2.2px;--base:4px}
+.coast{list-style:none;margin:0;padding:0}
+.coast li{position:relative;display:flex;align-items:center;gap:14px;height:40px;padding-left:calc(var(--base) + var(--x,0) * var(--k));font-family:var(--serif);font-variation-settings:"SOFT" 100;font-size:1.15rem;font-weight:400;white-space:nowrap}
+.coast li::before{content:"";flex:none;width:12px;height:12px;margin-left:-6px;border-radius:50%;background:var(--lime);box-shadow:0 0 0 3px var(--sand),0 0 0 4px rgb(44 48 24 / .25)}
+.coast li span{font-family:var(--sans);font-size:.75rem;font-weight:700;letter-spacing:.04em;color:var(--ink-2);padding:2px 7px;border-radius:999px;box-shadow:inset 0 0 0 1px var(--rule-strong)}
+.inland{margin-top:22px;padding-left:calc(var(--base) + 34 * var(--k));color:var(--ink-2);max-width:34ch}
+.prerise .where .sea{opacity:0}
+.prerise .where .surf{stroke-dasharray:var(--len);stroke-dashoffset:var(--len)}
+.prerise .where .coast li{opacity:0;transform:translateY(6px)}
+.where.mapped .sea{opacity:1;transition:opacity 1.2s var(--ease)}
+.where.mapped .surf{stroke-dasharray:var(--len);stroke-dashoffset:0;transition:stroke-dashoffset 2.6s cubic-bezier(.45,0,.2,1) .2s}
+.where.mapped .surf2{opacity:.3;transition:opacity 1.2s var(--ease) 1.6s}
+.where.mapped .coast li{opacity:1;transform:none;transition:opacity .6s var(--ease),transform .6s var(--ease);transition-delay:calc(.3s + var(--n) * 150ms)}
+.prerise .where .surf2{opacity:0}
 
 /* events */
 .events{padding-top:0}
@@ -215,6 +231,10 @@ footer .flogo{width:180px}
   .menu-list li:nth-last-child(2){border-bottom:0}
   .terms p + p{margin-top:10px}
   .where .in,.events .in,.word .in,.qa .in{grid-template-columns:1fr}
+  .where h2{color:var(--ink)}
+  .where .lede{color:var(--ink-2)}
+  .coastmap{--k:1.6px;--base:40px}
+  .inland{padding-left:calc(var(--base) + 20 * var(--k))}
 }
 @media (max-width:640px){
   body{font-size:16px}
@@ -235,6 +255,8 @@ footer .flogo{width:180px}
   .steps p{margin:0}
   .how h2{text-align:left}
   .hours{text-align:left}
+  .coastmap{--k:1.05px;--base:30px}
+  .coast li{height:36px;font-size:1.05rem}
   .owners{grid-template-columns:96px 1fr;padding:18px;gap:16px}
   .owners img{width:96px;height:120px}
   footer .in{grid-template-columns:1fr}
@@ -341,17 +363,29 @@ footer .flogo{width:180px}
   </section>
 
   <section id="where" class="where">
+    <svg class="shore" aria-hidden="true" focusable="false"><defs><linearGradient id="seaFill" x1="0" x2="1" y1="0" y2="0"><stop offset="0" stop-color="#245470"/><stop offset="1" stop-color="#3a7090"/></linearGradient></defs><path class="sea"/><path class="surf2"/><path class="surf"/></svg>
     <div class="wrap in">
       <div class="st">
         <h2>Oceanside to Coronado</h2>
         <p class="lede">Every beach on the coast road, plus parks and event spots in town.</p>
       </div>
-      <div class="st" style="--i:1">
+      <div class="coastmap">
         <ul class="coast">
-          <li>San Clemente<span>N</span></li>
-          <li>Oceanside</li><li>Carlsbad</li><li>Encinitas</li><li>Cardiff</li><li>Solana Beach</li><li>Del Mar</li><li>Torrey Pines</li>
-          <li>La Jolla</li><li>Pacific Beach</li><li>Mission Beach</li><li>Mission Bay</li><li>Ocean Beach</li><li>Point Loma</li>
-          <li>Coronado<span>S</span></li>
+          <li style="--x:0;--n:0">San Clemente<span>N</span></li>
+          <li style="--x:12;--n:1">Oceanside</li>
+          <li style="--x:20;--n:2">Carlsbad</li>
+          <li style="--x:27;--n:3">Encinitas</li>
+          <li style="--x:30;--n:4">Cardiff</li>
+          <li style="--x:33;--n:5">Solana Beach</li>
+          <li style="--x:35;--n:6">Del Mar</li>
+          <li style="--x:33;--n:7">Torrey Pines</li>
+          <li style="--x:22;--n:8">La Jolla</li>
+          <li style="--x:30;--n:9">Pacific Beach</li>
+          <li style="--x:32;--n:10">Mission Beach</li>
+          <li style="--x:46;--n:11">Mission Bay</li>
+          <li style="--x:36;--n:12">Ocean Beach</li>
+          <li style="--x:26;--n:13">Point Loma</li>
+          <li style="--x:52;--n:14">Coronado<span>S</span></li>
         </ul>
         <p class="inland">Also Downtown, Old Town, Hillcrest and North Park.</p>
       </div>
@@ -439,6 +473,24 @@ const cover=document.querySelector('.cover');
 const onScroll=()=>bar.classList.toggle('scrolled',scrollY>48||cover.getBoundingClientRect().bottom<=bar.offsetHeight+8);
 addEventListener('scroll',onScroll,{passive:true});addEventListener('resize',onScroll);onScroll();
 
+
+/* the coast: shore drawn through each beach's dot */
+const where=document.querySelector('.where'),svg=where.querySelector('.shore'),items=[...where.querySelectorAll('.coast li')];
+const drawShore=()=>{
+  const W=where.clientWidth,H=where.clientHeight,r=where.getBoundingClientRect();
+  const pts=items.map(li=>{const b=li.getBoundingClientRect();return[b.left-r.left+parseFloat(getComputedStyle(li).paddingLeft),b.top-r.top+b.height/2]});
+  const all=[[pts[0][0]-24,0],...pts,[pts[pts.length-1][0]+30,H]];
+  let d=`M${all[0][0]},${all[0][1]}`;
+  for(let i=0;i<all.length-1;i++){const p0=all[i-1]||all[i],p1=all[i],p2=all[i+1],p3=all[i+2]||p2;
+    d+=` C${p1[0]+(p2[0]-p0[0])/6},${p1[1]+(p2[1]-p0[1])/6} ${p2[0]-(p3[0]-p1[0])/6},${p2[1]-(p3[1]-p1[1])/6} ${p2[0]},${p2[1]}`}
+  svg.setAttribute('viewBox',`0 0 ${W} ${H}`);
+  svg.querySelector('.sea').setAttribute('d',`M0,0 L${all[0][0]},0 `+d.slice(d.indexOf('C'))+` L0,${H} Z`);
+  const surf=svg.querySelector('.surf'),surf2=svg.querySelector('.surf2');
+  surf.setAttribute('d',d);surf2.setAttribute('d',d);surf2.setAttribute('transform','translate(-14 0)');
+  const len=Math.ceil(surf.getTotalLength());svg.style.setProperty('--len',len);
+};
+drawShore();addEventListener('resize',drawShore);document.fonts&&document.fonts.ready.then(drawShore);addEventListener('load',drawShore);
+
 const links=[...document.querySelectorAll('[data-s]')];
 const spy=new IntersectionObserver(es=>{for(const e of es)if(e.isIntersecting)for(const a of links)a.setAttribute('aria-current',a.dataset.s===e.target.id)},{rootMargin:'-45% 0px -50% 0px'});
 for(const id of new Set(links.map(a=>a.dataset.s))){const el=document.getElementById(id);if(el)spy.observe(el)}
@@ -450,6 +502,8 @@ if(!still&&'IntersectionObserver' in window){
   const steps=document.querySelector('.steps');
   const draw=new IntersectionObserver(es=>{if(es[0].isIntersecting){draw.disconnect();setTimeout(()=>steps.classList.add('drawn'),250)}},{threshold:.6});
   draw.observe(steps);
+  const map=new IntersectionObserver(es=>{if(es[0].isIntersecting){map.disconnect();where.classList.add('mapped')}},{threshold:.45});
+  map.observe(where.querySelector('.coastmap'));
 }else document.documentElement.classList.remove('prerise');
 
 const dock=document.querySelector('.dock');
