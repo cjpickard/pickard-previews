@@ -124,7 +124,7 @@ section{padding-block:clamp(72px,9vw,128px)}
 
 /* the first screen: one night board inset in the paper */
 .hero{padding-block:16px clamp(28px,4vw,52px)}
-.board{position:relative;isolation:isolate;background:var(--night);color:var(--on-night);border-radius:var(--radius);padding:clamp(26px,3.6vw,52px) clamp(22px,3.8vw,56px) clamp(24px,3vw,40px);overflow:hidden;
+.board{position:relative;isolation:isolate;background:var(--night);color:var(--on-night);border-radius:var(--radius);padding:clamp(24px,3vw,44px) clamp(22px,3.8vw,56px) clamp(18px,2vw,26px);overflow:hidden;
   box-shadow:0 1px 0 rgb(255 255 255 / .9),0 40px 80px -40px rgb(10 12 16 / .55),inset 0 1px 0 rgb(255 255 255 / .07)}
 .board::before{content:"";position:absolute;inset:0;z-index:-1;background:radial-gradient(70% 60% at 82% 0%,#1f232b 0%,rgb(31 35 43 / .55) 35%,rgb(14 15 18 / 0) 72%)} /* paper light, on the board */
 .board-head{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:clamp(20px,4vw,64px);align-items:end}
@@ -135,16 +135,16 @@ section{padding-block:clamp(72px,9vw,128px)}
 .board .link{text-decoration-color:rgb(243 241 234 / .35)}
 .board .link:hover{text-decoration-color:var(--on-night)}
 
-.rows{margin-top:clamp(24px,3.2vw,40px);width:100%;border-collapse:collapse;font-family:var(--font-display);font-weight:600}
-.rows caption{text-align:left;font:500 .875rem/1 var(--font-body);color:var(--on-night-muted);padding-bottom:12px;caption-side:top}
+.rows{margin-top:clamp(22px,2.6vw,34px);width:100%;border-collapse:collapse;font-family:var(--font-display);font-weight:600}
+.rows caption{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
 .rows th{text-align:left;font:500 .8125rem/1 var(--font-body);color:var(--on-night-muted);padding:0 0 10px;border-bottom:1px solid var(--night-rule)}
-.rows td{padding:9px 0;border-bottom:1px solid var(--night-rule);vertical-align:middle;white-space:nowrap}
+.rows td{padding:6px 0;border-bottom:1px solid var(--night-rule);vertical-align:middle;white-space:nowrap}
 .rows tr:last-child td{border-bottom:0}
 .rows .c-time,.rows .c-cur{padding-left:clamp(14px,2.2vw,32px)}
 .rows .c-go{text-align:right;font:500 .95rem/1 var(--font-body)}
-.rows .c-go a{color:var(--on-night-soft);text-decoration:none;display:inline-flex;align-items:center;gap:8px;padding:10px 0;min-height:44px}
+.rows .c-go a{color:var(--on-night-soft);text-decoration:none;display:inline-flex;align-items:center;gap:8px;padding:6px 0;min-height:44px}
 .rows .c-go a:hover{color:var(--on-night)}
-.flaps{display:inline-flex;gap:3px;font-size:clamp(1.05rem,.7rem + 1.05vw,1.6rem);line-height:1}
+.flaps{display:inline-flex;gap:3px;font-size:clamp(1.05rem,.7rem + .8vw,1.38rem);line-height:1}
 .f{position:relative;display:inline-grid;place-items:center;width:1.02em;height:1.42em;border-radius:3px;color:var(--on-night);
   background:linear-gradient(180deg,var(--tile-top) 0 49.4%,var(--tile-split) 49.4% 50.8%,var(--tile-bot) 50.8% 100%);
   box-shadow:inset 0 1px 0 rgb(255 255 255 / .06),0 1px 0 rgb(0 0 0 / .5);transform-origin:50% 50%}
@@ -385,7 +385,7 @@ html.prerise main>section:not(.hero),html.prerise footer{opacity:0}
         <tbody></tbody>
       </table>
       <div class="board-foot">
-        <span>Hiring guides with HR best practices for 99+ countries</span>
+        <span>Now hiring in more than 150 countries. Local time, live.</span>
         <button type="button" id="boardPause" aria-pressed="false">Pause board</button>
       </div>
     </div>
@@ -584,13 +584,13 @@ const C=[
  ['United Kingdom','Europe/London','GBP'],['Germany','Europe/Berlin','EUR'],['India','Asia/Kolkata','INR'],['Mexico','America/Mexico_City','MXN'],['Japan','Asia/Tokyo','JPY'],
  ['Brazil','America/Sao_Paulo','BRL'],['Canada','America/Toronto','CAD'],['Philippines','Asia/Manila','PHP'],['Australia','Australia/Sydney','AUD'],['Netherlands','Europe/Amsterdam','EUR'],
  ['Singapore','Asia/Singapore','SGD'],['South Africa','Africa/Johannesburg','ZAR'],['Poland','Europe/Warsaw','PLN'],['Colombia','America/Bogota','COP'],['Spain','Europe/Madrid','EUR']];
-const ROWS=5,W=14,CH=' ABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789:';
+const ROWS=4,W=14,CH=' ABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789:';
 const t24=tz=>new Intl.DateTimeFormat('en-GB',{hour:'2-digit',minute:'2-digit',hour12:false,timeZone:tz}).format(new Date());
 const tbody=document.querySelector('#rows tbody');
 const mkFlaps=(n,cls)=>{const s=document.createElement('span');s.className='flaps';s.setAttribute('aria-hidden','true');for(let i=0;i<n;i++){const f=document.createElement('span');f.className='f blank';f.textContent='\u00a0';s.appendChild(f)}return s};
 const rows=[];
 for(let r=0;r<ROWS;r++){
-  const tr=document.createElement('tr');if(r>=4)tr.className='extra';
+  const tr=document.createElement('tr');if(r>=3)tr.className='extra';
   const td1=document.createElement('td'),td2=document.createElement('td'),td3=document.createElement('td'),td4=document.createElement('td');
   td2.className='c-time';td3.className='c-cur';td4.className='c-go';
   const sr1=document.createElement('span'),sr2=document.createElement('span'),sr3=document.createElement('span');sr1.className=sr2.className=sr3.className='sr';
