@@ -82,10 +82,10 @@ section{padding-block:clamp(64px,9vw,120px)}
 .logo{display:block;flex:none}
 .logo img{height:46px;width:auto;transition:height .25s var(--ease)}
 .top.scrolled .logo img{height:38px} /* the header settles */
-.top nav{display:flex;gap:2px;margin-left:auto;font-weight:500;font-size:.9688rem}
-.top nav a{padding:8px 12px;border-radius:6px;text-decoration:none;color:var(--on-navy-soft)}
-.top nav a:hover{color:var(--on-navy);background:rgb(255 255 255 / .07)}
-.top nav a[aria-current=true]{color:var(--on-navy);box-shadow:inset 0 -2px 0 var(--accent);border-radius:0}
+.top .wrap>nav{display:flex;gap:2px;margin-left:auto;font-weight:500;font-size:.9688rem}
+.top .wrap>nav a{padding:8px 12px;border-radius:6px;text-decoration:none;color:var(--on-navy-soft)}
+.top .wrap>nav a:hover{color:var(--on-navy);background:rgb(255 255 255 / .07)}
+.top .wrap>nav a[aria-current=true]{color:var(--on-navy);box-shadow:inset 0 -2px 0 var(--accent);border-radius:0}
 .top .tag{min-height:42px;font-size:.9375rem}
 .menu-btn{display:none;margin-left:auto;width:44px;height:44px;border:1px solid rgb(255 255 255 / .22);border-radius:var(--radius);background:none;cursor:pointer;place-items:center}
 .menu-btn span,.menu-btn span::before,.menu-btn span::after{display:block;width:18px;height:1.5px;background:var(--on-navy);transition:transform .2s,background-color .2s}
@@ -196,7 +196,7 @@ html.prerise .shown .st{opacity:1;translate:0 0}
 }
 
 @media(max-width:1024px){
-  .top nav,.top .wrap>.tag{display:none}
+  .top .wrap>nav,.top .wrap>.tag{display:none}
   .menu-btn{display:grid}
   .board li{grid-template-columns:120px minmax(0,1fr) auto;grid-template-areas:"img name price" "img items items"}
   .board img{width:120px;grid-area:img;align-self:start}
@@ -276,7 +276,7 @@ html.prerise .shown .st{opacity:1;translate:0 0}
       </div>
     </div>
     <figure class="frame">
-      <img src="https://cdn.shopify.com/s/files/1/0684/2702/2486/files/ultimate-beach-set.webp?v=1752042775" width="2500" height="1667" alt="A navy canopy on the sand with ten blue Tommy Bahama beach chairs, four Morey boogie boards, an Igloo cooler, stacked towels, two cornhole boards and a Spikeball set" fetchpriority="high">
+      <img src="https://cdn.shopify.com/s/files/1/0684/2702/2486/files/ultimate-beach-set.webp?v=1752042775&amp;width=1600" srcset="https://cdn.shopify.com/s/files/1/0684/2702/2486/files/ultimate-beach-set.webp?v=1752042775&amp;width=900 900w, https://cdn.shopify.com/s/files/1/0684/2702/2486/files/ultimate-beach-set.webp?v=1752042775&amp;width=1600 1600w, https://cdn.shopify.com/s/files/1/0684/2702/2486/files/ultimate-beach-set.webp?v=1752042775&amp;width=2400 2400w" sizes="(max-width:760px) 100vw, min(1216px, 95vw)" width="2500" height="1667" alt="A navy canopy on the sand with ten blue Tommy Bahama beach chairs, four Morey boogie boards, an Igloo cooler, stacked towels, two cornhole boards and a Spikeball set" fetchpriority="high">
       <figcaption><span>The Ultimate Beach set, ready for ten.</span><span class="mono">$431 a day</span></figcaption>
     </figure>
   </section>
@@ -293,11 +293,11 @@ html.prerise .shown .st{opacity:1;translate:0 0}
         <h3>Beach Day for Four<span>4 people</span></h3><p>4 chairs, 4 towels, an 8-ft umbrella, a 62 qt rolling cooler</p><p class="price">$112<small>a day</small></p></li>
       <li class="st" style="--i:3"><img src="https://cdn.shopify.com/s/files/1/0684/2702/2486/files/beach-day-six-set.webp?v=1752042693" width="600" height="400" alt="Six blue beach chairs with two umbrellas and a cooler on the sand" loading="lazy">
         <h3>Beach Day for Six<span>6 people</span></h3><p>6 chairs, 6 towels, two 8-ft umbrellas, a 62 qt rolling cooler</p><p class="price">$168<small>a day</small></p></li>
-      <li class="st" style="--i:4"><img src="https://cdn.shopify.com/s/files/1/0684/2702/2486/files/beach-day-eight-set.webp?v=1752042731" width="1536" height="1024" alt="Eight blue beach chairs and a cooler under a navy canopy" loading="lazy">
+      <li class="st" style="--i:4"><img src="https://cdn.shopify.com/s/files/1/0684/2702/2486/files/beach-day-eight-set.webp?v=1752042731&amp;width=400" width="1536" height="1024" alt="Eight blue beach chairs and a cooler under a navy canopy" loading="lazy">
         <h3>Beach Day for Eight<span>8 people</span></h3><p>8 chairs, 8 towels, a 10x10 canopy, a 6-ft table, a 90 qt rolling cooler</p><p class="price">$258<small>a day</small></p></li>
       <li class="st" style="--i:5"><img src="https://cdn.shopify.com/s/files/1/0684/2702/2486/files/beach-party-set_94e48fd1-4602-4587-a2f3-46a7ce5eb108.webp?v=1752043403" width="600" height="400" alt="A canopy with a table, chairs and beach games set out for a party" loading="lazy">
         <h3>Beach Party<span>12 people</span></h3><p>12 chairs, a canopy, a table, a 90 qt cooler, cornhole and Spikeball</p><p class="price">$308<small>a day</small></p></li>
-      <li class="st" style="--i:6"><img src="https://cdn.shopify.com/s/files/1/0684/2702/2486/files/ultimate-beach-set.webp?v=1752042775" width="2500" height="1667" alt="The Ultimate Beach set under a navy canopy" loading="lazy">
+      <li class="st" style="--i:6"><img src="https://cdn.shopify.com/s/files/1/0684/2702/2486/files/ultimate-beach-set.webp?v=1752042775&amp;width=400" width="2500" height="1667" alt="The Ultimate Beach set under a navy canopy" loading="lazy">
         <h3>Ultimate Beach<span>10 people</span></h3><p>10 chairs, 10 towels, a canopy, a table, a 90 qt cooler, cornhole, Spikeball, 4 boogie boards</p><p class="price">$431<small>a day</small></p></li>
     </ul>
     <div class="board-foot st" style="--i:7">
