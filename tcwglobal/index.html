@@ -49,7 +49,7 @@
   --night:#0e0f12; --night-2:#16181d; --night-3:#1d2026; --night-rule:rgb(243 241 234 / .1);
   --on-night:#f3f1ea; --on-night-soft:#b4bac3; --on-night-muted:#8b919b; --amber:#f0b44c;
   --tile-top:#24272e; --tile-bot:#1b1e23; --tile-split:#07080a;
-  --glass:rgb(244 243 240 / .72); --glass-firm:rgb(244 243 240 / .9); --glass-solid:rgb(244 243 240 / .97);
+  --glass:rgb(244 243 240 / .72); --glass-firm:rgb(244 243 240 / .95); --glass-solid:rgb(244 243 240 / .97);
   --glass-night:rgb(14 15 18 / .62);
   --edge:rgb(255 255 255 / .7); --sheen:rgb(255 255 255 / .5); --drop:rgb(20 22 26 / .2);
   --font-display:"Barlow Condensed","Arial Narrow",system-ui,sans-serif;
@@ -125,7 +125,7 @@ section{padding-block:clamp(72px,9vw,128px)}
 /* the first screen: one night board inset in the paper */
 .hero{padding-block:16px clamp(28px,4vw,52px)}
 .board{position:relative;isolation:isolate;background:var(--night);color:var(--on-night);border-radius:var(--radius);padding:clamp(24px,3vw,44px) clamp(22px,3.8vw,56px) clamp(18px,2vw,26px);overflow:hidden;
-  box-shadow:0 1px 0 rgb(255 255 255 / .9),0 40px 80px -40px rgb(10 12 16 / .55),inset 0 1px 0 rgb(255 255 255 / .07)}
+  box-shadow:0 1px 0 rgb(255 255 255 / .9),0 28px 50px -34px rgb(10 12 16 / .5),inset 0 1px 0 rgb(255 255 255 / .07)}
 .board::before{content:"";position:absolute;inset:0;z-index:-1;background:radial-gradient(70% 60% at 82% 0%,#1f232b 0%,rgb(31 35 43 / .55) 35%,rgb(14 15 18 / 0) 72%)} /* paper light, on the board */
 .board-head{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:clamp(20px,4vw,64px);align-items:end}
 .board h1{color:var(--on-night);font-weight:500}
@@ -158,7 +158,7 @@ section{padding-block:clamp(72px,9vw,128px)}
 .board-foot button:hover{border-color:var(--on-night-muted);color:var(--on-night)}
 
 /* clients, quiet, under the board */
-.clients{display:flex;align-items:center;justify-content:space-between;gap:24px 40px;flex-wrap:wrap;margin-top:clamp(22px,3vw,34px);padding-inline:clamp(8px,2vw,24px)}
+.clients{display:flex;align-items:center;justify-content:space-between;gap:24px 40px;flex-wrap:wrap;margin-top:clamp(22px,3vw,34px)}
 .clients p{font-size:.9375rem;color:var(--muted)}
 .clients ul{display:flex;align-items:center;gap:clamp(22px,4vw,52px);list-style:none;margin:0;padding:0}
 .clients img{height:30px;width:auto;opacity:.62;filter:grayscale(1)}
@@ -422,7 +422,7 @@ html.prerise main>section:not(.hero),html.prerise footer{opacity:0}
     <div class="wrap sn-grid">
       <div>
         <h2 id="sn-h" class="st" style="--i:0">Every worker on one screen.</h2>
-        <p class="lede st" style="--i:1">StaffingNation is TCWGlobal's own platform for onboarding, orders and pay, backed by a hands-on team.</p>
+        <p class="lede st" style="--i:1">StaffingNation is TCWGlobal's own platform for onboarding, orders and pay, backed by a hands&#8209;on team.</p>
         <div class="figs st" style="--i:2">
           <div><b>18 min</b><span>average onboarding</span></div>
           <div><b>112K+</b><span>workers onboarded</span></div>
