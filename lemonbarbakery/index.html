@@ -86,7 +86,7 @@ section{padding-block:clamp(72px,9vw,128px)}
 .menu-btn[aria-expanded=true] span{background:transparent}
 .menu-btn[aria-expanded=true] span::before{transform:translateY(6px) rotate(45deg)}
 .menu-btn[aria-expanded=true] span::after{transform:translateY(-6px) rotate(-45deg)}
-.sheet{position:fixed;z-index:29;top:calc(var(--bar-h) + 6px);left:var(--gutter);right:var(--gutter);background:var(--glass-solid);border:1px solid var(--rule-strong);border-radius:var(--radius);padding:6px;display:none;box-shadow:0 20px 40px -24px var(--drop)}
+.sheet{position:fixed;z-index:29;top:calc(var(--bar-h) + 6px);left:var(--gutter);right:var(--gutter);background:var(--paper);border:1.5px solid var(--ink);border-radius:var(--radius);padding:6px;display:none;box-shadow:0 20px 40px -24px var(--drop)}
 .sheet.open{display:block;animation:drop .18s var(--ease)}
 .sheet a{display:flex;align-items:center;min-height:52px;padding:0 14px;text-decoration:none;font-family:var(--font-display);font-weight:600;font-size:1.125rem;border-bottom:1px solid var(--rule)}
 .sheet a:last-child{border-bottom:0}
@@ -465,7 +465,7 @@ html.prerise main>section:not(.hero),html.prerise footer{opacity:0}
 {
 const topbar=document.getElementById('top'),sheet=document.getElementById('sheet'),menuBtn=document.getElementById('menuBtn');
 const still=matchMedia('(prefers-reduced-motion: reduce)').matches;
-const setMenu=open=>{sheet.classList.toggle('open',open);menuBtn.setAttribute('aria-expanded',open);menuBtn.setAttribute('aria-label',open?'Close menu':'Open menu')};
+const setMenu=open=>{if(open)sheet.style.top=(topbar.getBoundingClientRect().bottom+8)+'px';sheet.classList.toggle('open',open);menuBtn.setAttribute('aria-expanded',open);menuBtn.setAttribute('aria-label',open?'Close menu':'Open menu')};
 menuBtn.addEventListener('click',()=>setMenu(!sheet.classList.contains('open')));
 sheet.addEventListener('click',e=>{if(e.target.closest('a'))setMenu(false)});
 document.addEventListener('keydown',e=>{if(e.key==='Escape')setMenu(false)});
