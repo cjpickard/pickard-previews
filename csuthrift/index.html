@@ -39,7 +39,7 @@
   --rail:236px; --container:1100px; --gutter:clamp(18px,3.6vw,52px);
   --bar-h:60px; --top:max(0px,env(safe-area-inset-top)); --bot:max(10px,env(safe-area-inset-bottom));
   --ease:cubic-bezier(.2,.8,.2,1);
-  --text-display:clamp(3rem,1.6rem + 5vw,6.2rem); --text-h2:clamp(2.4rem,1.6rem + 2.8vw,4.2rem);
+  --text-display:clamp(3rem,1.5rem + 3.7vw,5.2rem); --text-h2:clamp(2.4rem,1.6rem + 2.8vw,4.2rem);
 }
 *,*::before,*::after{box-sizing:border-box}
 html{overflow-x:clip;scroll-behavior:smooth;scroll-padding-top:24px;-webkit-text-size-adjust:100%}
@@ -67,7 +67,6 @@ section{padding-block:clamp(64px,8vw,120px)}
 /* ---------- side rail (desktop) / top bar (phone) ---------- */
 .top{position:sticky;top:0;z-index:30;height:var(--bar-h);display:flex;align-items:center;gap:12px;padding:0 var(--gutter);background:var(--glass-firm);-webkit-backdrop-filter:blur(16px);backdrop-filter:blur(16px);border-bottom:1px solid var(--rule)}
 .mark{display:flex;align-items:center;gap:10px;text-decoration:none}
-.mark img{width:40px;height:40px}
 .mark span{font:800 1.5rem/1 var(--font-display);white-space:nowrap}
 .top nav{display:none}
 .rail-foot{display:none}
@@ -90,8 +89,7 @@ section{padding-block:clamp(64px,8vw,120px)}
   .banner{margin-left:calc(-1 * var(--rail))}
   .top{position:fixed;inset:0 auto 0 0;width:var(--rail);height:auto;flex-direction:column;align-items:stretch;gap:0;padding:28px 24px 24px;border-bottom:0;border-right:1px solid var(--rule);background:var(--paper-2);-webkit-backdrop-filter:none;backdrop-filter:none}
   .mark{flex-direction:column;align-items:flex-start;gap:12px}
-  .mark img{width:72px;height:72px}
-  .mark span{font-size:2rem}
+  .mark span{font-size:2.4rem}
   .rail-tag{margin-top:6px;font-size:.75rem;color:var(--muted)}
   .menu-btn,.sheet{display:none!important}
   .top nav{display:flex;flex-direction:column;margin-top:44px}
@@ -105,15 +103,15 @@ section{padding-block:clamp(64px,8vw,120px)}
 }
 
 /* ---------- first screen: the plate and its tag ---------- */
-.hero{padding-top:clamp(28px,5vw,64px);padding-bottom:clamp(48px,7vw,96px)}
-.hero-grid{display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,1fr);gap:clamp(28px,4vw,64px);align-items:end}
+.hero{padding-top:clamp(24px,3.4vw,44px);padding-bottom:clamp(48px,7vw,96px)}
+.hero-grid{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);gap:clamp(28px,4vw,64px);align-items:center}
 .hero-copy{display:flex;flex-direction:column;gap:20px;padding-bottom:8px}
 .hero-copy .actions{display:flex;flex-wrap:wrap;gap:10px;margin-top:6px}
-.plate{margin:0;position:relative;max-width:470px;justify-self:end;width:100%}
+.plate{margin:0;position:relative;max-width:390px;justify-self:end;width:100%}
 .plate-img{position:relative;overflow:hidden;border-radius:var(--radius);aspect-ratio:3/4;background:var(--paper-2);box-shadow:0 0 0 1px var(--rule)}
 .plate-img img{width:100%;height:100%;object-fit:cover}
 /* the trade's own tool: a pit-to-pit measuring line across the chest */
-.measure{position:absolute;left:24.5%;width:51%;top:38.5%;height:0;color:var(--paper-3)}
+.measure{position:absolute;left:27%;width:46%;top:42%;height:0;color:var(--paper-3)}
 .measure i{position:absolute;inset:0;border-top:1.5px solid currentColor;transform-origin:left center}
 .measure::before,.measure::after{content:"";position:absolute;top:-7px;height:14px;border-left:1.5px solid currentColor}
 .measure::before{left:0}.measure::after{right:0}
@@ -130,9 +128,9 @@ section{padding-block:clamp(64px,8vw,120px)}
 .index-head{display:flex;justify-content:space-between;align-items:end;gap:24px;flex-wrap:wrap}
 .index-head p{max-width:36ch}
 .index-grid{display:grid;grid-template-columns:minmax(0,1fr) 300px;gap:clamp(24px,4vw,56px);margin-top:40px;align-items:start}
-.cols,.entry{display:grid;grid-template-columns:3.2ch minmax(0,1fr) 5ch 9.5ch 5ch;gap:0 16px;align-items:baseline}
+.cols,.entry{display:grid;grid-template-columns:3.2ch minmax(0,1fr) 4ch 11.5ch 4ch;gap:0 16px;align-items:baseline}
 .cols{font-size:.75rem;color:var(--muted);padding-bottom:10px;border-bottom:1px solid var(--rule-strong)}
-.cols span:nth-child(n+3),.entry>span:nth-child(n+3){text-align:right}
+.cols span:nth-child(n+3),.entry .size,.entry .pp,.entry .price{text-align:right;white-space:nowrap}
 .entries{list-style:none;margin:0;padding:0}
 .entry{position:relative;padding:16px 0;border-bottom:1px solid var(--rule);text-decoration:none;transition:background-color .25s var(--ease)}
 .entry .no{color:var(--muted);font-size:.8125rem}
@@ -229,7 +227,7 @@ html.prerise main>section:not(.hero),html.prerise footer{opacity:0}
   .hero-copy{gap:14px}
   .plate{max-width:none}
   .plate-img{aspect-ratio:4/5}
-  .measure{top:36%}
+  .measure{top:41.5%}
   .cols{display:none}
   .entry{grid-template-columns:76px minmax(0,1fr) auto;grid-template-areas:"thumb what price" "thumb meta meta";gap:4px 14px;align-items:start;padding:14px 0}
   .entry .thumb{display:block;grid-area:thumb;width:76px;aspect-ratio:3/4;object-fit:cover;border-radius:2px;box-shadow:0 0 0 1px var(--rule)}
@@ -255,7 +253,6 @@ html.prerise main>section:not(.hero),html.prerise footer{opacity:0}
 
 <header class="top" id="top">
   <a class="mark" href="#" aria-label="CSU Thrift, back to top">
-    <img src="https://www.csuthrift.com/uploads/b/d79fd420-f11a-11ec-9b9d-698effe4b025/icon_180x180_ios_ODQ0OD.png" width="180" height="180" alt="">
     <span>CSU Thrift</span>
   </a>
   <p class="rail-tag muted">Curated clothing uniquely</p>
@@ -269,7 +266,7 @@ html.prerise main>section:not(.hero),html.prerise footer{opacity:0}
     <a href="https://www.csuthrift.com/shop/hats/SCJJ3DCAS67XN56PPIX3BWBM">Hats</a>
   </nav>
   <div class="rail-foot">
-    <p>9460 Mira Mesa Blvd, Suite N<br>Second story, open 12 to 7</p>
+    <p>Mira Mesa, second story<br>Open 12 to 7</p>
     <a class="btn" href="#visit">Visit the shop</a>
   </div>
   <button class="menu-btn" id="menuBtn" type="button" aria-expanded="false" aria-controls="sheet" aria-label="Open menu"><span></span></button>
@@ -322,7 +319,7 @@ html.prerise main>section:not(.hero),html.prerise footer{opacity:0}
     </div>
     <div class="index-grid">
       <div class="st" style="--i:2">
-        <div class="cols" aria-hidden="true"><span>No.</span><span>Piece</span><span>Size</span><span>Pit x length</span><span>Price</span></div>
+        <div class="cols" aria-hidden="true"><span>No.</span><span>Piece</span><span>Size</span><span>Measured</span><span>Price</span></div>
         <ul class="entries" id="entries">
           <li><a class="entry on" data-img="AW6XQZEKO3CDRW6SQK4HYXQB" href="https://www.csuthrift.com/product/90s-san-diego-chargers-bike-hoodie-xl-/3ZDIOFVBTFOXH5PEURS6UXCG"><img class="thumb" src="https://140179063.cdn6.editmysite.com/uploads/1/4/0/1/140179063/AW6XQZEKO3CDRW6SQK4HYXQB.jpeg" width="1920" height="2559" alt="" loading="lazy"><span class="no">001</span><span class="what"><strong>90s Chargers Bike Hoodie</strong><small>Cracking on graphic</small></span><span class="size">XL</span><span class="pp">24 x 27.5</span><span class="price">$40</span></a></li>
           <li><a class="entry" data-img="L2ZQ5NF54EGMQGHHI5ROVINP" href="https://www.csuthrift.com/product/2002-junior-seau-foundation-10th-anniversary-nike-windbreaker-l-/FND66F3TG7ZJGRDJ2CJNYVVB"><img class="thumb" src="https://140179063.cdn6.editmysite.com/uploads/1/4/0/1/140179063/L2ZQ5NF54EGMQGHHI5ROVINP.jpeg" width="1920" height="2560" alt="" loading="lazy"><span class="no">002</span><span class="what"><strong>2002 Junior Seau Foundation Nike Windbreaker</strong><small>Zipper pull tip missing, zipper works</small></span><span class="size">L</span><span class="pp">24.5 x 31</span><span class="price">$40</span></a></li>
