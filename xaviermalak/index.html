@@ -65,7 +65,7 @@ section{padding-block:clamp(72px,9vw,136px)}
 
 .banner{background:var(--ink);color:var(--paper);font-size:.75rem;text-align:center;padding:6px 12px}
 
-/* the index strip: name, chapters with plate counts, one action. Inverts over photos. */
+/* the index strip: name, section links with counts, one action */
 .strip{position:sticky;top:0;z-index:30;height:var(--strip);color:var(--ink);transition:background-color .3s var(--ease),box-shadow .3s}
 .strip.past{background:rgb(236 235 230 / .84);-webkit-backdrop-filter:blur(16px) saturate(140%);backdrop-filter:blur(16px) saturate(140%);box-shadow:0 1px 0 var(--rule)}
 .strip .wrap{height:100%;display:grid;grid-template-columns:minmax(0,1fr) auto minmax(0,1fr);align-items:center;gap:24px}
@@ -116,7 +116,7 @@ section{padding-block:clamp(72px,9vw,136px)}
 .is3d .turn{height:330vh;position:relative}
 .is3d .stage{position:sticky;top:var(--strip);height:calc(100svh - var(--strip));display:grid;grid-template-rows:minmax(0,1fr) auto;overflow:hidden;perspective:1700px;perspective-origin:50% 42%;touch-action:pan-y;cursor:grab;user-select:none;-webkit-user-select:none}
 .is3d .stage.drag{cursor:grabbing}
-.is3d .ring{columns:auto;margin:0;padding:0;position:relative;height:100%;max-width:none;transform-style:preserve-3d;--w:clamp(180px,min(21vw,calc((100svh - 260px) * .62)),300px)}
+.is3d .ring{columns:auto;margin:0;padding:0;position:relative;height:100%;max-width:none;transform-style:preserve-3d;--w:clamp(180px,min(24vw,calc((100svh - 250px) * .64)),340px)}
 .is3d .pl{position:absolute;left:50%;top:50%;width:var(--w);margin:calc(var(--w) * -.62) 0 0 calc(var(--w) * -.5);transform-style:preserve-3d;backface-visibility:hidden;-webkit-backface-visibility:hidden;will-change:transform,opacity}
 .is3d .pl img{box-shadow:0 30px 50px -30px var(--drop);-webkit-user-drag:none;pointer-events:none}
 .is3d .pl span{display:none}
@@ -132,7 +132,7 @@ section{padding-block:clamp(72px,9vw,136px)}
 /* chapters: five ways in, one tile each; the one you point at opens wider */
 .band{background:var(--band);color:var(--band-ink)}
 .band .head p{color:var(--band-muted)}
-.chapters{display:flex;gap:clamp(10px,1.2vw,16px);height:clamp(420px,64vh,600px)}
+.chapters{display:flex;gap:clamp(10px,1.2vw,16px);height:clamp(380px,56vh,560px)}
 .ch{flex:1 1 0;min-width:0;display:flex;flex-direction:column;text-decoration:none;color:var(--band-soft);transition:flex-grow .7s var(--ease),color .3s var(--ease)}
 .ch .im{flex:1;min-height:0;position:relative;overflow:hidden;background:var(--band-2)}
 .ch img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;filter:saturate(.85) brightness(.82);scale:1.02;transition:filter .7s var(--ease),scale 1.2s var(--ease)}
