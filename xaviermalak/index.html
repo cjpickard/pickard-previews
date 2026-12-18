@@ -121,7 +121,7 @@ section{padding-block:clamp(72px,9vw,136px)}
 .is3d .pl img{box-shadow:0 30px 50px -30px var(--drop);-webkit-user-drag:none;pointer-events:none}
 .is3d .pl span{display:none}
 .is3d .ring-cap{display:grid;grid-template-columns:minmax(0,1fr) auto minmax(0,1fr);align-items:end;gap:24px;padding:0 var(--gutter) clamp(20px,3.4vh,36px);max-width:var(--container);margin-inline:auto;width:100%}
-.ring-cap .no{font-size:.8125rem;color:var(--muted);font-variant-numeric:tabular-nums}
+.ring-cap .no{white-space:nowrap;font-size:.8125rem;color:var(--muted);font-variant-numeric:tabular-nums}
 .ring-cap .no b{color:var(--ink);font-weight:500}
 .ring-cap .t{font-family:var(--font-display);font-size:clamp(1.4rem,1rem + 1.2vw,2.1rem);line-height:1.1;text-align:center;min-height:2.2em;display:flex;align-items:end;justify-content:center;text-wrap:balance}
 .ring-cap .ctl{justify-self:end;display:flex;align-items:center;gap:22px}
@@ -241,10 +241,10 @@ html.prerise main>section:not(.cover),html.prerise footer{opacity:0}
       <a href="#about" data-s="about">About</a>
     </nav>
     <a class="act btn" href="https://www.xaviermalak.com/contact/">Book a shoot</a>
-    <button class="idx-btn" id="idxBtn" type="button" aria-expanded="false" aria-controls="sheet">Index</button>
+    <button class="idx-btn" id="idxBtn" type="button" aria-expanded="false" aria-controls="sheet">Menu</button>
   </div>
 </header>
-<div class="sheet" id="sheet" role="dialog" aria-label="Index">
+<div class="sheet" id="sheet" role="dialog" aria-label="Menu">
   <button class="close" id="closeBtn" type="button">Close</button>
   <a href="#plates">Plates <span>12</span></a>
   <a href="#chapters">Chapters <span>5</span></a>
