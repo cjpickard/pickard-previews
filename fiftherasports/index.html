@@ -1,0 +1,554 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex, nofollow">
+<title>Fifth Era Sports Group | Athlete branding and marketing</title>
+<meta name="description" content="Fifth Era Sports Group is an athlete branding and marketing agency. We build audiences, land sponsors and grow brand value for fighters and athletes.">
+<link rel="canonical" href="https://fiftherasports.com/">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Fifth Era Sports Group">
+<meta property="og:description" content="Every athlete has a story. We make people care.">
+<meta property="og:image" content="https://fiftherasports.com/images/dmo-hero.jpg">
+<meta name="theme-color" content="#050505">
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"Organization","name":"Fifth Era Sports Group","slogan":"For the Dreamers","url":"https://fiftherasports.com/","logo":"https://fiftherasports.com/images/monogram.png","email":"xavier@fiftherasports.com","founder":{"@type":"Person","name":"Xavier Malak","jobTitle":"Founder and Director","sameAs":["https://www.xaviermalak.com/"]},"description":"Athlete branding and marketing agency working where sports, storytelling and culture meet."}
+</script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:ital,wght@0,800;1,800;1,900&family=Jost:wght@400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="site.css">
+<script>if(!matchMedia('(prefers-reduced-motion: reduce)').matches)document.documentElement.classList.add('prerise');if('scrollRestoration' in history)history.scrollRestoration='manual';</script>
+<style>
+/* cover: three fight portraits edge to edge, the headline set over them like a programme cover */
+.cover{position:relative;padding:0;min-height:calc(100svh - var(--bar-h) - 30px);display:grid;grid-template-rows:minmax(0,1fr) auto;overflow:hidden;background:var(--paper)}
+.tri{position:absolute;inset:0 0 auto 0;height:100%;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:2px}
+.tri figure{margin:0;position:relative;overflow:hidden;background:var(--paper-3)}
+.tri img{width:100%;height:100%;object-fit:cover;filter:grayscale(1) contrast(1.06);animation:settle 2.4s var(--ease) both}
+.tri figure:nth-child(2) img{animation-delay:.12s}.tri figure:nth-child(3) img{animation-delay:.24s}
+.tri figure:nth-child(1) img{object-position:50% 30%}
+.tri::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgb(5 5 5 / .5) 0%,rgb(5 5 5 / .12) 34%,rgb(5 5 5 / .55) 62%,rgb(5 5 5 / .97) 100%)}
+@keyframes settle{from{scale:1.06;opacity:.2}to{scale:1;opacity:1}}
+.cover-in{position:relative;align-self:end;padding-bottom:clamp(28px,4vw,48px)}
+.cover h1{font-size:clamp(2.6rem,1rem + 4.6vw,5.6rem);max-width:15ch;line-height:.92}
+.cover h1 span{display:block}
+.cover .sub{display:flex;align-items:center;gap:14px;margin-top:22px;color:var(--soft);font-size:1.0625rem}
+.cover .sub img{width:40px;height:auto}
+.paths{position:relative;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));border-top:1px solid var(--rule-strong);background:var(--paper)}
+.paths a{display:grid;gap:8px;padding:24px clamp(18px,2.4vw,32px) 28px;text-decoration:none;border-left:1px solid var(--rule);transition:background-color .25s var(--ease)}
+.paths a:first-child{border-left:0;padding-left:0}
+.paths a:hover{background:var(--paper-2)}
+.paths small{font-size:.875rem;color:var(--muted)}
+.paths strong{font:800 italic 1.5rem/1 var(--font-display);text-transform:uppercase}
+.paths p{color:var(--soft);font-size:.9375rem;max-width:34ch}
+.paths span{font-weight:500;font-size:.9375rem;margin-top:6px}
+.paths span::after{content:" \2192";transition:margin .2s}
+.paths a:hover span::after{margin-left:4px}
+.wrap.pathwrap{padding-inline:var(--gutter)}
+
+/* logo strip */
+.logos{display:flex;align-items:center;justify-content:space-between;gap:clamp(24px,5vw,72px);flex-wrap:wrap}
+.logos img{height:clamp(26px,3vw,38px);width:auto;opacity:.82;transition:opacity .2s}
+.logos img:hover{opacity:1}
+.logos img.tall{height:clamp(40px,4.4vw,56px)}
+.brands-row{padding-block:44px;border-bottom:1px solid var(--rule)}
+.brands-row .wrap{display:grid;grid-template-columns:auto minmax(0,1fr);gap:clamp(24px,5vw,80px);align-items:center}
+.brands-row .wrap>a{font-size:.9375rem;color:var(--muted);white-space:nowrap}
+
+/* 01 about */
+.about-top{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,.9fr);gap:clamp(32px,6vw,96px);align-items:end}
+.beliefs{margin-top:clamp(64px,8vw,112px);display:grid;grid-template-columns:minmax(0,.8fr) minmax(0,1.2fr);gap:32px clamp(32px,6vw,96px)}
+.beliefs h3{max-width:12ch}
+.beliefs .lede{margin-top:16px}
+.beliefs ol{list-style:none;margin:0;padding:0;border-top:1px solid var(--rule-strong)}
+.beliefs li{display:grid;grid-template-columns:56px minmax(0,1fr);gap:4px 16px;padding:22px 0;border-bottom:1px solid var(--rule)}
+.beliefs li b{font:800 italic 1rem/1.5 var(--font-display);color:var(--muted)}
+.beliefs li strong{font-weight:500;font-size:1.125rem}
+.beliefs li p{grid-column:2;color:var(--soft)}
+.founder{margin-top:clamp(72px,9vw,128px);display:grid;grid-template-columns:minmax(0,440px) minmax(0,1fr);gap:clamp(32px,6vw,96px);align-items:center}
+.founder figure{margin:0}
+.founder img{width:100%;aspect-ratio:4/5;object-fit:cover;filter:grayscale(1)}
+.founder figcaption{margin-top:10px;font-size:.875rem;color:var(--muted)}
+.roles{display:flex;flex-wrap:wrap;gap:6px 18px;margin:14px 0 22px;color:var(--muted);font-size:.9375rem}
+.founder .body p+p{margin-top:16px}
+.founder .body p{color:var(--soft);max-width:54ch}
+.founder .actions{margin-top:28px}
+
+/* 02 work */
+.svc{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));border-top:1px solid var(--rule-strong)}
+.svc>div{padding:26px 22px 30px;border-left:1px solid var(--rule)}
+.svc>div:first-child{border-left:0;padding-left:0}
+.svc small{font-size:.875rem;color:var(--muted)}
+.svc h4{margin:10px 0 10px;font-size:1.125rem;font-weight:500}
+.svc p{color:var(--soft);font-size:.9375rem}
+.sub-head{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:16px 56px;align-items:end;margin:clamp(72px,8vw,112px) 0 28px}
+.sub-head p{color:var(--soft);justify-self:end;max-width:40ch}
+.proof{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:2px}
+.proof>div{background:var(--paper-3);padding:clamp(24px,3vw,40px);display:grid;gap:10px}
+.proof b{font:800 italic clamp(2.4rem,1.6rem + 2.6vw,4rem)/.9 var(--font-display)}
+.proof strong{font-weight:500}
+.proof p{color:var(--soft)}
+.steps{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(20px,3vw,40px);counter-reset:s}
+.steps>div{border-top:1px solid var(--rule-strong);padding-top:20px}
+.steps small{color:var(--muted);font-size:.875rem}
+.steps h4{margin:8px 0;font:800 italic 1.6rem/1 var(--font-display);text-transform:uppercase}
+.steps p{color:var(--soft)}
+.prod{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 clamp(32px,5vw,72px)}
+.prod>div{display:grid;grid-template-columns:150px minmax(0,1fr);gap:4px 20px;padding:24px 0;border-top:1px solid var(--rule)}
+.prod small{color:var(--muted);font-size:.875rem;padding-top:3px}
+.prod h4{margin:0;font-size:1.125rem;font-weight:500}
+.prod p{grid-column:2;color:var(--soft);font-size:.9375rem}
+.prod-foot{margin-top:32px;display:flex;justify-content:space-between;align-items:center;gap:20px;flex-wrap:wrap}
+
+/* 03 clients */
+.clients-logos{padding:clamp(40px,5vw,64px) 0;border-block:1px solid var(--rule)}
+.forbrands{margin-top:clamp(48px,6vw,80px);display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:24px 56px;align-items:end}
+.forbrands p{color:var(--soft);max-width:46ch}
+.forbrands .actions{grid-column:2}
+
+/* 04 roster: tale of the tape (the signature) */
+.card{display:grid;grid-template-columns:minmax(0,480px) minmax(0,1fr);gap:clamp(32px,5vw,80px);align-items:center;padding-block:clamp(40px,5vw,64px);border-top:1px solid var(--rule)}
+.card:nth-of-type(even){grid-template-columns:minmax(0,1fr) minmax(0,480px)}
+.card:nth-of-type(even) figure{order:2}
+.card figure{margin:0;position:relative}
+.card img{width:100%;aspect-ratio:4/5;object-fit:cover}
+.card figcaption{margin-top:10px;font-size:.875rem;color:var(--muted)}
+.card .tag{color:var(--muted);font-size:.9375rem;margin:14px 0 16px}
+.card .desc{color:var(--soft);max-width:48ch}
+.tape{margin:28px 0 0;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));border-top:1px solid var(--rule-strong)}
+.tape div{padding:16px 0 4px;border-right:1px solid var(--rule);padding-right:14px;margin-right:14px}
+.tape div:last-child{border-right:0;margin-right:0}
+.tape dt{font-size:.8125rem;color:var(--muted)}
+.tape dd{margin:6px 0 0;font:800 italic clamp(1.8rem,1.2rem + 1.6vw,2.8rem)/1 var(--font-display);font-variant-numeric:tabular-nums;white-space:nowrap}
+.tape dd.word{font-size:clamp(1.05rem,.9rem + .5vw,1.35rem);line-height:1.15;white-space:normal;padding-top:6px}
+.card .asof{margin-top:12px;font-size:.8125rem;color:var(--muted)}
+.card .actions{margin-top:26px}
+
+/* 05 sponsors */
+.deal{display:grid;grid-template-columns:minmax(0,420px) minmax(0,1fr);gap:clamp(32px,5vw,80px);align-items:center;padding-block:clamp(36px,4vw,56px);border-top:1px solid var(--rule)}
+.deal figure{margin:0}
+.deal img{width:100%;aspect-ratio:4/5;object-fit:cover}
+.deal small{color:var(--muted);font-size:.875rem}
+.deal h3{margin:10px 0 16px}
+.deal p{color:var(--soft);max-width:52ch}
+.deal dl{margin:24px 0 0;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));border-top:1px solid var(--rule-strong)}
+.deal dl div{padding-top:14px}
+.deal dt{font-size:.8125rem;color:var(--muted)}
+.deal dd{margin:4px 0 0;font-weight:500}
+.ring{margin-top:clamp(32px,4vw,56px);display:flex;justify-content:space-between;align-items:center;gap:24px;flex-wrap:wrap;padding:clamp(24px,3vw,40px);background:var(--paper-3)}
+.ring h3{font-size:clamp(1.6rem,1.2rem + 1.4vw,2.4rem)}
+.ring p{color:var(--soft);margin-top:8px;max-width:52ch}
+
+/* 06 apply and contact */
+.apply{display:grid;grid-template-columns:minmax(0,.8fr) minmax(0,1.2fr);gap:clamp(40px,6vw,96px);align-items:start}
+.apply .lede+p{margin-top:16px;color:var(--soft)}
+.contact-card{margin-top:40px;padding-top:28px;border-top:1px solid var(--rule-strong)}
+.contact-card h3{font-size:clamp(1.8rem,1.3rem + 1.6vw,2.6rem)}
+.contact-card p{color:var(--soft);margin:12px 0 18px}
+.mail{font:800 italic clamp(1.1rem,.9rem + .8vw,1.5rem)/1.2 var(--font-display);text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:6px;text-decoration-color:var(--rule-strong);overflow-wrap:anywhere}
+.mail:hover{text-decoration-color:currentColor}
+form{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:20px 20px}
+.field{display:grid;gap:8px;min-width:0}
+.field.full{grid-column:1/-1}
+label,legend{font-size:.875rem;color:var(--soft)}
+legend{padding:0;margin-bottom:10px}
+.req{color:var(--muted)}
+input,select,textarea{width:100%;min-height:50px;padding:12px 14px;border-radius:var(--radius);border:1px solid var(--rule-strong);background:var(--paper-2);color:var(--ink);font:400 1rem/1.4 var(--font-body)}
+textarea{min-height:120px;resize:vertical}
+input::placeholder,textarea::placeholder{color:var(--muted)}
+input:focus,select:focus,textarea:focus{outline:2px solid var(--focus);outline-offset:1px;border-color:transparent}
+fieldset{border:0;margin:0;padding:0;min-width:0}
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+.chips label{display:inline-flex;align-items:center;gap:8px;min-height:44px;padding:0 14px;border:1px solid var(--rule-strong);border-radius:var(--radius);color:var(--ink);cursor:pointer;font-size:.9375rem}
+.chips input{width:16px;min-height:0;height:16px;accent-color:#f4f4f1;margin:0}
+.chips label:has(input:checked){border-color:var(--ink);background:var(--paper-3)}
+.hp{position:absolute;left:-9999px}
+.form-foot{grid-column:1/-1;display:flex;align-items:center;gap:18px;flex-wrap:wrap;margin-top:6px}
+.form-foot .note{font-size:.875rem;color:var(--muted)}
+.sent{grid-column:1/-1;padding:14px 16px;border:1px solid var(--rule-strong);font-size:.9375rem;display:none}
+.sent.on{display:block}
+
+@media(max-width:960px){
+  .cover{min-height:calc(100svh - var(--bar-h) - 30px)}
+  .tri{grid-template-columns:minmax(0,1fr)}
+  .tri figure:nth-child(n+2){display:none}
+  .tri figure:nth-child(1) img{object-position:50% 20%}
+  .paths{grid-template-columns:minmax(0,1fr)}
+  .paths a{border-left:0;border-top:1px solid var(--rule);padding:20px 0}
+  .paths a:first-child{border-top:0}
+  .brands-row .wrap{grid-template-columns:minmax(0,1fr)}
+  .logos{justify-content:flex-start;gap:28px 36px}
+  .about-top,.beliefs,.founder,.sub-head,.forbrands,.apply{grid-template-columns:minmax(0,1fr)}
+  .sub-head p{justify-self:start}
+  .forbrands .actions{grid-column:1}
+  .founder figure{max-width:360px}
+  .svc{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .svc>div:nth-child(odd){border-left:0;padding-left:0}
+  .svc>div:nth-child(n+3){border-top:1px solid var(--rule)}
+  .steps,.prod,.proof{grid-template-columns:minmax(0,1fr)}
+  .card,.card:nth-of-type(even),.deal{grid-template-columns:minmax(0,1fr)}
+  .card:nth-of-type(even) figure{order:0}
+  .card figure,.deal figure{max-width:420px}
+}
+@media(max-width:560px){
+  .svc{grid-template-columns:minmax(0,1fr)}
+  .svc>div{border-left:0;padding-left:0;border-top:1px solid var(--rule)}
+  .svc>div:first-child{border-top:0}
+  .tape{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .tape div:nth-child(2){border-right:0;margin-right:0}
+  .tape div:nth-child(n+3){border-top:1px solid var(--rule)}
+  .prod>div{grid-template-columns:minmax(0,1fr)}
+  .prod p{grid-column:1}
+  .deal dl{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}
+  form{grid-template-columns:minmax(0,1fr)}
+  .cover h1{font-size:clamp(2.3rem,11vw,3.4rem)}
+  .logos img{height:24px}.logos img.tall{height:40px}
+}
+</style>
+</head>
+<body>
+<div class="banner">Preview by Pickard Sites · not yet live</div>
+
+<header class="top" id="top">
+  <div class="wrap">
+    <nav class="l" aria-label="Main, first half">
+      <a href="#about">About</a><a href="#work">Work with us</a><a href="#clients">Clients</a>
+    </nav>
+    <a class="wm" href="#top" aria-label="Fifth Era home"><img src="https://fiftherasports.com/images/wordmark.png" width="600" height="106" alt="Fifth Era"></a>
+    <nav class="r" aria-label="Main, second half">
+      <a href="#roster">Roster</a><a href="#sponsors">Sponsors</a><a href="#contact">Contact</a>
+    </nav>
+    <button class="menu-btn" type="button" aria-expanded="false" aria-controls="sheet">Menu</button>
+  </div>
+</header>
+
+<div class="sheet" id="sheet" role="dialog" aria-modal="true" aria-label="Menu">
+  <button class="close" type="button">Close</button>
+  <a href="#about">About</a><a href="#work">Work with us</a><a href="#clients">Clients</a><a href="#roster">Roster</a><a href="#sponsors">Sponsors</a><a href="#contact">Contact</a>
+  <a class="btn primary" href="#apply">Apply to work with us</a>
+</div>
+
+<main>
+  <section class="cover first" aria-label="Fifth Era Sports Group">
+    <div class="tri" aria-hidden="true">
+      <figure><img src="https://fiftherasports.com/images/dmo-hero.jpg" width="1100" height="1375" alt=""></figure>
+      <figure><img src="https://fiftherasports.com/images/dmo-fight-21.jpg" width="1120" height="1400" alt=""></figure>
+      <figure><img src="https://fiftherasports.com/images/jordan-hero-2.jpg" width="1100" height="1375" alt=""></figure>
+    </div>
+    <div class="wrap cover-in">
+      <h1><span>Every athlete has a story.</span> <span class="ol">We make people care.</span></h1>
+      <p class="sub"><img src="https://fiftherasports.com/images/monogram.png" width="900" height="750" alt="">Athlete branding and marketing. For the Dreamers.</p>
+    </div>
+    <div class="wrap pathwrap" style="position:relative;width:100%">
+      <nav class="paths" aria-label="Where to start">
+        <a href="#productions"><small>For brands</small><strong>Run a campaign</strong><p>Photo and video campaigns with real athletes, from product launches to ads and activations.</p><span>Plan a campaign</span></a>
+        <a href="#work"><small>For athletes</small><strong>Build your brand</strong><p>Content, sponsorships and positioning, run by people who live in the sport.</p><span>Apply to work with us</span></a>
+        <a href="#roster"><small>For fans</small><strong>Get in the corner</strong><p>Fight photos, highlights and the stories behind our athletes.</p><span>Meet the roster</span></a>
+      </nav>
+    </div>
+  </section>
+
+  <div class="brands-row">
+    <div class="wrap">
+      <a class="tlink" href="#clients">Brands we've worked with</a>
+      <div class="logos">
+        <img src="https://fiftherasports.com/images/logo-adidas.png" alt="Adidas" class="tall">
+        <img src="https://fiftherasports.com/images/logo-matchroom.png" alt="Matchroom Boxing">
+        <img src="https://fiftherasports.com/images/logo-everlast.png" alt="Everlast">
+        <img src="https://fiftherasports.com/images/logo-bays.png" alt="The Bays Mesa">
+      </div>
+    </div>
+  </div>
+
+  <!-- 01 About -->
+  <section id="about" class="rise">
+    <div class="wrap">
+      <div class="about-top">
+        <div class="st"><p class="mark"><span>01</span>About</p><h2>For the Dreamers.</h2></div>
+        <p class="lede st" style="--i:1">Fifth Era Sports Group is an athlete branding and marketing agency working where sports, storytelling and culture meet. We build audiences, land sponsors, and grow brand value that lasts long after game day.</p>
+      </div>
+      <div class="beliefs">
+        <div class="st"><p class="small">What we believe</p><h3 style="margin-top:10px">Talent gets you noticed.</h3><p class="lede">A story gets people to stay.</p></div>
+        <ol class="st" style="--i:1">
+          <li><b>01</b><strong>Story over noise</strong><p>We build content around who an athlete really is. A clear story outlasts any single viral moment.</p></li>
+          <li><b>02</b><strong>Community first</strong><p>Followers are a number. A community shows up to fights, buys the merch and brings sponsors to the table.</p></li>
+          <li><b>03</b><strong>The long game</strong><p>We position athletes for the career they want five years from now, not the next post.</p></li>
+          <li><b>04</b><strong>Proof, not promises</strong><p>Every partnership is measured by audience growth, sponsor revenue and leverage at the negotiating table.</p></li>
+        </ol>
+      </div>
+      <div class="founder">
+        <figure class="st"><img src="https://fiftherasports.com/images/founder-xavier.jpg" width="1100" height="1375" alt="Xavier Malak, founder of Fifth Era Sports Group" loading="lazy"><figcaption>Founder</figcaption></figure>
+        <div class="body st" style="--i:1">
+          <h3>Xavier Malak</h3>
+          <p class="roles"><span>Founder and Director</span><span>Photographer</span><span>Creative Director</span></p>
+          <p>Xavier grew up playing basketball and has spent his career behind the camera in combat sports. Before founding Fifth Era, he spent two and a half years as creative director and photographer at Let The Dog Eat, a combat sports clothing brand and creative agency.</p>
+          <p>He started Fifth Era to give athletes the kind of creative team usually reserved for the biggest names: someone who shoots the content, shapes the brand and brings in the partners, all with the same story in mind.</p>
+          <div class="actions"><a class="btn primary" href="#work">Work with us</a><a class="btn" href="#contact">Get in touch</a></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 02 Work with us -->
+  <section id="work" class="tone-2 rise">
+    <div class="wrap">
+      <div class="head">
+        <div class="st"><p class="mark"><span>02</span>Work with us</p><h2>Your story, told right.</h2></div>
+        <div class="st" style="--i:1;justify-self:end;max-width:46ch">
+          <p class="lede" style="max-width:none">Fifth Era works with a small roster of collegiate and professional athletes. We handle the media, the brand and the partnerships, so you can focus on competing. We take on a few new athletes at a time, and we also produce one-time shoots for athletes and brands.</p>
+          <div class="actions" style="margin-top:24px"><a class="btn primary" href="#apply">Apply for a partnership</a><a class="btn" href="#productions">One-time productions</a></div>
+        </div>
+      </div>
+
+      <div class="sub-head" style="margin-top:0"><h3>What we do</h3><p>One team for everything your brand needs, on and off the field.</p></div>
+      <div class="svc st">
+        <div><small>Media</small><h4>Photo and video production</h4><p>Training, game day, portraits and short-form video, shot and edited in-house by people who live in the sport.</p></div>
+        <div><small>Brand</small><h4>Athlete brand strategy</h4><p>Your identity, your voice and the story that ties them together, built for the long game, not one viral post.</p></div>
+        <div><small>Social</small><h4>Social media management</h4><p>Content planning, posting and performance tracking, so your accounts grow while you train.</p></div>
+        <div><small>Partners</small><h4>Sponsorship development</h4><p>Media kits, brand outreach and deal support with companies that fit your audience.</p></div>
+      </div>
+
+      <div class="sub-head"><h3>The proof</h3><p>Results we've delivered for the athletes on our roster. <a class="tlink" href="#sponsors">See our sponsor deals</a></p></div>
+      <div class="proof st">
+        <div><small class="small">DMO</small><b>13–0</b><strong>with 10 KOs.</strong><p>Full content and brand operation, plus a sponsorship with The Bays Mesa.</p></div>
+        <div><small class="small">Jordan</small><b>18–1</b><strong>with 16 KOs, signed with Matchroom on DAZN.</strong><p>Sponsorship secured with Everlast.</p></div>
+      </div>
+
+      <div class="sub-head"><h3>How it works</h3><p>For ongoing partnerships. Every plan is built around the athlete, with no off-the-shelf packages.</p></div>
+      <div class="steps st">
+        <div><small>Step 1</small><h4>Apply</h4><p>Tell us about your career, your goals and where your brand is today.</p></div>
+        <div><small>Step 2</small><h4>Fit call</h4><p>If it looks like a fit, we set up a short call to talk through what you need.</p></div>
+        <div><small>Step 3</small><h4>Your plan</h4><p>We put together a custom plan and proposal built around your season and goals.</p></div>
+      </div>
+
+      <div class="sub-head" id="productions"><h3>One-time productions</h3><p>Need a single shoot instead of an ongoing partnership? We produce standalone projects for athletes and brands.</p></div>
+      <div class="prod st">
+        <div><small>Athletes</small><h4>Portrait sessions</h4><p>Studio or on-location portraits for media kits, announcements, profile photos and press.</p></div>
+        <div><small>Athletes and teams</small><h4>Media days</h4><p>A full shoot day of photo and short-form video you can post for weeks.</p></div>
+        <div><small>Brands</small><h4>Campaign shoots</h4><p>Commercial photo and video with athletes for product launches, ads and brand activations.</p></div>
+        <div><small>Events</small><h4>Fight night and game day</h4><p>Coverage from the locker room to the final bell, delivered fast enough to post the same night.</p></div>
+      </div>
+      <div class="prod-foot">
+        <div class="actions"><a class="btn primary" href="#apply" data-pick="athlete">Book an athlete production</a><a class="btn" href="#apply" data-pick="brand">Book a brand production</a></div>
+        <p class="small" style="max-width:44ch">Every production is quoted per project. Commercial usage rights for brands are licensed separately.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- 03 Clients -->
+  <section id="clients" class="rise">
+    <div class="wrap">
+      <div class="head">
+        <div class="st"><p class="mark"><span>03</span>Clients</p><h2>Brands in our corner.</h2></div>
+        <p class="lede st" style="--i:1">From global sportswear to local businesses, these are the brands Fifth Era has worked alongside through our athletes, our productions and our partnerships.</p>
+      </div>
+      <div class="clients-logos st">
+        <div class="logos">
+          <img src="https://fiftherasports.com/images/logo-adidas.png" alt="Adidas" class="tall" loading="lazy">
+          <img src="https://fiftherasports.com/images/logo-matchroom.png" alt="Matchroom Boxing" loading="lazy">
+          <img src="https://fiftherasports.com/images/logo-everlast.png" alt="Everlast" loading="lazy">
+          <img src="https://fiftherasports.com/images/logo-bays.png" alt="The Bays Mesa" loading="lazy">
+        </div>
+      </div>
+      <div class="forbrands st">
+        <div><p class="small">For brands</p><h3 style="margin-top:10px">Put your brand next to athletes on the rise.</h3></div>
+        <p>We connect brands with athletes whose audience fits, and produce the campaigns, content and fight-night moments that make the partnership visible.</p>
+        <div class="actions"><a class="btn primary" href="#apply" data-pick="brand">Start a project</a><a class="btn" href="#sponsors">See sponsor deals</a></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 04 Roster -->
+  <section id="roster" class="tone-2 rise">
+    <div class="wrap">
+      <div class="head">
+        <div class="st"><p class="mark"><span>04</span>Roster</p><h2>The athletes we build.</h2></div>
+        <p class="lede st" style="--i:1">The fighters on the Fifth Era roster. Tap through to see their records, highlights and galleries.</p>
+      </div>
+
+      <article class="card">
+        <figure class="st"><img src="https://fiftherasports.com/images/dmo-hero.jpg" width="1100" height="1375" alt="DMO Watson at Fuentes Boxing Gym" loading="lazy"><figcaption>Fuentes Boxing Gym</figcaption></figure>
+        <div class="st" style="--i:1">
+          <h3 style="font-size:clamp(2.2rem,1.4rem + 2.6vw,3.8rem)">DMO Watson</h3>
+          <p class="tag">“Duffel Bag”, Future Face of Boxing</p>
+          <p class="desc">An undefeated prospect with knockout power and a personality built for the spotlight. DMO is the kind of fighter people tune in for before the bell and talk about after it.</p>
+          <dl class="tape">
+            <div><dt>Record</dt><dd><span data-n="13">13</span>–<span data-n="0">0</span></dd></div>
+            <div><dt>Knockouts</dt><dd data-n="10">10</dd></div>
+            <div><dt>KO rate</dt><dd><span data-n="77">77</span>%</dd></div>
+            <div><dt>Gym</dt><dd class="word">Fuentes Boxing</dd></div>
+          </dl>
+          <p class="asof">Record as of October 2026.</p>
+          <div class="actions"><a class="btn primary" href="dmo/">See DMO's page</a></div>
+        </div>
+      </article>
+
+      <article class="card">
+        <figure class="st"><img src="https://fiftherasports.com/images/jordan-hero-2.jpg" width="1100" height="1375" alt="Jordan Martinez" loading="lazy"><figcaption>Matchroom Boxing, on DAZN</figcaption></figure>
+        <div class="st" style="--i:1">
+          <h3 style="font-size:clamp(2.2rem,1.4rem + 2.6vw,3.8rem)">Jordan Martinez</h3>
+          <p class="tag">“El Moreno”, Matchroom Boxing</p>
+          <p class="desc">Signed by Eddie Hearn to Matchroom Boxing, Jordan fights on DAZN. He's a contender built for big nights, with the power to end fights and the camp discipline to get there.</p>
+          <dl class="tape">
+            <div><dt>Record</dt><dd><span data-n="18">18</span>–<span data-n="1">1</span></dd></div>
+            <div><dt>Knockouts</dt><dd data-n="16">16</dd></div>
+            <div><dt>KO rate</dt><dd><span data-n="89">89</span>%</dd></div>
+            <div><dt>Promoter</dt><dd class="word">Matchroom</dd></div>
+          </dl>
+          <p class="asof">Record as of November 2026.</p>
+          <div class="actions"><a class="btn primary" href="jordan/">See Jordan's page</a></div>
+        </div>
+      </article>
+    </div>
+  </section>
+
+  <!-- 05 Sponsors -->
+  <section id="sponsors" class="rise">
+    <div class="wrap">
+      <div class="head">
+        <div class="st"><p class="mark"><span>05</span>Sponsorships</p><h2>Deals we've landed.</h2></div>
+        <p class="lede st" style="--i:1">We build athletes into brands that companies want to stand behind, then we go get the deal. Here are partnerships Fifth Era has secured for our fighters.</p>
+      </div>
+      <article class="deal">
+        <figure class="st"><img src="https://fiftherasports.com/images/sponsor-bays.jpg" width="1120" height="1400" alt="DMO Watson at The Bays Mesa, wearing a Bays cap with his gloves around his neck" loading="lazy"></figure>
+        <div class="st" style="--i:1">
+          <small>Sponsorship, local business</small>
+          <h3>DMO Watson × The Bays Mesa</h3>
+          <p>Fifth Era connected DMO with The Bays Mesa, a car supplies warehouse in Mesa, Arizona. Their logo went on DMO's trunks and rode into the ring with him on fight night.</p>
+          <dl><div><dt>Athlete</dt><dd>DMO Watson</dd></div><div><dt>Sponsor</dt><dd>The Bays Mesa</dd></div><div><dt>Placement</dt><dd>Fight-night trunks</dd></div></dl>
+        </div>
+      </article>
+      <article class="deal">
+        <figure class="st"><img src="https://fiftherasports.com/images/sponsor-everlast.jpg" alt="Jordan Martinez in Everlast gloves and apparel at the gym" loading="lazy"></figure>
+        <div class="st" style="--i:1">
+          <small>Sponsorship, equipment brand</small>
+          <h3>Jordan “El Moreno” Martinez × Everlast</h3>
+          <p>Fifth Era secured Everlast as an equipment sponsor for Jordan. Jordan is signed with Matchroom Boxing and fights on DAZN, and he wore Everlast gloves for his co-main event at Desert Diamond Arena in Glendale.</p>
+          <dl><div><dt>Athlete</dt><dd>Jordan Martinez</dd></div><div><dt>Sponsor</dt><dd>Everlast</dd></div><div><dt>Placement</dt><dd>Gloves and apparel</dd></div></dl>
+        </div>
+      </article>
+      <div class="ring st">
+        <div><p class="small">For brands</p><h3 style="margin-top:8px">Want your name in the ring?</h3><p>We match brands with athletes whose audience fits, then build the content and placement around it.</p></div>
+        <a class="btn primary" href="#apply" data-pick="brand">Talk sponsorships</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- 06 Apply and contact -->
+  <section id="apply" class="tone-2 rise">
+    <div class="wrap apply">
+      <div class="st" id="contact">
+        <p class="mark"><span>06</span>Get started</p>
+        <h2>Apply to work with Fifth Era.</h2>
+        <p class="lede" style="margin-top:22px">Tell us about your career and goals. We read every application and reply to the ones that fit within a few days.</p>
+        <div class="contact-card">
+          <h3>Let's build something.</h3>
+          <p>Director Xavier Malak, Fifth Era Sports Group</p>
+          <a class="mail" href="mailto:xavier@fiftherasports.com">xavier@fiftherasports.com</a>
+        </div>
+      </div>
+
+      <form class="st" style="--i:1" novalidate aria-describedby="formnote">
+        <input class="hp" type="text" name="company_website" tabindex="-1" autocomplete="off" aria-hidden="true">
+        <fieldset class="field full">
+          <legend>I'm looking for <span class="req">(required)</span></legend>
+          <div class="chips">
+            <label><input type="radio" name="type" value="partnership" checked> Ongoing partnership</label>
+            <label><input type="radio" name="type" value="athlete"> One-time production, athlete</label>
+            <label><input type="radio" name="type" value="brand"> One-time production, brand</label>
+          </div>
+        </fieldset>
+        <div class="field"><label for="f-name">Full name <span class="req">(required)</span></label><input id="f-name" name="name" autocomplete="name" required></div>
+        <div class="field"><label for="f-email">Email <span class="req">(required)</span></label><input id="f-email" name="email" type="email" autocomplete="email" required></div>
+        <div class="field"><label for="f-phone">Phone</label><input id="f-phone" name="phone" type="tel" autocomplete="tel"></div>
+        <div class="field"><label for="f-ig">Instagram handle <span class="req">(required)</span></label><input id="f-ig" name="instagram" placeholder="@yourhandle" required></div>
+        <div class="field"><label for="f-sport">Sport <span class="req">(required)</span></label><input id="f-sport" name="sport" placeholder="Boxing, football, basketball…" required></div>
+        <div class="field"><label for="f-level">Level <span class="req">(required)</span></label><select id="f-level" name="level" required><option value="">Choose one</option><option>Professional</option><option>College (D1)</option><option>College (D2 / D3 / NAIA / JUCO)</option><option>Other</option></select></div>
+        <div class="field"><label for="f-team">Team, school or promoter</label><input id="f-team" name="team"></div>
+        <div class="field"><label for="f-follow">Total social following</label><select id="f-follow" name="following"><option value="">Choose one</option><option>Under 5K</option><option>5K–25K</option><option>25K–100K</option><option>100K–500K</option><option>500K+</option></select></div>
+        <fieldset class="field full">
+          <legend>What do you need?</legend>
+          <div class="chips">
+            <label><input type="checkbox" name="need" value="content"> Photo and video content</label>
+            <label><input type="checkbox" name="need" value="social"> Social media management</label>
+            <label><input type="checkbox" name="need" value="brand"> Brand strategy</label>
+            <label><input type="checkbox" name="need" value="sponsors"> Sponsorships and NIL deals</label>
+          </div>
+        </fieldset>
+        <fieldset class="field">
+          <legend>Current sponsorships or NIL deals?</legend>
+          <div class="chips"><label><input type="radio" name="deals" value="yes"> Yes</label><label><input type="radio" name="deals" value="no"> No</label></div>
+        </fieldset>
+        <div class="field"><label for="f-budget">Monthly budget for brand and media <span class="req">(required)</span></label><select id="f-budget" name="budget" required><option value="">Choose one</option><option>Under $500</option><option>$500–$1,500</option><option>$1,500–$3,000</option><option>$3,000+</option><option>Not sure yet</option></select></div>
+        <div class="field full"><label for="f-year">Where do you want your brand to be in a year? <span class="req">(required)</span></label><textarea id="f-year" name="goal" required></textarea></div>
+        <div class="field full"><label for="f-heard">How did you hear about Fifth Era?</label><input id="f-heard" name="heard"></div>
+        <div class="form-foot">
+          <button class="btn primary" type="submit">Submit application</button>
+          <p class="note" id="formnote">Prefer email? Reach Xavier at <a class="tlink" href="mailto:xavier@fiftherasports.com">xavier@fiftherasports.com</a>.</p>
+        </div>
+        <p class="sent" role="status">Preview: this form does not send. On the live site it goes to Fifth Era.</p>
+      </form>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <div><img src="https://fiftherasports.com/images/wordmark.png" width="600" height="106" alt="Fifth Era"></div>
+    <p>For the Dreamers</p>
+    <p>© 2026 Fifth Era Sports Group<br><span>Privacy policy and terms: to add</span></p>
+  </div>
+</footer>
+
+<div class="dock" id="dock">
+  <a class="btn" href="mailto:xavier@fiftherasports.com">Email</a>
+  <a class="btn primary" href="#apply">Apply</a>
+</div>
+
+<script>
+(()=>{
+  scrollTo(0,0);
+  const top=document.querySelector('.top'),dock=document.getElementById('dock');
+  const onScroll=()=>{top.classList.toggle('scrolled',scrollY>20);
+    const a=document.getElementById('apply').getBoundingClientRect();
+    dock.classList.toggle('away',scrollY<innerHeight*.5||a.top<innerHeight*.6);};
+  addEventListener('scroll',onScroll,{passive:true});onScroll();
+
+  // menu sheet
+  const sheet=document.getElementById('sheet'),mb=document.querySelector('.menu-btn');
+  const close=()=>{sheet.classList.remove('open');mb.setAttribute('aria-expanded','false');document.body.style.overflow='';};
+  mb.addEventListener('click',()=>{sheet.classList.add('open');mb.setAttribute('aria-expanded','true');document.body.style.overflow='hidden';sheet.querySelector('a').focus();});
+  sheet.querySelector('.close').addEventListener('click',close);
+  sheet.querySelectorAll('a').forEach(a=>a.addEventListener('click',close));
+  addEventListener('keydown',e=>{if(e.key==='Escape')close();});
+
+  // current section in the bar
+  const links=[...document.querySelectorAll('.top nav a')];
+  const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){links.forEach(l=>l.setAttribute('aria-current',l.getAttribute('href')==='#'+e.target.id))}}),{rootMargin:'-45% 0px -50% 0px'});
+  ['about','work','clients','roster','sponsors','apply'].forEach(id=>io.observe(document.getElementById(id)));
+
+  // buttons that preselect the form
+  document.querySelectorAll('[data-pick]').forEach(b=>b.addEventListener('click',()=>{const r=document.querySelector('input[name=type][value='+b.dataset.pick+']');if(r)r.checked=true;}));
+
+  // form does not send in the preview
+  const f=document.querySelector('form');
+  f.addEventListener('submit',e=>{e.preventDefault();f.querySelector('.sent').classList.add('on');});
+
+  const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
+  // reveal on scroll
+  const rs=[...document.querySelectorAll('.rise')];
+  if(reduce){rs.forEach(r=>r.classList.add('shown'));}
+  else{const ro=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('shown');ro.unobserve(e.target);}}),{rootMargin:'0px 0px -12% 0px'});rs.forEach(r=>ro.observe(r));}
+  document.documentElement.classList.remove('prerise');
+
+  // signature: the tale of the tape counts up once, when the card is well in view
+  const count=el=>{const n=+el.dataset.n;if(reduce||n===0){el.textContent=n;return;}const t0=performance.now(),d=1400;
+    const step=t=>{const p=Math.min(1,(t-t0)/d),v=Math.round(n*(1-Math.pow(1-p,3)));el.textContent=v;if(p<1)requestAnimationFrame(step);};el.textContent=0;requestAnimationFrame(step);};
+  const tapes=document.querySelectorAll('.tape');
+  const to=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.querySelectorAll('[data-n]').forEach(count);to.unobserve(e.target);}}),{rootMargin:'0px 0px -30% 0px'});
+  tapes.forEach(t=>to.observe(t));
+})();
+</script>
+</body>
+</html>
