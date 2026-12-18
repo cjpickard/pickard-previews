@@ -152,7 +152,8 @@ section{padding-block:clamp(72px,9vw,120px)}
 .coast li{position:relative;display:flex;align-items:center;gap:14px;height:40px;padding-left:calc(var(--base) + var(--x,0) * var(--k));font-family:var(--serif);font-variation-settings:"SOFT" 100;font-size:1.15rem;font-weight:400;white-space:nowrap}
 .coast li::before{content:"";flex:none;width:12px;height:12px;margin-left:-6px;border-radius:50%;background:var(--lime);box-shadow:0 0 0 3px var(--sand),0 0 0 4px rgb(44 48 24 / .25)}
 .coast li span{font-family:var(--sans);font-size:.75rem;font-weight:700;letter-spacing:.04em;color:var(--ink-2);padding:2px 7px;border-radius:999px;box-shadow:inset 0 0 0 1px var(--rule-strong)}
-.inland{margin-top:22px;padding-left:calc(var(--base) + 34 * var(--k));color:var(--ink-2);max-width:34ch}
+.inland{margin-top:26px;padding-left:calc(var(--base) + 52 * var(--k) + 56px);color:var(--ink-2);max-width:calc(34ch + var(--base) + 52 * var(--k) + 56px)}
+.where .ocean{margin-top:clamp(160px,22vw,300px);font-family:var(--serif);font-style:italic;font-variation-settings:"SOFT" 100;font-size:1.5rem;color:rgb(252 251 244 / .5)}
 .prerise .where .sea{opacity:0}
 .prerise .where .surf{stroke-dasharray:var(--len);stroke-dashoffset:var(--len)}
 .prerise .where .coast li{opacity:0;transform:translateY(6px)}
@@ -234,7 +235,7 @@ footer .flogo{width:180px}
   .where h2{color:var(--ink)}
   .where .lede{color:var(--ink-2)}
   .coastmap{--k:1.6px;--base:40px}
-  .inland{padding-left:calc(var(--base) + 20 * var(--k))}
+  .where .ocean{display:none}
 }
 @media (max-width:640px){
   body{font-size:16px}
@@ -368,6 +369,7 @@ footer .flogo{width:180px}
       <div class="st">
         <h2>Oceanside to Coronado</h2>
         <p class="lede">Every beach on the coast road, plus parks and event spots in town.</p>
+        <p class="ocean" aria-hidden="true">Pacific Ocean</p>
       </div>
       <div class="coastmap">
         <ul class="coast">
