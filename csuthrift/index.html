@@ -86,7 +86,7 @@ section{padding-block:clamp(64px,8vw,120px)}
 
 @media (min-width:1024px){
   body{padding-left:var(--rail)}
-  .banner{margin-left:calc(-1 * var(--rail))}
+  .banner{z-index:1}
   .top{position:fixed;inset:0 auto 0 0;width:var(--rail);height:auto;flex-direction:column;align-items:stretch;gap:0;padding:28px 24px 24px;border-bottom:0;border-right:1px solid var(--rule);background:var(--paper-2);-webkit-backdrop-filter:none;backdrop-filter:none}
   .mark{flex-direction:column;align-items:flex-start;gap:12px}
   .mark span{font-size:2.4rem}
@@ -111,7 +111,7 @@ section{padding-block:clamp(64px,8vw,120px)}
 .plate-img{position:relative;overflow:hidden;border-radius:var(--radius);aspect-ratio:3/4;background:var(--paper-2);box-shadow:0 0 0 1px var(--rule)}
 .plate-img img{width:100%;height:100%;object-fit:cover}
 /* the trade's own tool: a pit-to-pit measuring line across the chest */
-.measure{position:absolute;left:27%;width:46%;top:42%;height:0;color:var(--paper-3)}
+.measure{position:absolute;left:18.5%;width:63%;top:50%;height:0;color:var(--paper-3)}
 .measure i{position:absolute;inset:0;border-top:1.5px solid currentColor;transform-origin:left center}
 .measure::before,.measure::after{content:"";position:absolute;top:-7px;height:14px;border-left:1.5px solid currentColor}
 .measure::before{left:0}.measure::after{right:0}
@@ -227,7 +227,6 @@ html.prerise main>section:not(.hero),html.prerise footer{opacity:0}
   .hero-copy{gap:14px}
   .plate{max-width:none}
   .plate-img{aspect-ratio:4/5}
-  .measure{top:41.5%}
   .cols{display:none}
   .entry{grid-template-columns:76px minmax(0,1fr) auto;grid-template-areas:"thumb what price" "thumb meta meta";gap:4px 14px;align-items:start;padding:14px 0}
   .entry .thumb{display:block;grid-area:thumb;width:76px;aspect-ratio:3/4;object-fit:cover;border-radius:2px;box-shadow:0 0 0 1px var(--rule)}
