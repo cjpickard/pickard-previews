@@ -260,6 +260,7 @@ html.prerise main>section:not(.hero),html.prerise footer{opacity:0}
   .dock .btn.primary{background:var(--ink);color:var(--paper)}
 }
 @media(max-width:560px){
+  footer .cols p:nth-child(2){grid-column:1/-1;grid-row:auto;order:-1}
   body{font-size:18px}
   .card .draw{grid-template-columns:minmax(0,1fr)}
   .card svg{max-width:240px;margin-inline:auto}
