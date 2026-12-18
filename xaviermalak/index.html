@@ -182,6 +182,7 @@ html.prerise .rv.shown{opacity:1;translate:0 0}
   .table .foot{grid-template-columns:minmax(0,1fr);gap:16px;padding-bottom:18px}
   .now{order:-1;justify-self:start;text-align:left;max-width:none}
   .now .n{white-space:nowrap}
+  footer .wm{font-size:16vw}
   .now .t{margin-top:4px;font-size:1.15rem;min-height:2.3em;text-wrap:balance}
   .hint{display:none}
   .table h1{font-size:clamp(2.8rem,13vw,4rem)}
@@ -348,7 +349,7 @@ const pts=cards.map((c,i)=>{const y=1-(i+.5)/N*2,r=Math.sqrt(1-y*y),th=i*2.39996
 var dragging=false;
 let ay=.6,ax=-.22,vy=0,vx=0,auto=still?0:.0022,hover=null,front=-1,W=0,Hh=0,Rx=0,Ry=0,visible=true;
 const F=4;
-const measure=()=>{W=cloud.clientWidth;Hh=cloud.clientHeight;const cw=cards[0].offsetWidth;Rx=Math.min(W*(W<600?.41:.37),Hh*1.05);Ry=Math.max(60,Math.min(Hh*.5-cw*.85,Rx*.9))};
+const measure=()=>{W=cloud.clientWidth;Hh=cloud.clientHeight;const cw=cards[0].offsetWidth;Rx=Math.min(W*(W<600?.35:.37),Hh*1.05);Ry=Math.max(60,Math.min(Hh*.5-cw*.85,Rx*.9))};
 const setNow=i=>{if(i===front)return;front=i;nowN.textContent=String(i+1).padStart(2,'0')+' / '+N;nowT.textContent=cards[i].dataset.t};
 const draw=()=>{
   const sy=Math.sin(ay),cy_=Math.cos(ay),sx=Math.sin(ax),cx_=Math.cos(ax);let best=-9,bi=0;
