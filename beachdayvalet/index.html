@@ -103,11 +103,16 @@ section{padding-block:clamp(64px,9vw,120px)}
 
 /* first screen: headline on paper, the set in an inset frame */
 .hero{padding-block:clamp(28px,4vw,52px) clamp(48px,6vw,88px)}
-.hero-copy{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,1fr);gap:20px clamp(24px,5vw,72px);align-items:end}
-.hero-copy .side{display:flex;flex-direction:column;gap:20px;padding-bottom:6px}
+.hero h1{font-size:min(4.5rem,4.9vw);white-space:nowrap;max-width:none}
+.photo{position:relative}
+.glass{position:absolute;left:clamp(16px,2.2vw,28px);bottom:clamp(16px,2.2vw,28px);max-width:410px;display:flex;flex-direction:column;gap:16px;padding:22px 24px 18px;border-radius:18px;
+  background:rgb(244 238 227 / .62);-webkit-backdrop-filter:blur(22px) saturate(160%);backdrop-filter:blur(22px) saturate(160%);
+  border:1px solid rgb(255 255 255 / .55);box-shadow:0 22px 44px -22px rgb(20 38 74 / .55),inset 0 1px 0 rgb(255 255 255 / .7)}
+.glass .lede{color:var(--ink);font-size:1.0625rem;line-height:1.5}
+.glass .actions{gap:4px 20px}
 .actions{display:flex;flex-wrap:wrap;align-items:center;gap:8px 22px}
 .frame{margin:clamp(22px,2.6vw,34px) 0 0;padding:12px;background:var(--paper-2);border-radius:14px}
-.frame img{width:100%;aspect-ratio:2/1;object-fit:cover;object-position:50% 72%;border-radius:6px}
+.frame img{width:100%;aspect-ratio:2.15/1;object-fit:cover;object-position:50% 72%;border-radius:6px}
 .frame figcaption{display:flex;justify-content:space-between;gap:16px;padding:12px 4px 0;color:var(--muted);font-size:.9375rem}
 
 /* the rate board */
@@ -167,10 +172,25 @@ summary::after{content:"+";font-family:var(--font-mono);color:var(--muted);trans
 details[open] summary::after{transform:rotate(45deg)}
 details p{padding-bottom:20px;color:var(--ink-2);max-width:58ch}
 
-/* footer: signed by the owners */
+/* word on the beach, and the owners, side by side */
+.word{display:grid;grid-template-columns:minmax(0,1.35fr) minmax(0,1fr);gap:28px clamp(28px,5vw,72px);padding-block:clamp(48px,6vw,80px);align-items:start}
+.word h2{font-size:clamp(1.75rem,1.3rem + 1.4vw,2.4rem)}
+.quotes{list-style:none;margin:22px 0 0;padding:0;border-top:2px solid var(--ink)}
+.quotes li{padding:14px 0 14px 18px;border-bottom:1px solid var(--rule);position:relative}
+.quotes li::before{content:"\201C";position:absolute;left:0;top:8px;font-size:1.6rem;line-height:1;color:var(--accent);font-weight:600}
+.quotes q{quotes:none;display:block;font-size:1.0625rem;color:var(--ink-2)}
+.quotes cite{display:block;margin-top:4px;font-style:normal;font-family:var(--font-mono);font-size:.8125rem;color:var(--muted)}
+.quotes .slot q{color:var(--muted)}
+.slot-note{margin-top:12px;font-size:.875rem;color:var(--muted)}
+.owners{display:grid;grid-template-columns:150px minmax(0,1fr);gap:20px;padding:14px;background:var(--paper-2);border-radius:14px;align-items:start}
+.owners img{width:150px;aspect-ratio:4/5;object-fit:cover;border-radius:8px}
+.owners h3{font-size:1.2rem;margin-top:4px}
+.owners p{margin-top:8px;font-size:.9688rem;color:var(--ink-2);line-height:1.5}
+.owners .favs{margin-top:12px;display:grid;gap:2px;font-family:var(--font-mono);font-size:.8125rem;color:var(--muted)}
+
+/* footer */
 footer{background:var(--navy);color:var(--on-navy);padding-block:clamp(56px,8vw,96px) 48px}
 .sign{font-size:clamp(2rem,1.3rem + 2.6vw,3.6rem);font-weight:500;letter-spacing:-.025em;line-height:1.05;max-width:20ch}
-.sign-line{margin-top:16px;color:var(--on-navy-soft);font-size:1.125rem;max-width:44ch}
 .contacts{display:flex;flex-wrap:wrap;gap:12px 36px;margin-top:40px;padding-top:24px;border-top:1px solid rgb(244 238 227 / .2)}
 .contacts a{text-decoration:none;font-weight:500}
 .contacts a:hover{text-decoration:underline}
@@ -184,8 +204,8 @@ footer{background:var(--navy);color:var(--on-navy);padding-block:clamp(56px,8vw,
 html.prerise main>section:not(.hero) .st,html.prerise footer .st{opacity:0;translate:0 18px}
 html.prerise main>section.shown:not(.hero) .st,html.prerise footer.shown .st{opacity:1;translate:0 0}
 @media(prefers-reduced-motion:no-preference){
-  .hero h1,.hero .side>*{animation:lift .9s var(--ease) both}
-  .hero .side>:nth-child(2){animation-delay:.12s}
+  .hero h1{animation:lift .9s var(--ease) both}
+  .glass{animation:lift 1s var(--ease) .35s both}
   .frame img{animation:settle 2.4s var(--ease) both}
 }
 @keyframes settle{from{opacity:.4;filter:saturate(.6)}to{opacity:1;filter:none}}
@@ -208,10 +228,14 @@ html.prerise main>section.shown:not(.hero) .st,html.prerise footer.shown .st{opa
   .strip{gap:16px;font-size:.75rem;justify-content:space-between}
   .strip .wide{display:none}
   .logo img{height:40px}
-  .hero-copy{grid-template-columns:minmax(0,1fr)}
-  .hero-copy .side{padding-bottom:0}
+  .hero h1{white-space:normal;font-size:clamp(2.3rem,9.6vw,2.9rem);max-width:12ch}
+  .glass{left:8px;right:8px;bottom:8px;max-width:none;padding:16px 16px 12px;gap:12px;border-radius:14px}
+  .glass .lede{font-size:1rem}
+  .word{grid-template-columns:minmax(0,1fr)}
+  .owners{grid-template-columns:112px minmax(0,1fr);gap:14px;padding:12px}
+  .owners img{width:112px}
   .frame{padding:8px;border-radius:12px;margin-inline:calc(-1 * var(--gutter) + 8px)}
-  .frame img{aspect-ratio:4/3;object-position:46% 60%}
+  .frame img{aspect-ratio:4/5;object-position:46% 30%}
   .frame figcaption{flex-direction:column;gap:2px;font-size:.875rem}
   .board li{grid-template-columns:96px minmax(0,1fr);grid-template-areas:"img name" "img price" "items items";gap:6px 16px;padding:16px 0}
   .board img{width:96px}
@@ -249,6 +273,7 @@ html.prerise main>section.shown:not(.hero) .st,html.prerise footer.shown .st{opa
       <a href="#day" data-s="day">The day</a>
       <a href="#where" data-s="where">Where</a>
       <a href="#events" data-s="events">Events</a>
+      <a href="#about" data-s="about">About</a>
       <a href="#questions" data-s="questions">Questions</a>
     </nav>
     <a class="tag" href="https://beachdayvalet.com/pages/rentals">Reserve a set</a>
@@ -259,24 +284,25 @@ html.prerise main>section.shown:not(.hero) .st,html.prerise footer.shown .st{opa
     <a href="#day" data-s="day">The day</a>
     <a href="#where" data-s="where">Where</a>
     <a href="#events" data-s="events">Events</a>
+    <a href="#about" data-s="about">About</a>
     <a href="#questions" data-s="questions">Questions</a>
   </nav>
 </header>
 
 <main>
   <section class="hero wrap">
-    <div class="hero-copy">
-      <h1>Beach gear, set up before you arrive</h1>
-      <div class="side">
-        <p class="lede">Chairs, umbrellas, canopies and games, delivered to your beach from Oceanside to Coronado, then packed up when you're done.</p>
-        <div class="actions">
-          <a class="tag" href="https://beachdayvalet.com/pages/rentals">Reserve a set</a>
-          <a class="textlink" href="sms:+17605197005">Text us for same-day</a>
+    <h1>Beach gear, set up before you arrive</h1>
+    <figure class="frame">
+      <div class="photo">
+      <img src="https://cdn.shopify.com/s/files/1/0684/2702/2486/files/ultimate-beach-set.webp?v=1752042775&amp;width=1600" srcset="https://cdn.shopify.com/s/files/1/0684/2702/2486/files/ultimate-beach-set.webp?v=1752042775&amp;width=900 900w, https://cdn.shopify.com/s/files/1/0684/2702/2486/files/ultimate-beach-set.webp?v=1752042775&amp;width=1600 1600w, https://cdn.shopify.com/s/files/1/0684/2702/2486/files/ultimate-beach-set.webp?v=1752042775&amp;width=2400 2400w" sizes="(max-width:760px) 100vw, min(1216px, 95vw)" width="2500" height="1667" alt="A navy canopy on the sand with ten blue Tommy Bahama beach chairs, four Morey boogie boards, an Igloo cooler, stacked towels, two cornhole boards and a Spikeball set" fetchpriority="high">
+        <div class="glass">
+          <p class="lede">Chairs, umbrellas, canopies and games, delivered to your beach from Oceanside to Coronado, then packed up when you're done.</p>
+          <div class="actions">
+            <a class="tag" href="https://beachdayvalet.com/pages/rentals">Reserve a set</a>
+            <a class="textlink" href="sms:+17605197005">Text us for same-day</a>
+          </div>
         </div>
       </div>
-    </div>
-    <figure class="frame">
-      <img src="https://cdn.shopify.com/s/files/1/0684/2702/2486/files/ultimate-beach-set.webp?v=1752042775&amp;width=1600" srcset="https://cdn.shopify.com/s/files/1/0684/2702/2486/files/ultimate-beach-set.webp?v=1752042775&amp;width=900 900w, https://cdn.shopify.com/s/files/1/0684/2702/2486/files/ultimate-beach-set.webp?v=1752042775&amp;width=1600 1600w, https://cdn.shopify.com/s/files/1/0684/2702/2486/files/ultimate-beach-set.webp?v=1752042775&amp;width=2400 2400w" sizes="(max-width:760px) 100vw, min(1216px, 95vw)" width="2500" height="1667" alt="A navy canopy on the sand with ten blue Tommy Bahama beach chairs, four Morey boogie boards, an Igloo cooler, stacked towels, two cornhole boards and a Spikeball set" fetchpriority="high">
       <figcaption><span>The Ultimate Beach set, ready for ten.</span><span class="mono">$431 a day</span></figcaption>
     </figure>
   </section>
@@ -357,6 +383,26 @@ html.prerise main>section.shown:not(.hero) .st,html.prerise footer.shown .st{opa
     </div>
   </section>
 
+  <section id="about" class="wrap word">
+    <div class="st" style="--i:0">
+      <h2>Word on the beach</h2>
+      <ul class="quotes">
+        <li class="slot"><q>A favorite Google review goes here, word for word.</q><cite>Reviewer's name · Google</cite></li>
+        <li class="slot"><q>A second review, ideally about a birthday or a big group.</q><cite>Reviewer's name · Google</cite></li>
+        <li class="slot"><q>A third, ideally about same-day delivery or the setup.</q><cite>Reviewer's name · Google</cite></li>
+      </ul>
+      <p class="slot-note">Preview note: three real reviews from your Google page go here.</p>
+    </div>
+    <div class="owners st" style="--i:1">
+      <img src="img/owners-420.webp" width="420" height="525" alt="Caden and Jenna Vanderbyl smiling together on the sand, with waves behind them" loading="lazy">
+      <div>
+        <h3>We're Caden and Jenna</h3>
+        <p>We both grew up on San Diego's beaches. We started Beach Day Valet so your day is easy from the moment you pull in: we do the heavy lifting, you make the memories.</p>
+        <p class="favs"><span>Jenna's favorite: Windansea</span><span>Caden's favorite: Solana Beach</span></p>
+      </div>
+    </div>
+  </section>
+
   <section id="questions" class="wrap qa">
     <h2 class="st" style="--i:0">Before you book</h2>
     <div class="st" style="--i:1">
@@ -370,8 +416,7 @@ html.prerise main>section.shown:not(.hero) .st,html.prerise footer.shown .st{opa
 
 <footer>
   <div class="wrap">
-    <p class="sign st" style="--i:0">Caden and Jenna Vanderbyl</p>
-    <p class="sign-line st" style="--i:1">San Diego natives, running a local family business. See you on the sand.</p>
+    <p class="sign st" style="--i:0">See you on the sand.</p>
     <div class="contacts st" style="--i:2">
       <a href="tel:+17605197005">(760) 519-7005</a>
       <a href="mailto:hello@beachdayvalet.com">hello@beachdayvalet.com</a>
