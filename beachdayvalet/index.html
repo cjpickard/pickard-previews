@@ -132,8 +132,11 @@ section{padding-block:clamp(72px,9vw,120px)}
 
 /* where */
 .where .in{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:clamp(32px,6vw,88px);align-items:start}
-.coast{font-family:var(--serif);font-variation-settings:"SOFT" 100;font-size:clamp(1.35rem,1.1rem + .9vw,1.85rem);line-height:1.45;font-weight:400;color:var(--ink)}
-.coast + p{margin-top:18px;color:var(--ink-2)}
+.where .lede{margin-top:20px;color:var(--ink-2);max-width:32ch}
+.coast{list-style:none;margin:0;padding:0;columns:2;column-gap:clamp(24px,4vw,56px);border-top:2px solid var(--ink)}
+.coast li{break-inside:avoid;display:flex;justify-content:space-between;align-items:baseline;gap:12px;padding:12px 0;border-bottom:1px solid var(--rule);font-family:var(--serif);font-variation-settings:"SOFT" 100;font-size:1.15rem;font-weight:400}
+.coast li span{font-family:var(--sans);font-size:.8rem;font-weight:600;color:var(--muted)}
+.inland{margin-top:20px;color:var(--ink-2)}
 
 /* events */
 .events{padding-top:0}
@@ -331,10 +334,18 @@ footer .flogo{width:180px}
 
   <section id="where" class="where">
     <div class="wrap in">
-      <h2 class="st">Oceanside to Coronado</h2>
+      <div class="st">
+        <h2>Oceanside to Coronado</h2>
+        <p class="lede">Every beach on the coast road, plus parks and event spots in town.</p>
+      </div>
       <div class="st" style="--i:1">
-        <p class="coast">San Clemente, Oceanside, Carlsbad, Encinitas, Cardiff, Solana Beach, Del Mar, Torrey Pines, La Jolla, Pacific Beach, Mission Beach, Mission Bay, Ocean Beach, Point Loma and Coronado.</p>
-        <p>Also parks and event spots in Downtown, Old Town, Hillcrest and North Park.</p>
+        <ul class="coast">
+          <li>San Clemente<span>N</span></li>
+          <li>Oceanside</li><li>Carlsbad</li><li>Encinitas</li><li>Cardiff</li><li>Solana Beach</li><li>Del Mar</li><li>Torrey Pines</li>
+          <li>La Jolla</li><li>Pacific Beach</li><li>Mission Beach</li><li>Mission Bay</li><li>Ocean Beach</li><li>Point Loma</li>
+          <li>Coronado<span>S</span></li>
+        </ul>
+        <p class="inland">Also Downtown, Old Town, Hillcrest and North Park.</p>
       </div>
     </div>
   </section>
