@@ -221,7 +221,12 @@ fieldset{border:0;margin:0;padding:0;min-width:0}
   .glass.slide{padding:22px 18px}
   .cover h1{font-size:clamp(2.3rem,11vw,3.4rem)}
   .beliefs ol{grid-template-columns:minmax(0,1fr)}
-  .founder{grid-template-columns:96px minmax(0,1fr);gap:16px}
+  .founder{grid-template-columns:96px minmax(0,1fr);gap:0 16px}
+  .founder>div{display:contents}
+  .founder figure{grid-row:1/3}
+  .founder h3,.founder .roles{grid-column:2;align-self:end}
+  .founder .roles{align-self:start;margin-bottom:0}
+  .founder p:not(.roles){grid-column:1/-1;margin-top:14px}
   .cols,.cols.three{grid-template-columns:minmax(0,1fr)}
   .cols>div{padding:16px 16px 18px}
   .card,.deal{grid-template-columns:minmax(0,1fr)}
