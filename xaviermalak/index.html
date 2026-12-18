@@ -87,7 +87,7 @@ a:hover .rl i,button:hover .rl i,a:focus-visible .rl i{translate:0 -1.3em}
 /* the first screen: his plates floating over the light table */
 .table{position:relative;margin-top:calc(-1 * var(--strip));min-height:calc(100svh - 26px);display:grid;grid-template-rows:minmax(0,1fr) auto;padding-top:var(--strip)}
 .cloud{position:relative;min-height:460px;touch-action:pan-y;user-select:none;-webkit-user-select:none}
-.cd{position:absolute;left:50%;top:50%;width:var(--cw);margin:calc(var(--cw) * -.625) 0 0 calc(var(--cw) * -.5);text-decoration:none;will-change:transform;--cw:clamp(92px,9.6vw,156px)}
+.cd{position:absolute;left:50%;top:50%;width:var(--cw);margin:calc(var(--cw) * -.625) 0 0 calc(var(--cw) * -.5);text-decoration:none;will-change:transform;--cw:clamp(84px,7.6vw,128px)}
 .cd img{width:100%;aspect-ratio:4/5;object-fit:cover;border-radius:var(--r);background:#e3e3e0;box-shadow:0 18px 34px -22px var(--drop);-webkit-user-drag:none;pointer-events:none;transition:box-shadow .3s}
 .cd:hover img,.cd:focus-visible img{box-shadow:0 26px 44px -20px rgb(20 20 19 / .4)}
 .live .cloud{cursor:grab}
@@ -177,7 +177,7 @@ html.prerise .rv.shown{opacity:1;translate:0 0}
   body{padding-bottom:calc(var(--bot) + 70px)}
   .table{min-height:calc(100svh - 26px - var(--bot) - 70px)}
   .cloud{min-height:360px}
-  .cd{--cw:clamp(70px,21vw,104px)}
+  .cd{--cw:clamp(64px,18vw,92px)}
   html:not(.live) .cloud{grid-template-columns:repeat(3,minmax(0,1fr))}
   .table .foot{grid-template-columns:minmax(0,1fr);gap:16px;padding-bottom:18px}
   .now{order:-1;justify-self:start;text-align:left;display:flex;gap:12px;align-items:baseline;max-width:none}
@@ -346,8 +346,8 @@ const cloud=D.getElementById('cloud'),cards=[...cloud.querySelectorAll('.cd')],N
 const pts=cards.map((c,i)=>{const y=1-(i+.5)/N*2,r=Math.sqrt(1-y*y),th=i*2.399963;return[Math.cos(th)*r,y,Math.sin(th)*r]});
 var dragging=false;
 let ay=.6,ax=-.22,vy=0,vx=0,auto=still?0:.0022,hover=null,front=-1,W=0,Hh=0,Rx=0,Ry=0,visible=true;
-const F=3.2;
-const measure=()=>{W=cloud.clientWidth;Hh=cloud.clientHeight;const cw=cards[0].offsetWidth;Rx=Math.min(W*.34,Hh*.62);Ry=Math.max(60,Math.min(Hh*.5-cw*.9,Rx*.78))};
+const F=4;
+const measure=()=>{W=cloud.clientWidth;Hh=cloud.clientHeight;const cw=cards[0].offsetWidth;Rx=Math.min(W*.37,Hh*1.05);Ry=Math.max(60,Math.min(Hh*.5-cw*.85,Rx*.9))};
 const setNow=i=>{if(i===front)return;front=i;nowN.textContent=String(i+1).padStart(2,'0')+' / '+N;nowT.textContent=cards[i].dataset.t};
 const draw=()=>{
   const sy=Math.sin(ay),cy_=Math.cos(ay),sx=Math.sin(ax),cx_=Math.cos(ax);let best=-9,bi=0;
@@ -356,7 +356,7 @@ const draw=()=>{
     const s=F/(F-z2),k=cards[i]===hover?1.08:1;
     cards[i].style.transform=`translate3d(${(x1*Rx*s).toFixed(1)}px,${(y2*Ry*s).toFixed(1)}px,0) scale(${(s*k).toFixed(3)})`;
     cards[i].style.zIndex=cards[i]===hover?199:Math.round((z2+1)*90);
-    cards[i].style.opacity=(.55+.45*(z2+1)/2).toFixed(2);
+    cards[i].style.filter=z2<-.2?`brightness(${(1+z2*.12).toFixed(3)}) saturate(${(1+z2*.25).toFixed(3)})`:'';
     if(z2>best){best=z2;bi=i}
   }
   if(!hover)setNow(bi);
