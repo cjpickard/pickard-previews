@@ -155,14 +155,17 @@ section{padding-block:clamp(64px,8vw,120px)}
 .index-foot{display:flex;flex-wrap:wrap;gap:12px 24px;align-items:center;margin-top:28px}
 
 /* ---------- racks ---------- */
-.racks{background:var(--paper-2)}
-.rack-list{list-style:none;margin:36px 0 0;padding:0;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));border-top:1px solid var(--rule-strong)}
-.rack-list li{border-bottom:1px solid var(--rule)}
-.rack-list li:not(:nth-child(3n)){border-right:1px solid var(--rule)}
+.racks{background:var(--blue);color:var(--on-blue)}
+.racks :focus-visible{outline-color:var(--stitch)}
+.rack-list{list-style:none;margin:36px 0 0;padding:0;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));border-top:1px solid rgb(255 255 255 / .4)}
+.rack-list li{border-bottom:1px solid var(--on-blue-rule)}
+.rack-list li:not(:nth-child(3n)){border-right:1px solid var(--on-blue-rule)}
 .rack-list a{display:flex;flex-direction:column;justify-content:space-between;gap:28px;min-height:150px;padding:20px clamp(14px,2vw,24px);text-decoration:none;transition:background-color .25s var(--ease)}
-.rack-list a:hover{background:var(--paper-3)}
+.rack-list a:hover{background:var(--blue-deep)}
+.rack-list a:hover strong{color:var(--stitch)}
 .rack-list strong{font:800 clamp(2.2rem,1.6rem + 2vw,3.4rem)/.9 var(--font-display)}
-.rack-list small{font-size:.75rem;color:var(--muted)}
+.rack-list strong{transition:color .2s}
+.rack-list small{font-size:.75rem;color:var(--on-blue-2)}
 
 /* ---------- how buying works ---------- */
 .terms{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.4fr);gap:clamp(28px,5vw,80px);align-items:start}
@@ -248,7 +251,7 @@ html.prerise main>section:not(.hero),html.prerise footer{opacity:0}
   .entry.on{background:none}
   .rack-list{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}
   .rack-list li:not(:nth-child(3n)){border-right:0}
-  .rack-list li:nth-child(odd){border-right:1px solid var(--rule)}
+  .rack-list li:nth-child(odd){border-right:1px solid var(--on-blue-rule)}
   .rack-list a{min-height:118px;gap:18px;padding:16px 14px}
   .terms{grid-template-columns:minmax(0,1fr)}
   .visit{grid-template-columns:minmax(0,1fr)}
