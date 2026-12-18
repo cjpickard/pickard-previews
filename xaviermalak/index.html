@@ -199,7 +199,7 @@ html.prerise main>section:not(.cover),html.prerise footer{opacity:0}
   .head p{text-align:left}
   .index{grid-template-columns:minmax(0,1fr)}
   .pv{display:none}
-  .chap li a{grid-template-columns:2em minmax(0,1fr) 48px;align-items:center;padding:10px 0}
+  .chap li a{grid-template-columns:2em minmax(0,1fr) 48px;align-items:center;padding:10px 0;min-height:81px}
   .chap li a .go{display:none}
   .chap li a .th{display:block;width:48px;height:60px;object-fit:cover;background:var(--band-2)}
   .covers{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;margin-inline:calc(-1 * var(--gutter));padding-inline:var(--gutter);scroll-padding-inline:var(--gutter);scrollbar-width:none}
@@ -399,7 +399,7 @@ const rows=[...document.querySelectorAll('#list a')],covers={};
 for(const p of plates)covers[p.dataset.cap]=p.getAttribute('src');
 const pvImgs=[...document.querySelectorAll('#pv img')],pvT=document.getElementById('pvT'),pvC=document.getElementById('pvC');
 let front=0,activeRow=null;
-for(const r of rows){const src=r.dataset.img||covers[r.dataset.ch];r.dataset.src=src;const th=r.querySelector('.th');if(th)th.src=src}
+for(const r of rows){const src=r.dataset.img||covers[r.dataset.ch];r.dataset.src=src;const th=r.querySelector('.th');if(th){if(r.dataset.img)th.src=r.dataset.img;else th.remove()}}
 const activate=r=>{if(r===activeRow)return;activeRow&&activeRow.classList.remove('on');activeRow=r;r.classList.add('on');
   pvT.textContent=r.querySelector('.t').textContent;pvC.textContent=r.dataset.ch+', '+r.querySelector('.no').textContent;
   const back=pvImgs[1-front];if(back.getAttribute('src')!==r.dataset.src)back.src=r.dataset.src;
