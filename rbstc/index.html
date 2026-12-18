@@ -77,7 +77,7 @@ a[href^="tel:"]{white-space:nowrap}
 .nav a[aria-current="true"]{color:var(--ink);border-bottom-color:var(--accent)}
 .btn{display:inline-flex;align-items:center;justify-content:center;min-height:46px;padding:0 22px;border-radius:var(--r-pill);border:1.5px solid var(--rule-strong);background:var(--white);color:var(--ink);font:500 1rem/1 var(--font);text-decoration:none;cursor:pointer;transition:background-color .18s,border-color .18s,color .18s,translate .18s}
 .btn:hover{border-color:var(--accent);color:var(--accent)}
-.btn.primary{background:var(--accent);border-color:var(--accent);color:var(--accent-ink);box-shadow:0 1px 0 rgb(255 255 255 / .25) inset,0 6px 16px -8px var(--accent)}
+.btn.primary{background:var(--accent);border-color:var(--accent);color:var(--accent-ink);box-shadow:0 1px 0 rgb(255 255 255 / .22) inset,0 4px 12px -6px var(--shade)}
 .btn.primary:hover{background:var(--accent-2);border-color:var(--accent-2);color:var(--accent-ink)}
 .btn:active{translate:0 1px}
 .menu-btn{display:none}
@@ -85,8 +85,8 @@ a[href^="tel:"]{white-space:nowrap}
 
 /* first screen */
 .hero{padding-block:clamp(36px,5vw,64px) 0}
-.hero-copy{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr);gap:24px 56px;align-items:end}
-h1{font-size:clamp(2.5rem,1.4rem + 3.6vw,4.4rem);letter-spacing:-.02em;line-height:1.04;max-width:13ch}
+.hero-copy{display:grid;grid-template-columns:minmax(0,1.45fr) minmax(0,1fr);gap:24px 56px;align-items:end}
+h1{font-size:clamp(2.5rem,1.4rem + 3.2vw,4.1rem);letter-spacing:-.02em;line-height:1.04;max-width:19ch}
 .lede{font-size:1.1875rem;color:var(--ink-2);max-width:40ch}
 .actions{display:flex;flex-wrap:wrap;gap:12px;margin-top:22px}
 .hero-photo{margin:clamp(28px,3.5vw,44px) 0 0;border-radius:var(--r-photo);overflow:hidden;aspect-ratio:2.5/1;background:var(--sky)}
@@ -95,7 +95,7 @@ h1{font-size:clamp(2.5rem,1.4rem + 3.6vw,4.4rem);letter-spacing:-.02em;line-heig
 
 /* sections */
 section{padding-block:clamp(64px,8vw,104px)}
-.hero{padding-bottom:0}
+.hero{padding-bottom:clamp(56px,7vw,88px)}
 .band-sky{background:var(--sky)}
 .band-sand{background:var(--sand)}
 h2{font-size:clamp(1.9rem,1.3rem + 2vw,2.75rem);letter-spacing:-.015em}
@@ -122,7 +122,7 @@ h3{font-size:1.1875rem}
 .places img{width:100%;aspect-ratio:3/2;object-fit:cover;border-radius:14px;background:var(--sky)}
 .places h3{margin-top:14px;font-size:1.0625rem}
 .places p{margin-top:4px;font-size:.9375rem;color:var(--muted)}
-.classes{margin-top:48px;padding-top:28px;border-top:1px solid var(--rule);max-width:70ch;color:var(--ink-2)}
+.classes{margin-top:44px;max-width:70ch;color:var(--ink-2)}
 .classes b{font-weight:500;color:var(--ink)}
 
 /* rooms */
