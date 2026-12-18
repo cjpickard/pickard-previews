@@ -154,7 +154,7 @@ section{padding-block:clamp(72px,9vw,128px)}
 .f.flip{animation:flap .085s linear}
 @keyframes flap{0%{transform:scaleY(1)}50%{transform:scaleY(.08)}100%{transform:scaleY(1)}}
 .board-foot{display:flex;justify-content:space-between;align-items:center;gap:16px;margin-top:14px;padding-top:14px;border-top:1px solid var(--night-rule);font-size:.875rem;color:var(--on-night-muted)}
-.board-foot button{background:none;border:1px solid var(--night-rule);border-radius:var(--radius-s);color:var(--on-night-soft);font-size:.875rem;min-height:36px;padding:0 12px;cursor:pointer}
+.board-foot button{white-space:nowrap;flex:none;background:none;border:1px solid var(--night-rule);border-radius:var(--radius-s);color:var(--on-night-soft);font-size:.875rem;min-height:36px;padding:0 12px;cursor:pointer}
 .board-foot button:hover{border-color:var(--on-night-muted);color:var(--on-night)}
 
 /* clients, quiet, under the board */
@@ -301,9 +301,12 @@ html.prerise main>section:not(.hero),html.prerise footer{opacity:0}
   .board-head{gap:14px}
   .board .actions{margin-top:16px}
   .rows .c-cur,.rows th.h-cur{display:none}
-  .rows .c-go .w{display:none}
+  .rows .c-go{display:none}
+  .board{padding:24px 18px 16px}
+  .rows .c-time{padding-left:10px;text-align:right}
+  .rows th.c-time{text-align:right}
   .rows tr.extra{display:none}
-  .flaps{gap:2px;font-size:1rem}
+  .flaps{gap:2px;font-size:.9rem}
   .index{grid-template-columns:minmax(0,1fr)}
   .index a{grid-template-columns:3.4rem minmax(0,1fr) 16px;gap:4px 14px;padding:18px 0 20px}
   .figs{gap:14px}
@@ -326,8 +329,7 @@ html.prerise main>section:not(.hero),html.prerise footer{opacity:0}
   .dock .btn.primary{color:var(--accent-ink);border-color:var(--accent)}
 }
 @media(max-width:420px){
-  .flaps{gap:2px;font-size:.92rem}
-  .rows .c-time{padding-left:10px}
+  .flaps{gap:2px;font-size:.82rem}
   .figs{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}
   .figs div:last-child{grid-column:1/-1}
 }
