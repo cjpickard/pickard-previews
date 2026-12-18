@@ -228,14 +228,15 @@ html.prerise main>section:not(.hero),html.prerise footer{opacity:0}
   .plate{max-width:none}
   .plate-img{aspect-ratio:4/5}
   .cols{display:none}
-  .entry{grid-template-columns:76px minmax(0,1fr) auto;grid-template-areas:"thumb what price" "thumb meta meta";gap:4px 14px;align-items:start;padding:14px 0}
+  .entry{grid-template-columns:76px auto minmax(0,1fr) auto;grid-template-rows:auto 1fr;grid-template-areas:"thumb what what price" "thumb size pp pp";gap:6px 14px;align-items:start;padding:14px 0}
   .entry .thumb{display:block;grid-area:thumb;width:76px;aspect-ratio:3/4;object-fit:cover;border-radius:2px;box-shadow:0 0 0 1px var(--rule)}
   .entry .no{display:none}
-  .entry .what{grid-area:what}
+  .entry .what{grid-area:what;min-width:0}
   .entry .what strong{font-size:1.3rem}
   .entry .price{grid-area:price;text-align:right}
-  .entry .size{grid-area:meta;text-align:left!important;font-size:.75rem;color:var(--muted)}
-  .entry .pp{display:none}
+  .entry .size,.entry .pp{text-align:left!important;font-size:.75rem;color:var(--ink-2)}
+  .entry .size{grid-area:size}.entry .size::before{content:"Size ";color:var(--muted)}
+  .entry .pp{grid-area:pp}
   .entry.on{background:none}
   .rack-list{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}
   .rack-list li:not(:nth-child(3n)){border-right:0}
@@ -245,6 +246,7 @@ html.prerise main>section:not(.hero),html.prerise footer{opacity:0}
   .visit{grid-template-columns:minmax(0,1fr)}
   .sign{margin-top:44px}
 }
+@media(max-width:520px){.top .rail-tag{display:none}}
 </style>
 </head>
 <body>
