@@ -312,7 +312,7 @@ addEventListener('keydown',e=>{if(e.key==='Escape'&&sheet.classList.contains('op
 
 /* top bar settles once you leave the first screen; the dock hides while typing */
 const tbl=D.querySelector('.table');
-const onScroll=()=>{strip.classList.toggle('past',scrollY>tbl.offsetHeight-120)};
+const onScroll=()=>{strip.classList.toggle('past',scrollY>24)};
 addEventListener('scroll',onScroll,{passive:true});onScroll();
 D.addEventListener('focusin',e=>{if(e.target.matches('input,textarea,select'))dock.classList.add('away')});
 D.addEventListener('focusout',()=>dock.classList.remove('away'));
