@@ -166,7 +166,7 @@ footer{background:var(--sky);padding-block:clamp(64px,8vw,104px) 0}
 .rise.shown{opacity:1;translate:0 0}
 
 @media (max-width:980px){
-  .nav,.top .wrap>.btn{display:none}
+  .nav,.top .wrap>.btn:not(.menu-btn){display:none}
   .menu-btn{display:inline-flex;min-height:42px;padding:0 18px}
   .sheet{position:fixed;z-index:29;inset:var(--bar-h) 0 0 0;background:var(--paper);padding:12px var(--gutter) calc(var(--bot) + 20px);overflow-y:auto}
   .sheet.open{display:flex;flex-direction:column}
