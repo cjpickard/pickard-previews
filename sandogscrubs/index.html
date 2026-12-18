@@ -138,7 +138,7 @@ section{padding-block:clamp(84px,10vw,140px)}
 .tile img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;z-index:-1;transition:scale 1.2s var(--ease)}
 .tile:hover img{scale:1.04}
 .plate{position:absolute;left:12px;right:12px;bottom:12px;border-radius:14px;padding:18px 20px 14px}
-.tiles .plate{min-height:284px}
+.tiles .plate{top:42%}
 .plate h3{font-size:1.375rem}
 .plate button{display:inline-flex;align-items:center;gap:8px;margin-top:4px;min-height:32px;padding:0;border:0;background:none;font-size:.6875rem;letter-spacing:.2em;text-transform:uppercase;color:var(--cream-soft);cursor:pointer}
 .plate button span{display:inline-block;transition:rotate .3s var(--ease)}
@@ -224,7 +224,7 @@ footer{background:var(--footer);padding:clamp(56px,6vw,80px) 0 40px}
 footer .top{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:flex-start;gap:36px}
 footer .crest{display:block;width:min(340px,80vw);height:auto;margin:-6px 0 18px}
 @media(prefers-reduced-motion:no-preference){footer .crest{clip-path:inset(0 100% 0 0);transition:clip-path 2.8s var(--ease)}footer .crest.drawn{clip-path:inset(0 0 0 0)}}
-footer .who{margin-top:10px;color:var(--cream-soft);font-size:.9375rem;line-height:1.8}
+footer .who{max-width:46ch;margin-top:10px;color:var(--cream-soft);font-size:.9375rem;line-height:1.8}
 footer .who a{text-decoration:none}
 footer .who a:hover{text-decoration:underline}
 footer .pills{display:flex;flex-wrap:wrap;gap:10px}
@@ -289,7 +289,7 @@ html.prerise main>section:not(.hero)>*,html.prerise footer>*{opacity:0}
   .tiles{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;gap:10px;padding:0 22px 6px;scrollbar-width:none}
   .tiles::-webkit-scrollbar{display:none}
   .tile{flex:0 0 86%;scroll-snap-align:center;aspect-ratio:4/5.6}
-  .tiles .plate{min-height:0}
+  .tiles .plate{top:auto}
   .services .foot{padding-inline:22px;text-align:left}
   .compare{border-radius:0;aspect-ratio:4/3.4}
   .compare-cap{padding-inline:22px}
@@ -607,7 +607,7 @@ html.prerise main>section:not(.hero)>*,html.prerise footer>*{opacity:0}
 
   // the crest draws in once, left to right
   const crest=document.querySelector('footer .crest');
-  if(crest&&'IntersectionObserver' in window){const io3=new IntersectionObserver(es=>{for(const e of es)if(e.isIntersecting){crest.classList.add('drawn');io3.disconnect()}},{threshold:.5});io3.observe(crest)}else if(crest)crest.classList.add('drawn');
+  if(crest&&'IntersectionObserver' in window){const io3=new IntersectionObserver(es=>{for(const e of es)if(e.isIntersecting){crest.classList.add('drawn');io3.disconnect()}},{threshold:.5});io3.observe(crest.parentElement)}else if(crest)crest.classList.add('drawn');
 
   // phone dock: hidden on the first screen and over the closing card
   const dock=document.getElementById('dock'), close=document.getElementById('estimate');
