@@ -114,15 +114,16 @@ section{padding-block:clamp(72px,9vw,128px)}
 
 /* cover: inset frame with a frosted listing card */
 .cover{padding:clamp(14px,2vw,22px) var(--gutter) 0;max-width:calc(var(--container) + 2 * var(--gutter));margin-inline:auto}
-.frame{position:relative;isolation:isolate;overflow:hidden;max-width:2046px;height:clamp(460px,calc(100svh - 190px),760px);margin-inline:auto}
+.frame{position:relative;isolation:isolate;overflow:hidden;max-width:2046px;height:clamp(460px,calc(100svh - 236px),760px);margin-inline:auto}
 .frame>img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:56% 58%;z-index:-1}
-.card{position:absolute;left:clamp(16px,2.4vw,32px);bottom:clamp(16px,2.4vw,32px);width:min(460px,calc(100% - 32px));padding:clamp(22px,2.6vw,34px);display:grid;gap:14px}
+.card{position:absolute;left:clamp(16px,2.4vw,32px);bottom:clamp(16px,2.4vw,32px);width:min(540px,calc(100% - 32px));padding:clamp(22px,2.4vw,30px);display:grid;gap:12px}
+.card h1{font-size:clamp(1.9rem,1.3rem + 1.5vw,2.55rem);font-stretch:110%}
 .card .lede{color:var(--ink-2);font-size:1.0625rem;max-width:36ch}
 .actions{display:flex;flex-wrap:wrap;align-items:center;gap:14px 22px;margin-top:6px}
 .cap{display:flex;justify-content:space-between;gap:16px;margin-top:12px;font-size:.875rem;color:var(--muted)}
 
 /* facts row, as on a listing sheet */
-.facts{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));margin:clamp(36px,5vw,60px) 0 0;border-top:1px solid var(--rule-strong)}
+.facts{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));margin-top:clamp(36px,5vw,60px);border-top:1px solid var(--rule-strong)}
 .facts div{padding:16px 18px 0 0;border-right:1px solid var(--rule);margin-right:18px}
 .facts div:last-child{border-right:0}
 .facts dt{font-size:.8125rem;color:var(--muted)}
@@ -201,7 +202,7 @@ section{padding-block:clamp(72px,9vw,128px)}
 /* reveal */
 .rise{opacity:0;translate:0 26px;transition:opacity .9s var(--ease),translate .9s var(--ease)}
 .rise.shown{opacity:1;translate:0 0}
-html.prerise main>section:not(.cover-sec),html.prerise footer{opacity:0}
+html.prerise main>section:not(.cover-sec)>*,html.prerise footer>*{opacity:0}
 @media(prefers-reduced-motion:no-preference){
   .frame>img{animation:settle 2.6s var(--ease) both}
   .card{animation:lift 1s .35s var(--ease) both}
@@ -464,7 +465,7 @@ for(const id of new Set(links.map(a=>a.dataset.s))){const el=document.getElement
 /* sections fade up */
 if(!still&&'IntersectionObserver' in window){
   const rise=new IntersectionObserver(es=>{for(const e of es)if(e.isIntersecting){e.target.classList.add('shown');rise.unobserve(e.target)}},{rootMargin:'0px 0px -6% 0px'});
-  for(const el of document.querySelectorAll('main>section:not(.cover-sec),footer')){el.classList.add('rise');rise.observe(el)}
+  for(const el of document.querySelectorAll('main>section:not(.cover-sec)>*,footer>*')){el.classList.add('rise');rise.observe(el)}
 }
 document.documentElement.classList.remove('prerise');
 
