@@ -9,7 +9,8 @@
 <meta name="robots" content="noindex">
 <link rel="canonical" href="https://beachdayvalet.com/">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,400..600&family=DM+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght,SOFT,WONK@9..144,400..600,100,0&family=Urbanist:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="preload" as="image" href="https://cdn.shopify.com/s/files/1/0684/2702/2486/files/ultimate-beach-set.webp?v=1752042775&amp;width=1600" imagesrcset="https://cdn.shopify.com/s/files/1/0684/2702/2486/files/ultimate-beach-set.webp?v=1752042775&amp;width=900 900w, https://cdn.shopify.com/s/files/1/0684/2702/2486/files/ultimate-beach-set.webp?v=1752042775&amp;width=1600 1600w, https://cdn.shopify.com/s/files/1/0684/2702/2486/files/ultimate-beach-set.webp?v=1752042775&amp;width=2400 2400w" imagesizes="100vw">
 <script type="application/ld+json">
 {"@context":"https://schema.org","@type":"LocalBusiness","name":"Beach Day Valet","description":"Beach gear rental with delivery, setup and pickup on San Diego County beaches.","url":"https://beachdayvalet.com/","telephone":"+17605197005","email":"hello@beachdayvalet.com","image":"https://cdn.shopify.com/s/files/1/0684/2702/2486/files/ultimate-beach-set.webp?v=1752042775","logo":"https://beachdayvalet.com/cdn/shop/files/footer_logo.webp?v=1749184718&width=760","priceRange":"$65 to $431 per day","founder":[{"@type":"Person","name":"Caden Vanderbyl"},{"@type":"Person","name":"Jenna Vanderbyl"}],"address":{"@type":"PostalAddress","addressLocality":"San Diego","addressRegion":"CA","addressCountry":"US"},"areaServed":["Oceanside","Carlsbad","Encinitas","Cardiff","Solana Beach","Del Mar","Torrey Pines","La Jolla","Pacific Beach","Mission Beach","Mission Bay","Ocean Beach","Point Loma","Coronado","San Clemente","Old Town","Downtown San Diego","Hillcrest","North Park"],"openingHoursSpecification":[{"@type":"OpeningHoursSpecification","dayOfWeek":["Monday","Tuesday","Wednesday","Thursday","Friday","Saturday","Sunday"],"opens":"09:00","closes":"21:00"}],"paymentAccepted":"Visa, Mastercard, American Express, Discover, Venmo","sameAs":["https://www.instagram.com/beachdayvalet"],
 "hasOfferCatalog":{"@type":"OfferCatalog","name":"Beach day sets","itemListElement":[
@@ -29,442 +30,407 @@
 })();
 </script>
 <style>
-/* website-design-principles · Beach Day Valet · idea: the valet ticket for your beach day · look: sand paper, canopy navy, their lime, Bricolage Grotesque + DM Mono */
+/* website-design-principles · Beach Day Valet v3 · object: the beach rental stand's printed menu card · their own look made calmer: cream paper, their lime, their pink pencil sketches, Fraunces (soft) + Urbanist */
 /* Rules adapted from Hallmark (MIT) and unslop by Damir Sokolovsky (CC BY 4.0). */
 :root{
   color-scheme:light;
-  --paper:#f4eee3; --paper-2:#ebe2d2; --ink:#14264a; --ink-2:#2f3d5c; --muted:#56607a;
-  --rule:rgb(20 38 74 / .14); --rule-strong:rgb(20 38 74 / .32);
-  --navy:#14264a; --navy-2:#1c3260; --on-navy:#f4eee3; --on-navy-soft:rgb(244 238 227 / .74);
-  --accent:#b6c23a; --accent-ink:#14264a; --focus:#14264a;
-  --glass:rgb(244 238 227 / .72); --edge:rgb(255 255 255 / .6); --sheen:rgb(255 255 255 / .5); --drop:rgb(20 38 74 / .25);
-  --font-body:"Bricolage Grotesque",system-ui,-apple-system,sans-serif;
-  --font-mono:"DM Mono",ui-monospace,monospace;
-  --radius:8px;
-  --container:1240px; --gutter:clamp(18px,4vw,48px);
-  --strip-h:34px; --bar-h:64px; --bot:max(10px,env(safe-area-inset-bottom));
+  --paper:#fcfbf4; --sky:#eef3f8; --leaf:#e7ebcd;
+  --ink:#2c3018; --ink-2:#4a4f33; --muted:#6a6e55;
+  --rule:rgb(44 48 24 / .14); --rule-strong:rgb(44 48 24 / .3);
+  --lime:#a3b12a; --lime-deep:#8c9a1c; --on-lime:#20240d;
+  --focus:#2c3018;
+  --glass:rgb(252 251 244 / .74); --edge:rgb(255 255 255 / .7); --drop:rgb(30 34 12 / .22);
+  --serif:"Fraunces",Georgia,serif;
+  --sans:"Urbanist",system-ui,-apple-system,sans-serif;
+  --container:1200px; --gutter:clamp(20px,4.4vw,56px);
+  --banner-h:28px; --bar-h:76px; --bot:max(12px,env(safe-area-inset-bottom));
   --ease:cubic-bezier(.2,.8,.2,1);
 }
 *,*::before,*::after{box-sizing:border-box}
-html{overflow-x:clip;scroll-behavior:smooth;scroll-padding-top:calc(var(--bar-h) + 20px);-webkit-text-size-adjust:100%}
-body{margin:0;overflow-x:clip;background:var(--paper);color:var(--ink);font:17px/1.6 var(--font-body);-webkit-font-smoothing:antialiased}
+html{overflow-x:clip;scroll-behavior:smooth;scroll-padding-top:calc(var(--bar-h) + 16px);-webkit-text-size-adjust:100%}
+body{margin:0;overflow-x:clip;background:var(--paper);color:var(--ink);font:500 17px/1.6 var(--sans);letter-spacing:.01em;-webkit-font-smoothing:antialiased}
 img{display:block;max-width:100%;height:auto}
-h1,h2,h3{font-family:var(--font-body);font-optical-sizing:auto;font-weight:500;margin:0;line-height:1.02;letter-spacing:-.025em;text-wrap:balance}
-h1{font-size:clamp(2.6rem,1.4rem + 3.6vw,4.6rem)}
-h2{font-size:clamp(2rem,1.4rem + 2.2vw,3.3rem);max-width:18ch}
-h3{font-size:1.35rem;line-height:1.15;letter-spacing:-.01em}
+h1,h2,h3{font-family:var(--serif);font-variation-settings:"SOFT" 100,"WONK" 0;font-weight:500;margin:0;line-height:1.05;letter-spacing:-.015em;text-wrap:balance}
+h2{font-size:clamp(2rem,1.5rem + 1.8vw,3rem)}
+h3{font-size:1.3rem;line-height:1.2;letter-spacing:-.005em}
 p{margin:0} p,li,figcaption,dd{text-wrap:pretty}
 a{color:inherit} button{font:inherit;color:inherit}
 :focus-visible{outline:2px solid var(--focus);outline-offset:3px}
 .wrap{max-width:var(--container);margin-inline:auto;padding-inline:var(--gutter)}
-.mono{font-family:var(--font-mono);font-size:.875rem;letter-spacing:0;font-variant-numeric:tabular-nums slashed-zero}
-.lede{font-size:clamp(1.0625rem,1rem + .3vw,1.25rem);color:var(--ink-2);max-width:40ch}
-section{padding-block:clamp(64px,9vw,120px)}
+.muted{color:var(--muted)}
+.skip{position:absolute;left:-9999px;top:8px;z-index:100;background:var(--ink);color:var(--paper);padding:10px 14px;border-radius:999px}
+.skip:focus{left:12px}
 
-/* buttons: a rental tag, with a punched dot */
-.tag{display:inline-flex;align-items:center;gap:12px;min-height:50px;padding:0 22px 0 18px;border-radius:var(--radius);border:0;background:var(--accent);color:var(--accent-ink);font-weight:600;text-decoration:none;white-space:nowrap;cursor:pointer;
-  box-shadow:inset 0 1px 0 rgb(255 255 255 / .45),0 8px 18px -12px var(--drop);transition:background-color .2s var(--ease),transform .12s}
-.tag::before{content:"";width:9px;height:9px;border-radius:50%;background:var(--paper);box-shadow:inset 0 1px 1px rgb(20 38 74 / .35);flex:none}
-.tag:hover{background:#c5d04a}
-.tag:active{transform:scale(.98)}
-.textlink{font-weight:500;text-underline-offset:4px;text-decoration-thickness:1px;padding-block:12px}
+/* preview banner */
+.preview{height:var(--banner-h);display:grid;place-items:center;background:var(--ink);color:var(--paper);font-size:.78rem;letter-spacing:.02em}
+
+/* pills: their own button shape, lime with dark text so it reads */
+.pill{display:inline-flex;align-items:center;justify-content:center;min-height:46px;padding:0 24px;border-radius:999px;background:var(--lime);color:var(--on-lime);font-weight:600;font-size:.97rem;text-decoration:none;letter-spacing:.01em;
+  box-shadow:inset 0 1px 0 rgb(255 255 255 / .45),0 1px 2px rgb(30 34 12 / .18);transition:background-color .25s var(--ease),transform .25s var(--ease)}
+.pill:hover{background:#b0be36}
+.pill:active{transform:translateY(1px)}
+.pill.ghost{background:transparent;color:var(--ink);box-shadow:inset 0 0 0 1.5px var(--rule-strong)}
+.pill.ghost:hover{background:rgb(255 255 255 / .5)}
+.textlink{font-weight:600;text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:.28em;text-decoration-color:var(--lime-deep)}
 .textlink:hover{text-decoration-thickness:2px}
 
-.banner{background:var(--ink);color:var(--paper);font-size:.8125rem;text-align:center;padding:6px 12px;border-bottom:1px solid rgb(255 255 255 / .12)}
+/* top bar: centred logo, links split either side; clear over the photo, frosted cream once it settles */
+.bar{position:sticky;top:0;z-index:40;height:var(--bar-h);color:#fff;transition:background-color .35s var(--ease),color .35s var(--ease),box-shadow .35s var(--ease)}
+.bar::before{content:"";position:absolute;inset:0 0 -40px;background:linear-gradient(rgb(20 24 10 / .38),rgb(20 24 10 / 0));pointer-events:none;transition:opacity .35s var(--ease)}
+.bar .in{position:relative;height:100%;display:grid;grid-template-columns:1fr auto 1fr;align-items:center;gap:24px}
+.bar nav{display:flex;gap:30px;font-size:.95rem;font-weight:600;letter-spacing:.02em}
+.bar nav a{text-decoration:none;padding:12px 0;position:relative}
+.bar nav a::after{content:"";position:absolute;left:0;right:0;bottom:6px;height:1.5px;background:currentColor;transform:scaleX(0);transform-origin:left;transition:transform .3s var(--ease)}
+.bar nav a:hover::after,.bar nav a[aria-current="true"]::after{transform:scaleX(1)}
+.bar .right{justify-self:end;display:flex;align-items:center;gap:30px}
+.logo{display:block;width:136px}
+.logo img{width:100%;transition:filter .35s var(--ease)}
+.bar .menu{display:none}
+.bar.scrolled{color:var(--ink);background:var(--glass);-webkit-backdrop-filter:blur(18px) saturate(1.4);backdrop-filter:blur(18px) saturate(1.4);box-shadow:inset 0 -1px 0 var(--rule)}
+.bar.scrolled::before{opacity:0}
+.bar.scrolled .logo img{filter:brightness(0) opacity(.82)}
+.hero-pull{margin-top:calc(var(--bar-h) * -1)}
 
-/* top: information strip over a navy bar */
-.strip{background:var(--paper-2);color:var(--ink-2);height:var(--strip-h);display:flex;align-items:center;justify-content:center;gap:28px;padding-inline:var(--gutter);white-space:nowrap}
-.strip a{text-decoration:none;font-weight:500;color:var(--ink)}
-.strip a:hover{text-decoration:underline}
-.top{position:sticky;top:0;z-index:30;background:var(--navy);color:var(--on-navy)}
-.top .wrap{height:var(--bar-h);display:flex;align-items:center;gap:24px;transition:height .25s var(--ease)}
-.top.scrolled .wrap{height:56px}
-.logo{display:block;flex:none}
-.logo img{height:46px;width:auto;transition:height .25s var(--ease)}
-.top.scrolled .logo img{height:38px} /* the header settles */
-.top .wrap>nav{display:flex;gap:2px;margin-left:auto;font-weight:500;font-size:.9688rem}
-.top .wrap>nav a{padding:8px 12px;border-radius:6px;text-decoration:none;color:var(--on-navy-soft)}
-.top .wrap>nav a:hover{color:var(--on-navy);background:rgb(255 255 255 / .07)}
-.top .wrap>nav a[aria-current=true]{color:var(--on-navy);box-shadow:inset 0 -2px 0 var(--accent);border-radius:0}
-.top .tag{min-height:42px;font-size:.9375rem}
-.menu-btn{display:none;margin-left:auto;width:44px;height:44px;border:1px solid rgb(255 255 255 / .22);border-radius:var(--radius);background:none;cursor:pointer;place-items:center}
-.menu-btn span,.menu-btn span::before,.menu-btn span::after{display:block;width:18px;height:1.5px;background:var(--on-navy);transition:transform .2s,background-color .2s}
-.menu-btn span{position:relative}
-.menu-btn span::before,.menu-btn span::after{content:"";position:absolute;left:0}
-.menu-btn span::before{top:-6px}.menu-btn span::after{top:6px}
-.menu-btn[aria-expanded=true] span{background:transparent}
-.menu-btn[aria-expanded=true] span::before{transform:translateY(6px) rotate(45deg)}
-.menu-btn[aria-expanded=true] span::after{transform:translateY(-6px) rotate(-45deg)}
-.sheet{display:none;background:var(--navy);border-top:1px solid rgb(255 255 255 / .12);padding:8px var(--gutter) 16px}
-.sheet.open{display:block;animation:drop .18s var(--ease)}
-.sheet a{display:flex;align-items:center;min-height:52px;text-decoration:none;font-size:1.25rem;font-weight:500;border-bottom:1px solid rgb(255 255 255 / .1);color:var(--on-navy)}
-.sheet a:last-child{border-bottom:0}
-@keyframes drop{from{opacity:0;transform:translateY(-6px)}}
+/* cover */
+.cover{position:relative;min-height:min(calc(100svh - var(--banner-h)),900px);min-height:max(620px,min(calc(100svh - var(--banner-h)),900px));color:#fff;overflow:hidden;display:grid}
+.cover .ph{position:absolute;inset:0}
+.cover .ph img{width:100%;height:100%;object-fit:cover;object-position:50% 62%}
+.cover::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgb(20 24 10 / .34) 0%,rgb(20 24 10 / .05) 34%,rgb(20 24 10 / 0) 55%,rgb(20 24 10 / .28) 100%);pointer-events:none}
+.cover .in{position:relative;z-index:1;display:grid;grid-template-rows:auto 1fr auto;padding-top:calc(var(--bar-h) + clamp(20px,4vh,44px));padding-bottom:clamp(24px,5vh,48px);width:100%}
+.cover h1{text-align:center;font-size:clamp(2.4rem,1rem + 3.4vw,4.1rem);white-space:nowrap;text-shadow:0 1px 18px rgb(20 24 10 / .3)}
+.cover .foot{grid-row:3;display:flex;align-items:flex-end;justify-content:space-between;gap:24px}
+.glass{max-width:440px;padding:24px 26px 26px;border-radius:22px;color:var(--ink);background:var(--glass);-webkit-backdrop-filter:blur(22px) saturate(1.5);backdrop-filter:blur(22px) saturate(1.5);
+  box-shadow:inset 0 1px 0 var(--edge),inset 0 0 0 1px rgb(255 255 255 / .35),0 18px 40px -16px var(--drop)}
+.glass p{font-size:1.06rem;line-height:1.5}
+.glass .acts{display:flex;flex-wrap:wrap;gap:10px;margin-top:18px}
+.cover .cap{font-size:.86rem;text-align:right;text-shadow:0 1px 10px rgb(20 24 10 / .5);max-width:22ch;line-height:1.4}
 
-/* first screen: headline on paper, the set in an inset frame */
-.hero{padding-block:clamp(28px,4vw,52px) clamp(48px,6vw,88px)}
-.hero h1{font-size:min(4.5rem,4.9vw);white-space:nowrap;max-width:none}
-.photo{position:relative}
-.glass{position:absolute;left:clamp(16px,2.2vw,28px);top:clamp(16px,2.2vw,28px);max-width:410px;display:flex;flex-direction:column;gap:16px;padding:22px 24px 18px;border-radius:18px;
-  background:rgb(244 238 227 / .62);-webkit-backdrop-filter:blur(22px) saturate(160%);backdrop-filter:blur(22px) saturate(160%);
-  border:1px solid rgb(255 255 255 / .55);box-shadow:0 22px 44px -22px rgb(20 38 74 / .55),inset 0 1px 0 rgb(255 255 255 / .7)}
-.glass .lede{color:var(--ink);font-size:1.0625rem;line-height:1.5}
-.glass .actions{gap:4px 20px}
-.actions{display:flex;flex-wrap:wrap;align-items:center;gap:8px 22px}
-.frame{margin:clamp(22px,2.6vw,34px) 0 0;padding:12px;background:var(--paper-2);border-radius:14px}
-.frame img{width:100%;aspect-ratio:2.15/1;object-fit:cover;object-position:50% 72%;border-radius:6px}
-.frame figcaption{display:flex;justify-content:space-between;gap:16px;padding:12px 4px 0;color:var(--muted);font-size:.9375rem}
+/* sections */
+section{padding-block:clamp(72px,9vw,120px)}
+.head{display:flex;align-items:baseline;justify-content:space-between;gap:24px;flex-wrap:wrap;margin-bottom:clamp(32px,4vw,52px)}
 
-/* the rate board */
-.board-head{display:flex;justify-content:space-between;align-items:end;gap:24px;flex-wrap:wrap}
-.board{list-style:none;padding:0;margin:40px 0 0;border-top:2px solid var(--ink)}
-.board li{display:grid;grid-template-columns:150px minmax(0,1.1fr) minmax(0,1.6fr) auto;gap:clamp(16px,2.5vw,36px);align-items:center;padding:18px 0;border-bottom:1px solid var(--rule)}
-.board img{width:150px;aspect-ratio:3/2;object-fit:cover;border-radius:6px}
-.board h3 span{display:block;margin-top:6px;font-family:var(--font-mono);font-size:.875rem;letter-spacing:0;color:var(--muted);font-weight:400}
-.board p{color:var(--ink-2)}
-.board .price{font-family:var(--font-mono);font-size:1.375rem;font-weight:500;text-align:right;white-space:nowrap}
-.board .price small{display:block;font-size:.8125rem;color:var(--muted);font-weight:400}
-.board-foot{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:24px clamp(24px,5vw,72px);margin-top:32px;color:var(--ink-2)}
-.board-foot b{font-weight:600;color:var(--ink)}
+/* the menu of sets */
+.menu-list{display:grid;grid-template-columns:1fr 1fr;column-gap:clamp(40px,6vw,88px);list-style:none;margin:0;padding:0}
+.menu-list li{display:grid;grid-template-columns:104px 1fr auto;gap:20px;align-items:center;padding:20px 0;border-top:1px solid var(--rule)}
+.menu-list li:nth-last-child(-n+2){border-bottom:1px solid var(--rule)}
+.menu-list img{width:104px;height:104px;object-fit:cover;border-radius:12px;background:var(--sky)}
+.menu-list h3 span{display:block;font-family:var(--sans);font-size:.85rem;font-weight:600;letter-spacing:.02em;color:var(--muted);margin-top:3px}
+.menu-list .inc{font-size:.9rem;line-height:1.45;color:var(--ink-2);margin-top:6px}
+.menu-list .price{font-family:var(--serif);font-variation-settings:"SOFT" 100;font-size:1.55rem;font-weight:500;text-align:right;line-height:1;font-variant-numeric:lining-nums}
+.menu-list .price small{display:block;font-family:var(--sans);font-size:.78rem;font-weight:600;color:var(--muted);margin-top:6px;letter-spacing:.02em}
+.terms{display:grid;grid-template-columns:1fr 1fr;column-gap:clamp(40px,6vw,88px);margin-top:28px;font-size:.95rem;color:var(--ink-2)}
 
-/* the day: navy band with the sun's arc */
-.day{background:var(--navy);color:var(--on-navy)}
-.day .lede{color:var(--on-navy-soft)}
-.arc{position:relative;margin-top:clamp(36px,5vw,64px)}
-.arc svg{display:block;width:100%;height:auto;overflow:visible}
-.arc .path{fill:none;stroke:rgb(244 238 227 / .5);stroke-width:1.5;stroke-dasharray:4 7}
-.arc .ground{stroke:rgb(244 238 227 / .25);stroke-width:1}
-.arc .sun{fill:var(--accent)}
-.arc .end{fill:var(--navy);stroke:var(--on-navy);stroke-width:1.5}
-.times{display:flex;justify-content:space-between;gap:16px;margin-top:14px}
-.times p{color:var(--on-navy-soft)}
-.times b{display:block;color:var(--on-navy);font-family:var(--font-mono);font-size:1.125rem;font-weight:500}
-.times p:last-child{text-align:right}
-.steps{list-style:none;padding:0;margin:clamp(40px,5vw,64px) 0 0;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(20px,3vw,48px)}
-.steps li{border-top:1px solid rgb(244 238 227 / .25);padding-top:18px}
-.steps .mono{color:var(--accent);display:block;margin-bottom:10px}
-.steps p{color:var(--on-navy-soft);margin-top:8px}
+/* how it works: their three pencil sketches, no boxes */
+.how{background:var(--sky)}
+.how h2{text-align:center;margin-bottom:clamp(40px,5vw,64px)}
+.steps{display:grid;grid-template-columns:repeat(3,1fr);gap:clamp(28px,4vw,56px);list-style:none;margin:0;padding:0;text-align:center}
+.steps .sk{height:150px;display:flex;align-items:flex-end;justify-content:center;margin-bottom:22px}
+.steps .sk img{max-height:150px;width:auto}
+.steps h3{margin-bottom:8px}
+.steps p{color:var(--ink-2);max-width:28ch;margin-inline:auto}
+.hours{text-align:center;margin-top:clamp(40px,5vw,60px);padding-top:26px;border-top:1px solid var(--rule);font-weight:600}
 
-/* where: the coast, north to south */
-.where{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.3fr);gap:32px clamp(32px,6vw,96px)}
-.where .lede{margin-top:20px}
-.coast{list-style:none;margin:0;padding:0;columns:2;column-gap:clamp(24px,4vw,56px);border-top:2px solid var(--ink)}
-.coast li{break-inside:avoid;display:flex;justify-content:space-between;gap:12px;padding:11px 0;border-bottom:1px solid var(--rule);font-size:1.0625rem}
-.coast li .mono{color:var(--muted)}
-.inland{margin-top:20px;color:var(--muted)}
+/* where */
+.where .in{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:clamp(32px,6vw,88px);align-items:start}
+.coast{font-family:var(--serif);font-variation-settings:"SOFT" 100;font-size:clamp(1.35rem,1.1rem + .9vw,1.85rem);line-height:1.45;font-weight:400;color:var(--ink)}
+.coast + p{margin-top:18px;color:var(--ink-2)}
 
 /* events */
-.events{background:var(--paper-2)}
-.opts{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:clamp(16px,2.5vw,28px);margin-top:40px}
-.opt{background:var(--paper);border-radius:12px;padding:clamp(22px,3vw,36px);display:flex;flex-direction:column;gap:10px}
-.opt .mono{font-size:1rem;color:var(--ink)}
-.opt p{color:var(--ink-2)}
-.events .note{margin-top:28px;color:var(--ink-2);max-width:62ch}
-.events .actions{margin-top:24px}
+.events{padding-top:0}
+.events .in{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:clamp(32px,6vw,88px);align-items:start;border-top:1px solid var(--rule);padding-top:clamp(72px,9vw,120px)}
+.offers{display:grid;gap:0;list-style:none;margin:0;padding:0}
+.offers li{display:grid;grid-template-columns:1fr auto;gap:6px 24px;padding:20px 0;border-bottom:1px solid var(--rule)}
+.offers li:first-child{border-top:1px solid var(--rule)}
+.offers .price{font-family:var(--serif);font-variation-settings:"SOFT" 100;font-size:1.3rem;white-space:nowrap}
+.offers p{grid-column:1/-1;color:var(--ink-2)}
+.events .note{margin-top:22px;color:var(--ink-2)}
+.events .note + p{margin-top:20px}
+
+/* word on the beach and the owners */
+.word{background:var(--leaf)}
+.word .in{display:grid;grid-template-columns:minmax(0,7fr) minmax(0,5fr);gap:clamp(32px,6vw,88px);align-items:start}
+.quotes{list-style:none;margin:28px 0 0;padding:0;display:grid;gap:26px}
+.quotes q{display:block;font-family:var(--serif);font-variation-settings:"SOFT" 100;font-size:clamp(1.15rem,1rem + .5vw,1.38rem);line-height:1.42;font-weight:400;quotes:"\201C" "\201D"}
+.quotes cite{display:block;font-style:normal;font-size:.86rem;font-weight:600;color:var(--muted);margin-top:8px;letter-spacing:.02em}
+.owners{display:grid;grid-template-columns:132px 1fr;gap:22px;align-items:start;padding:24px;border-radius:22px;background:rgb(252 251 244 / .7)}
+.owners img{width:132px;height:164px;object-fit:cover;object-position:50% 22%;border-radius:14px}
+.owners h3{margin-bottom:8px}
+.owners p{font-size:.95rem;line-height:1.5;color:var(--ink-2)}
+.owners .favs{margin-top:10px;font-size:.86rem;font-weight:600;color:var(--muted)}
 
 /* questions */
-.qa{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.6fr);gap:24px clamp(32px,6vw,96px)}
+.qa .in{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:clamp(32px,6vw,88px);align-items:start}
 details{border-bottom:1px solid var(--rule)}
-details:first-child{border-top:2px solid var(--ink)}
-summary{list-style:none;cursor:pointer;padding:20px 0;font-weight:500;font-size:1.125rem;display:flex;justify-content:space-between;gap:16px}
+details:first-child{border-top:1px solid var(--rule)}
+summary{list-style:none;cursor:pointer;display:flex;justify-content:space-between;gap:16px;align-items:center;min-height:60px;font-weight:600;font-size:1.05rem}
 summary::-webkit-details-marker{display:none}
-summary::after{content:"+";font-family:var(--font-mono);color:var(--muted);transition:transform .2s var(--ease)}
-details[open] summary::after{transform:rotate(45deg)}
-details p{padding-bottom:20px;color:var(--ink-2);max-width:58ch}
+summary::after{content:"";width:11px;height:11px;flex:none;border-right:1.6px solid currentColor;border-bottom:1.6px solid currentColor;transform:rotate(45deg) translateY(-3px);transition:transform .3s var(--ease)}
+details[open] summary::after{transform:rotate(-135deg) translateY(-2px)}
+details p{padding:0 0 20px;color:var(--ink-2);max-width:56ch}
 
-/* word on the beach, and the owners, side by side */
-.word{display:grid;grid-template-columns:minmax(0,1.35fr) minmax(0,1fr);gap:28px clamp(28px,5vw,72px);padding-block:clamp(48px,6vw,80px);align-items:start}
-.word h2{font-size:clamp(1.75rem,1.3rem + 1.4vw,2.4rem)}
-.quotes{list-style:none;margin:22px 0 0;padding:0;border-top:2px solid var(--ink)}
-.quotes li{padding:14px 0 14px 18px;border-bottom:1px solid var(--rule);position:relative}
-.quotes li::before{content:"\201C";position:absolute;left:0;top:8px;font-size:1.6rem;line-height:1;color:var(--accent);font-weight:600}
-.quotes q{quotes:none;display:block;font-size:1.0625rem;color:var(--ink-2)}
-.quotes cite{display:block;margin-top:4px;font-style:normal;font-family:var(--font-mono);font-size:.8125rem;color:var(--muted)}
-.owners{display:grid;grid-template-columns:150px minmax(0,1fr);gap:20px;padding:14px;background:var(--paper-2);border-radius:14px;align-items:start}
-.owners img{width:150px;aspect-ratio:4/5;object-fit:cover;border-radius:8px}
-.owners h3{font-size:1.2rem;margin-top:4px}
-.owners p{margin-top:8px;font-size:.9688rem;color:var(--ink-2);line-height:1.5}
-.owners .favs{margin-top:12px;display:grid;gap:2px;font-family:var(--font-mono);font-size:.8125rem;color:var(--muted)}
+/* footer: their lime band and white logo */
+footer{background:var(--lime);color:var(--on-lime);padding-block:clamp(64px,8vw,104px) calc(clamp(40px,5vw,64px) + 70px)}
+footer .in{display:grid;grid-template-columns:1fr auto;gap:32px;align-items:end}
+footer .sign{font-family:var(--serif);font-variation-settings:"SOFT" 100;font-size:clamp(2.2rem,1.4rem + 2.6vw,3.6rem);line-height:1;font-weight:500}
+footer .contacts{display:flex;flex-wrap:wrap;gap:8px 28px;margin-top:22px;font-weight:600}
+footer .contacts a{text-decoration:none;padding:6px 0}
+footer .contacts a:hover{text-decoration:underline;text-underline-offset:.25em}
+footer .flogo{width:180px}
+@media (min-width:1000px){footer{padding-bottom:clamp(40px,5vw,64px)}}
 
-.word+.qa{padding-top:clamp(32px,4vw,56px)}
-
-/* footer */
-footer{background:var(--navy);color:var(--on-navy);padding-block:clamp(56px,8vw,96px) 48px}
-.sign{font-size:clamp(2rem,1.3rem + 2.6vw,3.6rem);font-weight:500;letter-spacing:-.025em;line-height:1.05;max-width:20ch}
-.contacts{display:flex;flex-wrap:wrap;gap:12px 36px;margin-top:40px;padding-top:24px;border-top:1px solid rgb(244 238 227 / .2)}
-.contacts a{text-decoration:none;font-weight:500}
-.contacts a:hover{text-decoration:underline}
-.contacts .logo{margin-left:auto}
-.contacts .logo img{height:54px}
-
+/* phone menu sheet and dock */
+.sheet{position:fixed;inset:0;z-index:60;background:var(--paper);display:flex;flex-direction:column;padding:calc(var(--banner-h) + 22px) var(--gutter) 40px;opacity:0;visibility:hidden;transition:opacity .3s var(--ease),visibility 0s linear .3s}
+.sheet.open{opacity:1;visibility:visible;transition:opacity .3s var(--ease)}
+.sheet .close{align-self:flex-end;min-height:44px;padding:0 18px;border-radius:999px;border:0;background:transparent;box-shadow:inset 0 0 0 1.5px var(--rule-strong);font-weight:600}
+.sheet nav{display:grid;margin-top:24px}
+.sheet nav a{font-family:var(--serif);font-variation-settings:"SOFT" 100;font-size:2rem;font-weight:500;text-decoration:none;padding:10px 0;border-bottom:1px solid var(--rule)}
+.sheet .call{margin-top:auto;font-weight:600}
 .dock{display:none}
 
-/* reveal: parts inside each section rise in turn */
-.st{transition:opacity .8s var(--ease),translate .9s var(--ease);transition-delay:calc(var(--i,0) * 90ms + 80ms)}
-html.prerise main>section:not(.hero) .st,html.prerise footer .st{opacity:0;translate:0 18px}
-html.prerise main>section.shown:not(.hero) .st,html.prerise footer.shown .st{opacity:1;translate:0 0}
-@media(prefers-reduced-motion:no-preference){
-  .hero h1{animation:lift .9s var(--ease) both}
-  .glass{animation:lift 1s var(--ease) .35s both}
-  .frame img{animation:settle 2.4s var(--ease) both}
+@media (max-width:999px){
+  :root{--bar-h:64px}
+  .bar .in{grid-template-columns:1fr auto}
+  .bar nav,.bar .right .pill{display:none}
+  .bar .left{display:none}
+  .logo{width:112px}
+  .bar .right{gap:0}
+  .bar .menu{display:inline-flex;align-items:center;min-height:44px;padding:0 18px;border-radius:999px;border:0;background:rgb(255 255 255 / .2);color:inherit;font-weight:600;box-shadow:inset 0 0 0 1.5px rgb(255 255 255 / .55);-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px)}
+  .bar.scrolled .menu{background:transparent;box-shadow:inset 0 0 0 1.5px var(--rule-strong)}
+  .dock{display:grid;grid-template-columns:auto 1fr;gap:10px;position:fixed;left:12px;right:12px;bottom:var(--bot);z-index:50;padding:8px;border-radius:999px;background:var(--glass);-webkit-backdrop-filter:blur(18px) saturate(1.4);backdrop-filter:blur(18px) saturate(1.4);box-shadow:inset 0 1px 0 var(--edge),0 10px 30px -10px var(--drop);transition:transform .3s var(--ease),opacity .3s var(--ease)}
+  .dock .pill{min-height:48px}
+  .dock.away{transform:translateY(140%);opacity:0}
+  .menu-list,.terms{grid-template-columns:1fr}
+  .menu-list li:nth-last-child(2){border-bottom:0}
+  .terms p + p{margin-top:10px}
+  .where .in,.events .in,.word .in,.qa .in{grid-template-columns:1fr}
 }
-@keyframes settle{from{opacity:.4;filter:saturate(.6)}to{opacity:1;filter:none}}
-@keyframes lift{from{opacity:0;translate:0 16px}}
-@media(prefers-reduced-motion:reduce){
-  html{scroll-behavior:auto}
-  *,*::before,*::after{animation:none!important;transition:none!important}
+@media (max-width:640px){
+  body{font-size:16px}
+  .cover h1{white-space:normal;font-size:clamp(2.3rem,9.6vw,2.9rem);max-width:12ch;margin-inline:auto}
+  .cover .foot{flex-direction:column;align-items:stretch;gap:12px}
+  .cover .cap{display:none}
+  .glass{max-width:none;padding:20px}
+  .glass .acts .pill{flex:1}
+  .menu-list li{grid-template-columns:76px 1fr auto;gap:14px;padding:16px 0}
+  .menu-list img{width:76px;height:76px;border-radius:10px}
+  .menu-list h3{font-size:1.15rem}
+  .menu-list .price{font-size:1.3rem}
+  .steps{grid-template-columns:1fr;text-align:left;gap:30px}
+  .steps li{display:grid;grid-template-columns:104px 1fr;gap:18px;align-items:center}
+  .steps .sk{height:96px;margin:0;justify-content:center;align-items:center}
+  .steps .sk img{max-height:96px;max-width:104px;height:auto}
+  .steps p{margin:0}
+  .how h2{text-align:left}
+  .hours{text-align:left}
+  .owners{grid-template-columns:96px 1fr;padding:18px;gap:16px}
+  .owners img{width:96px;height:120px}
+  footer .in{grid-template-columns:1fr}
+  footer .flogo{width:140px}
 }
 
-@media(max-width:1024px){
-  .top .wrap>nav,.top .wrap>.tag{display:none}
-  .menu-btn{display:grid}
-  .board li{grid-template-columns:120px minmax(0,1fr) auto;grid-template-areas:"img name price" "img items items"}
-  .board img{width:120px;grid-area:img;align-self:start}
-  .board h3{grid-area:name}.board p{grid-area:items}.board .price{grid-area:price}
-}
-@media(max-width:760px){
-  :root{--bar-h:58px}
-  body{padding-bottom:calc(var(--bot) + 76px)}
-  .strip{gap:16px;font-size:.75rem;justify-content:space-between}
-  .strip .wide{display:none}
-  .logo img{height:40px}
-  .hero h1{white-space:normal;font-size:clamp(2.3rem,9.6vw,2.9rem);max-width:12ch}
-  .glass{left:8px;right:8px;top:auto;bottom:8px;max-width:none;padding:16px 16px 12px;gap:12px;border-radius:14px}
-  .glass .lede{font-size:1rem}
-  .word{grid-template-columns:minmax(0,1fr)}
-  .owners{grid-template-columns:112px minmax(0,1fr);gap:14px;padding:12px}
-  .owners img{width:112px}
-  .frame{padding:8px;border-radius:12px;margin-inline:calc(-1 * var(--gutter) + 8px)}
-  .frame img{aspect-ratio:4/5;object-position:46% 30%}
-  .frame figcaption{flex-direction:column;gap:2px;font-size:.875rem}
-  .board li{grid-template-columns:96px minmax(0,1fr);grid-template-areas:"img name" "img price" "items items";gap:6px 16px;padding:16px 0}
-  .board img{width:96px}
-  .board .price{text-align:left;font-size:1.125rem}
-  .board .price small{display:inline;margin-left:6px}
-  .board p{margin-top:6px;font-size:.9688rem}
-  .board-foot{grid-template-columns:minmax(0,1fr)}
-  .times b{font-size:1rem}
-  .steps{grid-template-columns:minmax(0,1fr)}
-  .where,.qa{grid-template-columns:minmax(0,1fr)}
-  .coast li{font-size:1rem}
-  .opts{grid-template-columns:minmax(0,1fr)}
-  .contacts .logo{margin-left:0;width:100%}
-  .dock{display:flex;position:fixed;z-index:30;left:0;right:0;bottom:var(--bot);margin-inline:auto;width:min(calc(100% - 2 * var(--gutter)),460px);gap:8px;padding:7px;border-radius:16px;
-    background:var(--glass);-webkit-backdrop-filter:blur(18px) saturate(150%);backdrop-filter:blur(18px) saturate(150%);border:1px solid var(--edge);box-shadow:0 14px 34px -18px var(--drop),inset 0 1px 0 var(--sheen);transition:opacity .2s,translate .2s}
-  .dock.away{opacity:0;pointer-events:none;translate:0 calc(100% + 24px)}
-  .dock .call{flex:none;width:50px;height:50px;display:grid;place-items:center;border-radius:var(--radius);background:var(--navy);color:var(--on-navy)}
-  .dock .tag{flex:1;justify-content:center}
+/* motion: quiet, once */
+@keyframes settle{from{transform:scale(1.045)}to{transform:none}}
+.cover .ph img{animation:settle 1.8s var(--ease) both}
+.prerise .st{opacity:0;transform:translateY(14px)}
+.prerise .shown .st{opacity:1;transform:none;transition:opacity .8s var(--ease),transform .8s var(--ease);transition-delay:calc(var(--i,0) * 110ms)}
+/* signature: each sketch draws in from left to right, one after another */
+.prerise .steps .sk img{clip-path:inset(0 100% 0 0)}
+.prerise .steps.drawn .sk img{clip-path:inset(0 0 0 0);transition:clip-path 1.15s cubic-bezier(.45,.05,.35,1);transition-delay:calc(var(--d,0) * 520ms)}
+@media (prefers-reduced-motion:reduce){
+  *,*::before,*::after{animation:none!important;transition:none!important}
+  html{scroll-behavior:auto}
 }
 </style>
 </head>
 <body>
-<div class="banner">Preview by Pickard Sites · not yet live</div>
+<a class="skip" href="#sets">Skip to the sets</a>
+<div class="preview">Preview by Pickard Sites, not yet live</div>
 
-<div class="strip mono">
-  <span>Set up from 9 AM</span>
-  <span>Picked up by 9 PM</span>
-  <a class="wide" href="tel:+17605197005">Call or text (760) 519-7005</a>
-</div>
-<header class="top" id="top">
-  <div class="wrap">
-    <a class="logo" href="#" aria-label="Beach Day Valet, back to top"><img src="https://beachdayvalet.com/cdn/shop/files/footer_logo.webp?v=1749184718&amp;width=760" width="348" height="154" alt="Beach Day Valet"></a>
-    <nav id="nav" aria-label="Main">
+<header class="bar" id="top">
+  <div class="wrap in">
+    <nav class="left" aria-label="Main">
       <a href="#sets" data-s="sets">Sets</a>
-      <a href="#day" data-s="day">The day</a>
+      <a href="#how" data-s="how">How it works</a>
       <a href="#where" data-s="where">Where</a>
-      <a href="#events" data-s="events">Events</a>
-      <a href="#about" data-s="about">About</a>
-      <a href="#questions" data-s="questions">Questions</a>
     </nav>
-    <a class="tag" href="https://beachdayvalet.com/pages/rentals">Reserve a set</a>
-    <button class="menu-btn" id="menuBtn" type="button" aria-expanded="false" aria-controls="sheet" aria-label="Open menu"><span></span></button>
+    <a class="logo" href="#" aria-label="Beach Day Valet, back to top"><img src="https://beachdayvalet.com/cdn/shop/files/footer_logo.webp?v=1749184718&amp;width=380" width="348" height="154" alt="Beach Day Valet"></a>
+    <div class="right">
+      <nav aria-label="More">
+        <a href="#events" data-s="events">Events</a>
+        <a href="#about" data-s="about">About</a>
+      </nav>
+      <a class="pill" href="https://beachdayvalet.com/pages/rentals">Reserve a set</a>
+      <button class="menu" id="menuBtn" aria-expanded="false" aria-controls="sheet" aria-label="Open menu">Menu</button>
+    </div>
   </div>
-  <nav class="sheet" id="sheet" aria-label="Menu">
-    <a href="#sets" data-s="sets">Sets</a>
-    <a href="#day" data-s="day">The day</a>
-    <a href="#where" data-s="where">Where</a>
-    <a href="#events" data-s="events">Events</a>
-    <a href="#about" data-s="about">About</a>
-    <a href="#questions" data-s="questions">Questions</a>
-  </nav>
 </header>
 
+<div class="sheet" id="sheet" role="dialog" aria-modal="true" aria-label="Menu">
+  <button class="close" id="closeBtn">Close</button>
+  <nav aria-label="Menu">
+    <a href="#sets">Sets</a>
+    <a href="#how">How it works</a>
+    <a href="#where">Where</a>
+    <a href="#events">Events</a>
+    <a href="#about">About</a>
+    <a href="#questions">Questions</a>
+  </nav>
+  <a class="call" href="tel:+17605197005">Call or text (760) 519-7005</a>
+</div>
+
 <main>
-  <section class="hero wrap">
-    <h1>Beach gear, set up before you arrive</h1>
-    <figure class="frame">
-      <div class="photo">
-      <img src="https://cdn.shopify.com/s/files/1/0684/2702/2486/files/ultimate-beach-set.webp?v=1752042775&amp;width=1600" srcset="https://cdn.shopify.com/s/files/1/0684/2702/2486/files/ultimate-beach-set.webp?v=1752042775&amp;width=900 900w, https://cdn.shopify.com/s/files/1/0684/2702/2486/files/ultimate-beach-set.webp?v=1752042775&amp;width=1600 1600w, https://cdn.shopify.com/s/files/1/0684/2702/2486/files/ultimate-beach-set.webp?v=1752042775&amp;width=2400 2400w" sizes="(max-width:760px) 100vw, min(1216px, 95vw)" width="2500" height="1667" alt="A navy canopy on the sand with ten blue Tommy Bahama beach chairs, four Morey boogie boards, an Igloo cooler, stacked towels, two cornhole boards and a Spikeball set" fetchpriority="high">
+  <section class="cover hero-pull" aria-label="Beach Day Valet">
+    <div class="ph"><img src="https://cdn.shopify.com/s/files/1/0684/2702/2486/files/ultimate-beach-set.webp?v=1752042775&amp;width=1600" srcset="https://cdn.shopify.com/s/files/1/0684/2702/2486/files/ultimate-beach-set.webp?v=1752042775&amp;width=900 900w, https://cdn.shopify.com/s/files/1/0684/2702/2486/files/ultimate-beach-set.webp?v=1752042775&amp;width=1600 1600w, https://cdn.shopify.com/s/files/1/0684/2702/2486/files/ultimate-beach-set.webp?v=1752042775&amp;width=2400 2400w" sizes="100vw" width="2500" height="1667" alt="A navy canopy on the sand with ten blue Tommy Bahama beach chairs, four Morey boogie boards, an Igloo cooler, stacked towels, two cornhole boards and a Spikeball set" fetchpriority="high"></div>
+    <div class="wrap in">
+      <h1>Beach gear, set up before you arrive</h1>
+      <div class="foot">
         <div class="glass">
-          <p class="lede">Chairs, umbrellas, canopies and games, delivered to your beach from Oceanside to Coronado, then packed up when you're done.</p>
-          <div class="actions">
-            <a class="tag" href="https://beachdayvalet.com/pages/rentals">Reserve a set</a>
-            <a class="textlink" href="sms:+17605197005">Text us for same-day</a>
+          <p>Chairs, umbrellas, canopies and games, set up on your beach from Oceanside to Coronado and packed away when you're done.</p>
+          <div class="acts">
+            <a class="pill" href="https://beachdayvalet.com/pages/rentals">Reserve a set</a>
+            <a class="pill ghost" href="sms:+17605197005">Text us for today</a>
           </div>
         </div>
+        <p class="cap">The Ultimate Beach set, ready for ten, $431 a day</p>
       </div>
-      <figcaption><span>The Ultimate Beach set, ready for ten.</span><span class="mono">$431 a day</span></figcaption>
-    </figure>
+    </div>
   </section>
 
   <section id="sets" class="wrap">
-    <div class="board-head st" style="--i:0">
-      <h2>Pick the set for your group</h2>
-      <a class="textlink" href="https://beachdayvalet.com/pages/rentals">Or build your own from single items</a>
+    <div class="head">
+      <h2 class="st">Pick the set for your group</h2>
+      <a class="textlink st" style="--i:1" href="https://beachdayvalet.com/pages/rentals">Or build your own from single items</a>
     </div>
-    <ul class="board">
-      <li class="st" style="--i:1"><img src="https://cdn.shopify.com/s/files/1/0684/2702/2486/files/beach-day-for-two.png?v=1751962413" width="600" height="480" alt="Two blue beach chairs under a striped umbrella with a small cooler" loading="lazy">
-        <h3>Beach Day for Two<span>2 people</span></h3><p>2 chairs, 2 towels, an 8-ft umbrella, a 16 qt rolling cooler</p><p class="price">$65<small>a day</small></p></li>
-      <li class="st" style="--i:2"><img src="https://cdn.shopify.com/s/files/1/0684/2702/2486/files/beach-day-four-set.webp?v=1752042669" width="600" height="400" alt="Four blue beach chairs, towels and an umbrella on the sand" loading="lazy">
-        <h3>Beach Day for Four<span>4 people</span></h3><p>4 chairs, 4 towels, an 8-ft umbrella, a 62 qt rolling cooler</p><p class="price">$112<small>a day</small></p></li>
-      <li class="st" style="--i:3"><img src="https://cdn.shopify.com/s/files/1/0684/2702/2486/files/beach-day-six-set.webp?v=1752042693" width="600" height="400" alt="Six blue beach chairs with two umbrellas and a cooler on the sand" loading="lazy">
-        <h3>Beach Day for Six<span>6 people</span></h3><p>6 chairs, 6 towels, two 8-ft umbrellas, a 62 qt rolling cooler</p><p class="price">$168<small>a day</small></p></li>
-      <li class="st" style="--i:4"><img src="https://cdn.shopify.com/s/files/1/0684/2702/2486/files/beach-day-eight-set.webp?v=1752042731&amp;width=400" width="1536" height="1024" alt="Eight blue beach chairs and a cooler under a navy canopy" loading="lazy">
-        <h3>Beach Day for Eight<span>8 people</span></h3><p>8 chairs, 8 towels, a 10x10 canopy, a 6-ft table, a 90 qt rolling cooler</p><p class="price">$258<small>a day</small></p></li>
-      <li class="st" style="--i:5"><img src="https://cdn.shopify.com/s/files/1/0684/2702/2486/files/beach-party-set_94e48fd1-4602-4587-a2f3-46a7ce5eb108.webp?v=1752043403" width="600" height="400" alt="A canopy with a table, chairs and beach games set out for a party" loading="lazy">
-        <h3>Beach Party<span>12 people</span></h3><p>12 chairs, a canopy, a table, a 90 qt cooler, cornhole and Spikeball</p><p class="price">$308<small>a day</small></p></li>
-      <li class="st" style="--i:6"><img src="https://cdn.shopify.com/s/files/1/0684/2702/2486/files/ultimate-beach-set.webp?v=1752042775&amp;width=400" width="2500" height="1667" alt="The Ultimate Beach set under a navy canopy" loading="lazy">
-        <h3>Ultimate Beach<span>10 people</span></h3><p>10 chairs, 10 towels, a canopy, a table, a 90 qt cooler, cornhole, Spikeball, 4 boogie boards</p><p class="price">$431<small>a day</small></p></li>
+    <ul class="menu-list">
+      <li class="st" style="--i:1"><img src="https://cdn.shopify.com/s/files/1/0684/2702/2486/files/beach-day-for-two.png?v=1751962413" width="104" height="104" alt="Two blue beach chairs under a striped umbrella with a small cooler" loading="lazy"><div><h3>Beach Day for Two<span>2 people</span></h3><p class="inc">2 chairs, 2 towels, an 8-ft umbrella, a 16 qt rolling cooler</p></div><p class="price">$65<small>a day</small></p></li>
+      <li class="st" style="--i:2"><img src="https://cdn.shopify.com/s/files/1/0684/2702/2486/files/beach-day-four-set.webp?v=1752042669" width="104" height="104" alt="Four blue beach chairs, towels and an umbrella on the sand" loading="lazy"><div><h3>Beach Day for Four<span>4 people</span></h3><p class="inc">4 chairs, 4 towels, an 8-ft umbrella, a 62 qt rolling cooler</p></div><p class="price">$112<small>a day</small></p></li>
+      <li class="st" style="--i:3"><img src="https://cdn.shopify.com/s/files/1/0684/2702/2486/files/beach-day-six-set.webp?v=1752042693" width="104" height="104" alt="Six blue beach chairs with two umbrellas and a cooler on the sand" loading="lazy"><div><h3>Beach Day for Six<span>6 people</span></h3><p class="inc">6 chairs, 6 towels, two 8-ft umbrellas, a 62 qt rolling cooler</p></div><p class="price">$168<small>a day</small></p></li>
+      <li class="st" style="--i:1"><img src="https://cdn.shopify.com/s/files/1/0684/2702/2486/files/beach-day-eight-set.webp?v=1752042731&amp;width=400" width="104" height="104" alt="Eight blue beach chairs and a cooler under a navy canopy" loading="lazy"><div><h3>Beach Day for Eight<span>8 people</span></h3><p class="inc">8 chairs, 8 towels, a 10x10 canopy, a 6-ft table, a 90 qt rolling cooler</p></div><p class="price">$258<small>a day</small></p></li>
+      <li class="st" style="--i:2"><img src="https://cdn.shopify.com/s/files/1/0684/2702/2486/files/beach-party-set_94e48fd1-4602-4587-a2f3-46a7ce5eb108.webp?v=1752043403" width="104" height="104" alt="A canopy with a table, chairs and beach games set out for a party" loading="lazy"><div><h3>Beach Party<span>12 people</span></h3><p class="inc">12 chairs, a canopy, a table, a 90 qt cooler, cornhole and Spikeball</p></div><p class="price">$308<small>a day</small></p></li>
+      <li class="st" style="--i:3"><img src="https://cdn.shopify.com/s/files/1/0684/2702/2486/files/ultimate-beach-set.webp?v=1752042775&amp;width=400" width="104" height="104" alt="The Ultimate Beach set under a navy canopy" loading="lazy"><div><h3>Ultimate Beach<span>10 people</span></h3><p class="inc">10 chairs, 10 towels, a canopy, a table, a 90 qt cooler, cornhole, Spikeball, 4 boogie boards</p></div><p class="price">$431<small>a day</small></p></li>
     </ul>
-    <div class="board-foot st" style="--i:7">
-      <p><b>Delivery is $39 to $55</b> depending on distance, and it covers both drop-off and pickup. Free over $295.</p>
-      <p><b>A day is up to 12 hours.</b> Pay in full when you book, with no deposit. Cancel 24 hours ahead for a full refund.</p>
+    <div class="terms st" style="--i:3">
+      <p>Delivery is $39 to $55 and covers drop-off and pickup. It's free on orders over $295.</p>
+      <p>A day is up to 12 hours. Pay in full when you book, and cancel 24 hours ahead for a full refund.</p>
     </div>
   </section>
 
-  <section id="day" class="day">
+  <section id="how" class="how">
     <div class="wrap">
-      <h2 class="st" style="--i:0">Your day, from drop-off to pickup</h2>
-      <div class="arc st" style="--i:1" aria-hidden="true">
-        <svg viewBox="0 0 1000 230">
-          <line class="ground" x1="0" y1="220" x2="1000" y2="220"/>
-          <path class="path" id="sunpath" d="M20,220 C230,-60 770,-60 980,220"/>
-          <circle class="end" cx="20" cy="220" r="6"/><circle class="end" cx="980" cy="220" r="6"/>
-          <circle class="sun" id="sun" cx="500" cy="10" r="13"/>
-        </svg>
-      </div>
-      <div class="times st" style="--i:2">
-        <p><b>9:00 AM</b>First drop-offs</p>
-        <p><b>9:00 PM</b>Last pickup</p>
-      </div>
+      <h2 class="st">Here's how it works</h2>
       <ol class="steps">
-        <li class="st" style="--i:3"><span class="mono">01</span><h3>Choose your gear</h3><p>Pick a set or single items, your dates and your beach.</p></li>
-        <li class="st" style="--i:4"><span class="mono">02</span><h3>We set it up</h3><p>We confirm by text and have your spot ready when you get there.</p></li>
-        <li class="st" style="--i:5"><span class="mono">03</span><h3>You head home</h3><p>We pack everything up and take it away. Need us later than 9? It's $50 an hour.</p></li>
+        <li><div class="sk"><img src="img/sketch-chair.png" width="307" height="303" alt="" style="--d:0"></div><div><h3>Choose beach gear</h3><p>Pick a set or single items, your dates and your beach.</p></div></li>
+        <li><div class="sk"><img src="img/sketch-wagon.png" width="342" height="331" alt="" style="--d:1"></div><div><h3>Check out</h3><p>Pay when you book. Delivery is added at checkout by distance.</p></div></li>
+        <li><div class="sk"><img src="img/sketch-van.png" width="371" height="205" alt="" style="--d:2"></div><div><h3>We deliver</h3><p>We confirm by text, set up before you arrive and pack it all away after.</p></div></li>
       </ol>
+      <p class="hours st" style="--i:2">Set up from 9 AM and picked up by 9 PM. A later pickup is $50 an hour.</p>
     </div>
   </section>
 
-  <section id="where" class="wrap where">
-    <div class="st" style="--i:0">
-      <h2>Oceanside to Coronado</h2>
-      <p class="lede">Every beach on the coast road, plus parks and event spots in town.</p>
-    </div>
-    <div class="st" style="--i:1">
-      <ul class="coast">
-        <li>San Clemente<span class="mono">N</span></li>
-        <li>Oceanside</li><li>Carlsbad</li><li>Encinitas</li><li>Cardiff</li><li>Solana Beach</li><li>Del Mar</li><li>Torrey Pines</li>
-        <li>La Jolla</li><li>Pacific Beach</li><li>Mission Beach</li><li>Mission Bay</li><li>Ocean Beach</li><li>Point Loma</li>
-        <li>Coronado<span class="mono">S</span></li>
-      </ul>
-      <p class="inland">Also Downtown, Old Town, Hillcrest and North Park.</p>
+  <section id="where" class="where">
+    <div class="wrap in">
+      <h2 class="st">Oceanside to Coronado</h2>
+      <div class="st" style="--i:1">
+        <p class="coast">San Clemente, Oceanside, Carlsbad, Encinitas, Cardiff, Solana Beach, Del Mar, Torrey Pines, La Jolla, Pacific Beach, Mission Beach, Mission Bay, Ocean Beach, Point Loma and Coronado.</p>
+        <p>Also parks and event spots in Downtown, Old Town, Hillcrest and North Park.</p>
+      </div>
     </div>
   </section>
 
   <section id="events" class="events">
-    <div class="wrap">
-      <h2 class="st" style="--i:0">Birthdays, reunions and work parties</h2>
-      <div class="opts">
-        <div class="opt st" style="--i:1"><p class="mono">From $39</p><h3>Delivery only</h3><p>We drop the gear at your spot and pick it up after. You set it up your way.</p></div>
-        <div class="opt st" style="--i:2"><p class="mono">From $225</p><h3>Full setup and teardown</h3><p>We arrange the whole setup before guests arrive and clear it after. Available at certain beaches.</p></div>
+    <div class="wrap in">
+      <h2 class="st">Birthdays, reunions and work parties</h2>
+      <div class="st" style="--i:1">
+        <ul class="offers">
+          <li><h3>Delivery only</h3><span class="price">from $39</span><p>We drop the gear at your spot and pick it up after.</p></li>
+          <li><h3>Full setup and teardown</h3><span class="price">from $225</span><p>We set it all up before guests arrive and clear it after. Available at certain beaches.</p></li>
+        </ul>
+        <p class="note">Groups of 25 or more need a city beach permit, so apply about 60 days ahead. We'll help you plan around it.</p>
+        <p><a class="textlink" href="mailto:hello@beachdayvalet.com">Email us about your event</a></p>
       </div>
-      <p class="note st" style="--i:3">Groups of 25 or more need a city beach permit. Apply about 60 days ahead, and we'll help you plan around it.</p>
-      <div class="actions st" style="--i:4"><a class="textlink" href="mailto:hello@beachdayvalet.com">Email us about your event</a></div>
     </div>
   </section>
 
-  <section id="about" class="wrap word">
-    <div class="st" style="--i:0">
-      <h2>Word on the beach</h2>
-      <ul class="quotes">
-        <li><q>We used them for our two pre-wedding events and was super seamless &hellip; Will definitely use again!</q><cite>Steph L. · Google · Pre-wedding events</cite></li>
-        <li><q>Jack and the team did a fabulous job from setting up to taking down on time.</q><cite>Mario Gomes · Google · Birthday party</cite></li>
-        <li><q>We were having 4 kids under 3 and grandparents and wanted to have an easy day. We had the most relaxing beach day ever!</q><cite>Leslie King · Google</cite></li>
-      </ul>
-    </div>
-    <div class="owners st" style="--i:1">
-      <img src="img/owners-420.webp" width="420" height="525" alt="Caden and Jenna Vanderbyl smiling together on the sand, with waves behind them" loading="lazy">
+  <section id="about" class="word">
+    <div class="wrap in">
       <div>
-        <h3>We're Caden and Jenna</h3>
-        <p>We both grew up on San Diego's beaches. We started Beach Day Valet so your day is easy from the moment you pull in: we do the heavy lifting, you make the memories.</p>
-        <p class="favs"><span>Jenna's favorite: Windansea</span><span>Caden's favorite: Solana Beach</span></p>
+        <h2 class="st">Word on the beach</h2>
+        <ul class="quotes">
+          <li class="st" style="--i:1"><q>We used them for our two pre-wedding events and was super seamless &hellip; Will definitely use again!</q><cite>Steph L., on Google</cite></li>
+          <li class="st" style="--i:2"><q>Jack and the team did a fabulous job from setting up to taking down on time.</q><cite>Mario Gomes, on Google</cite></li>
+          <li class="st" style="--i:3"><q>We were having 4 kids under 3 and grandparents and wanted to have an easy day. We had the most relaxing beach day ever!</q><cite>Leslie King, on Google</cite></li>
+        </ul>
+      </div>
+      <div class="owners st" style="--i:2">
+        <img src="img/owners-420.webp" srcset="img/owners-420.webp 420w, img/owners-840.webp 840w" sizes="132px" width="420" height="520" alt="Caden and Jenna Vanderbyl smiling together on the sand, with waves behind them" loading="lazy">
+        <div>
+          <h3>We're Caden and Jenna</h3>
+          <p>We both grew up on San Diego's beaches. We started Beach Day Valet so your day is easy from the moment you pull in: we do the heavy lifting, you make the memories.</p>
+          <p class="favs">Jenna's favorite is Windansea. Caden's is Solana Beach.</p>
+        </div>
       </div>
     </div>
   </section>
 
-  <section id="questions" class="wrap qa">
-    <h2 class="st" style="--i:0">Before you book</h2>
-    <div class="st" style="--i:1">
-      <details><summary>Can I book for today?</summary><p>Yes, by call or text at (760) 519-7005. Same-day and holiday delivery is $75.</p></details>
-      <details><summary>How do I pay?</summary><p>In full when you book, by Visa, Mastercard, American Express, Discover or Venmo. There's no deposit.</p></details>
-      <details><summary>What if my plans change?</summary><p>Cancel at least 24 hours ahead for a full refund.</p></details>
-      <details><summary>Which chairs do you use?</summary><p>Tommy Bahama beach chairs, rated to 300 lb, and Coleman high chairs, rated to 350 lb.</p></details>
+  <section id="questions" class="qa">
+    <div class="wrap in">
+      <h2 class="st">Before you book</h2>
+      <div class="st" style="--i:1">
+        <details><summary>Can I book for today?</summary><p>Yes, by call or text at (760) 519-7005. Same-day and holiday delivery is $75.</p></details>
+        <details><summary>How do I pay?</summary><p>In full when you book, by Visa, Mastercard, American Express, Discover or Venmo. There's no deposit.</p></details>
+        <details><summary>What if my plans change?</summary><p>Cancel at least 24 hours ahead for a full refund.</p></details>
+        <details><summary>Which chairs do you use?</summary><p>Tommy Bahama beach chairs, rated to 300 lb, and Coleman high chairs, rated to 350 lb.</p></details>
+      </div>
     </div>
   </section>
 </main>
 
 <footer>
-  <div class="wrap">
-    <p class="sign st" style="--i:0">See you on the sand.</p>
-    <div class="contacts st" style="--i:2">
-      <a href="tel:+17605197005">(760) 519-7005</a>
-      <a href="mailto:hello@beachdayvalet.com">hello@beachdayvalet.com</a>
-      <a href="https://www.instagram.com/beachdayvalet">Instagram</a>
-      <span class="logo"><img src="https://beachdayvalet.com/cdn/shop/files/footer_logo.webp?v=1749184718&amp;width=760" width="348" height="154" alt="" loading="lazy"></span>
+  <div class="wrap in">
+    <div>
+      <p class="sign st">See you on the sand.</p>
+      <div class="contacts st" style="--i:1">
+        <a href="tel:+17605197005">(760) 519-7005</a>
+        <a href="mailto:hello@beachdayvalet.com">hello@beachdayvalet.com</a>
+        <a href="https://www.instagram.com/beachdayvalet">Instagram</a>
+      </div>
     </div>
+    <img class="flogo st" style="--i:2" src="https://beachdayvalet.com/cdn/shop/files/footer_logo.webp?v=1749184718&amp;width=380" width="348" height="154" alt="" loading="lazy">
   </div>
 </footer>
 
 <nav class="dock" aria-label="Quick actions">
-  <a class="call" href="tel:+17605197005" aria-label="Call Beach Day Valet"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1.9.4 1.8.7 2.7a2 2 0 0 1-.5 2.1L8 9.8a16 16 0 0 0 6 6l1.3-1.3a2 2 0 0 1 2.1-.4c.9.3 1.8.6 2.7.7a2 2 0 0 1 1.7 2z"/></svg></a>
-  <a class="tag" href="https://beachdayvalet.com/pages/rentals">Reserve a set</a>
+  <a class="pill ghost" href="sms:+17605197005">Text us</a>
+  <a class="pill" href="https://beachdayvalet.com/pages/rentals">Reserve a set</a>
 </nav>
 
 <script>
 {
-const topbar=document.getElementById('top'),sheet=document.getElementById('sheet'),menuBtn=document.getElementById('menuBtn');
+const bar=document.getElementById('top'),sheet=document.getElementById('sheet'),menuBtn=document.getElementById('menuBtn'),closeBtn=document.getElementById('closeBtn');
 const still=matchMedia('(prefers-reduced-motion: reduce)').matches;
-
-const setMenu=open=>{sheet.classList.toggle('open',open);menuBtn.setAttribute('aria-expanded',open);menuBtn.setAttribute('aria-label',open?'Close menu':'Open menu')};
-menuBtn.addEventListener('click',()=>setMenu(!sheet.classList.contains('open')));
+const setMenu=open=>{sheet.classList.toggle('open',open);menuBtn.setAttribute('aria-expanded',open);document.body.style.overflow=open?'hidden':'';if(open)closeBtn.focus();else menuBtn.focus({preventScroll:true})};
+menuBtn.addEventListener('click',()=>setMenu(true));
+closeBtn.addEventListener('click',()=>setMenu(false));
 sheet.addEventListener('click',e=>{if(e.target.closest('a'))setMenu(false)});
-document.addEventListener('keydown',e=>{if(e.key==='Escape')setMenu(false)});
+document.addEventListener('keydown',e=>{if(e.key==='Escape'&&sheet.classList.contains('open'))setMenu(false)});
 
-const onScroll=()=>topbar.classList.toggle('scrolled',topbar.getBoundingClientRect().top<=0&&scrollY>60);
-addEventListener('scroll',onScroll,{passive:true});onScroll();
+const cover=document.querySelector('.cover');
+const onScroll=()=>bar.classList.toggle('scrolled',cover.getBoundingClientRect().bottom<=bar.offsetHeight+8);
+addEventListener('scroll',onScroll,{passive:true});addEventListener('resize',onScroll);onScroll();
 
 const links=[...document.querySelectorAll('[data-s]')];
 const spy=new IntersectionObserver(es=>{for(const e of es)if(e.isIntersecting)for(const a of links)a.setAttribute('aria-current',a.dataset.s===e.target.id)},{rootMargin:'-45% 0px -50% 0px'});
 for(const id of new Set(links.map(a=>a.dataset.s))){const el=document.getElementById(id);if(el)spy.observe(el)}
 
-/* parts rise in turn as each section comes into view */
 if(!still&&'IntersectionObserver' in window){
-  const rise=new IntersectionObserver(es=>{for(const e of es)if(e.isIntersecting){e.target.classList.add('shown');rise.unobserve(e.target)}},{rootMargin:'0px 0px -8% 0px'});
-  for(const el of document.querySelectorAll('main>section:not(.hero),footer'))rise.observe(el);
+  const rise=new IntersectionObserver(es=>{for(const e of es)if(e.isIntersecting){e.target.classList.add('shown');rise.unobserve(e.target)}},{rootMargin:'0px 0px -10% 0px'});
+  for(const el of document.querySelectorAll('main>section:not(.cover),footer'))rise.observe(el);
+  /* signature: the sketches draw in once the row is well in view */
+  const steps=document.querySelector('.steps');
+  const draw=new IntersectionObserver(es=>{if(es[0].isIntersecting){draw.disconnect();setTimeout(()=>steps.classList.add('drawn'),250)}},{threshold:.6});
+  draw.observe(steps);
 }else document.documentElement.classList.remove('prerise');
 
-/* signature: the sun travels its arc once, 9 AM to 9 PM, when the arc is well in view */
-const path=document.getElementById('sunpath'),sun=document.getElementById('sun');
-const len=path.getTotalLength();
-const place=t=>{const p=path.getPointAtLength(len*t);sun.setAttribute('cx',p.x);sun.setAttribute('cy',p.y)};
-if(still||!('IntersectionObserver' in window)){place(.5)}else{
-  place(0);
-  const run=()=>{const t0=performance.now(),dur=3200;const step=now=>{const k=Math.min(1,(now-t0)/dur);const e=k<.5?2*k*k:1-Math.pow(-2*k+2,2)/2;place(.02+e*.96);if(k<1)requestAnimationFrame(step)};requestAnimationFrame(step)};
-  const io=new IntersectionObserver(es=>{if(es[0].isIntersecting){io.disconnect();setTimeout(run,500)}},{threshold:.9});
-  io.observe(document.querySelector('.arc'));
-}
-
-/* phone bar: hides while typing */
 const dock=document.querySelector('.dock');
 const typing=()=>{const a=document.activeElement;return !!(a&&a.matches('input,textarea,select'))};
 addEventListener('focusin',()=>dock.classList.toggle('away',typing()));addEventListener('focusout',()=>setTimeout(()=>dock.classList.toggle('away',typing()),260));
