@@ -115,6 +115,7 @@ p{margin:0;text-wrap:pretty}
 .hero .label{color:rgb(243 238 228 / .85)}
 /* trusted-by strip, frosted over the bottom of the photo */
 .trusted{margin:0 var(--gutter) clamp(18px,2.4vw,30px);border-radius:18px;padding:16px 0 14px;overflow:hidden}
+.trusted.glass{background:rgb(0 0 0 / .55)}
 .trusted p{text-align:center;font-size:.6875rem;letter-spacing:.3em;text-transform:uppercase;color:var(--cream-soft);margin:0 0 10px}
 .logos{display:flex;width:max-content;gap:56px;align-items:center;animation:drift 70s linear infinite}
 .trusted:hover .logos{animation-play-state:paused}
@@ -127,16 +128,17 @@ section{padding-block:clamp(84px,10vw,140px)}
 /* services: the three lines of work from his new mark, each a tall photo with a frosted plate */
 .services{background:var(--black)}
 .tiles{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;max-width:1440px;margin-inline:auto;padding-inline:clamp(10px,1.6vw,24px)}
-.tile{position:relative;isolation:isolate;aspect-ratio:4/5;border-radius:6px;overflow:hidden;background:var(--night-2)}
+.tile{position:relative;isolation:isolate;aspect-ratio:4/5.4;border-radius:6px;overflow:hidden;background:var(--night-2)}
 .tile::after{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(180deg,transparent 45%,rgb(0 0 0 / .45))}
 .plate .n{font-size:.6875rem;letter-spacing:.24em;text-transform:uppercase;color:var(--sea);margin-bottom:8px}
 .plate ul{list-style:none;margin:12px 0 4px;padding:0;border-top:1px solid rgb(255 255 255 / .14)}
-.plate li{padding:9px 0;border-bottom:1px solid rgb(255 255 255 / .1);font-size:.9375rem;color:rgb(243 238 228 / .88)}
+.plate li{padding:7px 0;border-bottom:1px solid rgb(255 255 255 / .1);font-size:.9375rem;color:rgb(243 238 228 / .88)}
 .plate li:last-child{border-bottom:0}
 .plate p.note{margin-top:12px;font-size:.9375rem;line-height:1.5;color:rgb(243 238 228 / .86)}
 .tile img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;z-index:-1;transition:scale 1.2s var(--ease)}
 .tile:hover img{scale:1.04}
 .plate{position:absolute;left:12px;right:12px;bottom:12px;border-radius:14px;padding:18px 20px 14px}
+.tiles .plate{min-height:284px}
 .plate h3{font-size:1.375rem}
 .plate button{display:inline-flex;align-items:center;gap:8px;margin-top:4px;min-height:32px;padding:0;border:0;background:none;font-size:.6875rem;letter-spacing:.2em;text-transform:uppercase;color:var(--cream-soft);cursor:pointer}
 .plate button span{display:inline-block;transition:rotate .3s var(--ease)}
@@ -286,7 +288,8 @@ html.prerise main>section:not(.hero)>*,html.prerise footer>*{opacity:0}
   .head .label{align-items:flex-start}
   .tiles{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;gap:10px;padding:0 22px 6px;scrollbar-width:none}
   .tiles::-webkit-scrollbar{display:none}
-  .tile{flex:0 0 86%;scroll-snap-align:center;aspect-ratio:4/5.4}
+  .tile{flex:0 0 86%;scroll-snap-align:center;aspect-ratio:4/5.6}
+  .tiles .plate{min-height:0}
   .services .foot{padding-inline:22px;text-align:left}
   .compare{border-radius:0;aspect-ratio:4/3.4}
   .compare-cap{padding-inline:22px}
@@ -392,8 +395,8 @@ html.prerise main>section:not(.hero)>*,html.prerise footer>*{opacity:0}
     </div>
     <div class="tiles">
       <article class="tile"><img loading="lazy" src="https://i0.wp.com/sandogscrubs.com/wp-content/uploads/2026/08/san-dog-scrubs-san-diego-exterior-cleaning-6a700a44ae645.png?w=900" alt="Soft washing the stucco front of a Spanish-style home"><div class="plate glass"><p class="n">01</p><h3>Interior &amp; Exterior Cleaning</h3><ul><li>Interior cleaning</li><li>House and soft washing</li><li>Roof cleaning</li><li>Residential and commercial pressure washing</li><li>Window, gutter and solar panel cleaning</li></ul></div></article>
-      <article class="tile"><img loading="lazy" src="https://i0.wp.com/sandogscrubs.com/wp-content/uploads/2026/08/IMG_2182-1.png?w=900" alt="A Mediterranean home with palms and a long driveway"><div class="plate glass"><p class="n">02</p><h3>Landscaping &amp; Pool Cleaning</h3><ul><li>Landscaping</li><li>Pool cleaning</li></ul><p class="note">The grounds and the water, kept to the same standard as the house.</p></div></article>
-      <article class="tile"><img loading="lazy" src="https://i0.wp.com/sandogscrubs.com/wp-content/uploads/2026/08/IMG_6376-1.jpeg?w=900" alt="A San Diego home prepared for listing"><div class="plate glass"><p class="n">03</p><h3>Property Enhancement</h3><p class="note">For homeowners and listing agents: tell us what the property needs before photography, showings or close, and we handle it.</p></div></article>
+      <article class="tile"><img loading="lazy" src="https://i0.wp.com/sandogscrubs.com/wp-content/uploads/2026/08/IMG_6376-1.jpeg?w=900" alt="A Mediterranean home with palms and a long driveway"><div class="plate glass"><p class="n">02</p><h3>Landscaping &amp; Pool Cleaning</h3><ul><li>Landscaping</li><li>Pool cleaning</li></ul><p class="note">The grounds and the water, kept to the same standard as the house.</p></div></article>
+      <article class="tile"><img loading="lazy" src="https://i0.wp.com/sandogscrubs.com/wp-content/uploads/2026/08/IMG_2182-1.png?w=900" alt="A modern home with a rooftop terrace above the coast"><div class="plate glass"><p class="n">03</p><h3>Property Enhancement</h3><p class="note">For homeowners and listing agents: tell us what the property needs before photography, showings or close, and we handle it.</p></div></article>
     </div>
     <div class="foot"><a class="pill" href="https://sandogscrubs.com/request-an-estimate/">Get complimentary estimate</a></div>
   </section>
@@ -405,10 +408,10 @@ html.prerise main>section:not(.hero)>*,html.prerise footer>*{opacity:0}
     </div>
     <div class="reel" role="list" aria-label="Properties SD Scrubs has prepared">
       <div class="track">
-        <img role="listitem" loading="lazy" src="https://i0.wp.com/sandogscrubs.com/wp-content/uploads/2026/08/IMG_6376-1.jpeg?h=600" alt="A San Diego home prepared for listing">
+        <img role="listitem" loading="lazy" src="https://i0.wp.com/sandogscrubs.com/wp-content/uploads/2026/08/IMG_6376-1.jpeg?h=600" alt="A Mediterranean home with palms and a long driveway">
         <img role="listitem" loading="lazy" src="https://i0.wp.com/sandogscrubs.com/wp-content/uploads/2026/08/IMG_6387-1.jpeg?h=600" alt="A hillside estate at sunset, seen from above">
         <img role="listitem" loading="lazy" src="https://i0.wp.com/sandogscrubs.com/wp-content/uploads/2026/08/IMG_6394.jpeg?h=600" alt="A modern home lit up at night above the city">
-        <img role="listitem" loading="lazy" src="https://i0.wp.com/sandogscrubs.com/wp-content/uploads/2026/08/IMG_2182-1.png?h=600" alt="A Mediterranean home with palms and a long driveway">
+        <img role="listitem" loading="lazy" src="https://i0.wp.com/sandogscrubs.com/wp-content/uploads/2026/08/IMG_2182-1.png?h=600" alt="A modern home with a rooftop terrace above the coast">
         <img role="listitem" loading="lazy" src="https://i0.wp.com/sandogscrubs.com/wp-content/uploads/2026/08/IMG_2184-1.png?h=600" alt="A San Diego luxury property">
         <img role="listitem" loading="lazy" src="https://i0.wp.com/sandogscrubs.com/wp-content/uploads/2026/08/IMG_2183-1.png?h=600" alt="A San Diego luxury property">
         <img role="listitem" loading="lazy" src="https://i0.wp.com/sandogscrubs.com/wp-content/uploads/2026/08/IMG_5700-1.jpeg?h=600" alt="A San Diego luxury property">
