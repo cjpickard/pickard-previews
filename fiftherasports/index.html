@@ -24,12 +24,12 @@
 /* the campaign plan: one fixed photo layer that changes per chapter, each chapter a black frosted glass slide over it */
 body{background:#000}
 .bd{position:fixed;inset:0;z-index:-1;background:#000;overflow:hidden}
-.bd img{position:absolute;inset:-2%;width:104%;height:104%;max-width:none;object-fit:cover;filter:grayscale(1) brightness(.5) contrast(1.08) blur(2px);opacity:0;transition:opacity 1.4s var(--ease),scale 6s var(--ease);scale:1.03}
+.bd img{position:absolute;inset:-2%;width:104%;height:104%;max-width:none;object-fit:cover;filter:grayscale(1) brightness(.4) contrast(1.1) blur(2px);opacity:0;transition:opacity 1.4s var(--ease),scale 6s var(--ease);scale:1.03}
 .bd img.on{opacity:1;scale:1}
 .bd::after{content:"";position:absolute;inset:0;background:radial-gradient(120% 90% at 50% 40%,rgb(0 0 0 / 0) 0%,rgb(0 0 0 / .55) 100%)}
 main>section{padding-block:clamp(36px,5vw,72px)}
 
-.glass{position:relative;background:rgb(8 8 8 / .56);-webkit-backdrop-filter:blur(28px) saturate(140%);backdrop-filter:blur(28px) saturate(140%);border:1px solid rgb(255 255 255 / .09);border-radius:8px;box-shadow:inset 0 1px 0 rgb(255 255 255 / .07),0 50px 90px -50px #000}
+.glass{position:relative;background:rgb(6 6 6 / .62);-webkit-backdrop-filter:blur(28px) saturate(140%);backdrop-filter:blur(28px) saturate(140%);border:1px solid rgb(255 255 255 / .09);border-radius:8px;box-shadow:inset 0 1px 0 rgb(255 255 255 / .07),0 50px 90px -50px #000}
 .glass.slide{padding:clamp(24px,3.6vw,52px)}
 .glass.sub{background:rgb(255 255 255 / .035);-webkit-backdrop-filter:none;backdrop-filter:none;box-shadow:inset 0 1px 0 rgb(255 255 255 / .05);border-radius:6px}
 
@@ -43,6 +43,9 @@ main>section{padding-block:clamp(36px,5vw,72px)}
 .tri::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgb(0 0 0 / .45) 0%,rgb(0 0 0 / .08) 30%,rgb(0 0 0 / .5) 62%,rgb(0 0 0 / .8) 100%)}
 @keyframes settle{from{scale:1.06;opacity:.2}to{scale:1;opacity:1}}
 .cover>.wrap{width:100%;position:relative}
+.cover+*{position:relative}
+body>footer{position:relative;background:#000}
+.cover+*::before{content:"";position:absolute;left:0;right:0;top:0;height:220px;background:linear-gradient(#000,rgb(0 0 0 / 0));pointer-events:none}
 .cover-in{align-self:end;padding-bottom:clamp(24px,3vw,40px)}
 .cover h1{font-size:clamp(2.6rem,1rem + 4.6vw,5.6rem);max-width:15ch;line-height:.92}
 .cover h1 span{display:block}
@@ -168,7 +171,7 @@ dialog.apply::backdrop{background:rgb(0 0 0 / .5);-webkit-backdrop-filter:blur(6
 .dl-head p{color:var(--soft);margin-top:10px;max-width:52ch;font-size:.9375rem}
 .dl-x{flex:none;min-width:44px;min-height:44px;border:1px solid var(--rule-strong);border-radius:50%;background:rgb(255 255 255 / .04);color:var(--ink);font:400 1.4rem/1 var(--font-body);cursor:pointer}
 .dl-x:hover{border-color:var(--ink)}
-.dl-body{overflow:auto;padding:22px clamp(22px,3vw,40px) clamp(22px,3vw,36px);overscroll-behavior:contain}
+.dl-body{overflow:auto;scrollbar-width:thin;scrollbar-color:rgb(255 255 255 / .22) transparent;padding:22px clamp(22px,3vw,40px) clamp(22px,3vw,36px);overscroll-behavior:contain}
 form{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px}
 .field{display:grid;gap:8px;min-width:0}
 .field.full{grid-column:1/-1}
@@ -192,13 +195,13 @@ fieldset{border:0;margin:0;padding:0;min-width:0}
 .sent.on{display:block}
 
 /* chapter counter: the page number of the plan */
-.pageno{position:fixed;z-index:20;left:var(--gutter);bottom:22px;display:flex;align-items:center;gap:12px;padding:10px 16px;border-radius:999px;background:rgb(8 8 8 / .55);-webkit-backdrop-filter:blur(18px);backdrop-filter:blur(18px);border:1px solid rgb(255 255 255 / .09);font-size:.8125rem;color:var(--soft);opacity:0;translate:0 10px;transition:opacity .4s,translate .4s var(--ease);pointer-events:none}
-.pageno.on{opacity:1;translate:0 0}
-.pageno b{font:800 italic .9375rem/1 var(--font-display);color:var(--ink);font-variant-numeric:tabular-nums}
-.pageno i{display:block;width:64px;height:2px;background:var(--rule);position:relative;overflow:hidden}
-.pageno i::after{content:"";position:absolute;inset:0;background:var(--ink);scale:var(--p,0) 1;transform-origin:left;transition:scale .5s var(--ease)}
-
-@media(max-width:1100px){.pageno{display:none}}
+.pageno{position:fixed;z-index:20;left:18px;top:50%;translate:0 -50%;display:flex;flex-direction:column;align-items:center;gap:12px;padding:14px 9px;border-radius:999px;background:rgb(6 6 6 / .55);-webkit-backdrop-filter:blur(18px);backdrop-filter:blur(18px);border:1px solid rgb(255 255 255 / .09);opacity:0;transition:opacity .4s;pointer-events:none}
+.pageno.on{opacity:1}
+.pageno b{font:800 italic .8125rem/1 var(--font-display);color:var(--ink);font-variant-numeric:tabular-nums;writing-mode:vertical-rl;rotate:180deg}
+.pageno i{display:block;width:2px;height:64px;background:var(--rule);position:relative;overflow:hidden}
+.pageno i::after{content:"";position:absolute;inset:0;background:var(--ink);scale:1 var(--p,0);transform-origin:top;transition:scale .5s var(--ease)}
+.pageno span{display:none}
+@media(max-width:1359px){.pageno{display:none}}
 @media(max-width:960px){
   .cover{display:block;min-height:0}
   .tri{position:relative;height:min(72svh,600px);grid-template-columns:minmax(0,1fr)}
