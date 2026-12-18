@@ -1,0 +1,21 @@
+# TCWGlobal
+
+> TCWGlobal (formerly TargetCW) is a San Diego company, launched in 2009, that runs contingent workforce programs: employer of record, U.S. payrolling, staffing and placement, compliance, vendor management (VMS) and managed service programs (MSP). It supports hiring in more than 150 countries and builds its own workforce platform, StaffingNation.
+
+Draft for the rebuilt tcwglobal.com, prepared by Pickard Sites. Facts are taken from tcwglobal.com as published in December 2026.
+
+## Services
+- [Employer of record](https://www.tcwglobal.com/employer-of-record-services): employ workers abroad without setting up a local entity
+- [U.S. payrolling](https://www.tcwglobal.com/payrolling-services): payroll, taxes and benefits for workers a client has already found
+- [Staffing and placement](https://www.tcwglobal.com/staffing-services)
+- [Compliance](https://www.tcwglobal.com/compliance)
+- [VMS](https://www.tcwglobal.com/vms-services) and [MSP](https://www.tcwglobal.com/services/msp-technology)
+
+## Platform
+- [StaffingNation](https://www.tcwglobal.com/staffingnation): paperless onboarding, hybrid VMS, talent pool, independent contractor compliance, SOW management
+
+## Company
+- Headquarters: 3545 Aero Ct., San Diego, CA 92123. Phone 858.810.3000
+- Founder and CEO: Samer Khouli
+- [Country hiring guides](https://www.tcwglobal.com/countries), [Leadership](https://www.tcwglobal.com/leadership), [Awards](https://www.tcwglobal.com/awards)
+- Workers log in at [WebCenter](https://webcenter.tcwglobal.com/)
