@@ -14,7 +14,7 @@
 <meta property="og:type" content="website">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Zilla+Slab:wght@500;600&family=Source+Sans+3:wght@400;600&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Rubik:wght@400;500;600&display=swap" rel="stylesheet">
 <script type="application/ld+json">
 {"@context":"https://schema.org","@type":"SportsClub","name":"Rancho Bernardo Swim & Tennis Club","url":"https://www.rbstc.com/","telephone":"+18584875002","image":"https://static.wixstatic.com/media/92b04f_580d7cc9909d48c5938fcd10b549b5bf~mv2.jpg","address":{"@type":"PostalAddress","streetAddress":"16955 Bernardo Oaks Dr.","addressLocality":"San Diego","addressRegion":"CA","postalCode":"92128","addressCountry":"US"},"openingHoursSpecification":[{"@type":"OpeningHoursSpecification","dayOfWeek":["Monday","Tuesday","Wednesday","Thursday","Friday","Saturday","Sunday"],"opens":"06:00","closes":"22:00"}],"amenityFeature":[{"@type":"LocationFeatureSpecification","name":"Lit tennis courts","value":7},{"@type":"LocationFeatureSpecification","name":"Lit pickleball courts","value":8},{"@type":"LocationFeatureSpecification","name":"Swimming pools","value":true},{"@type":"LocationFeatureSpecification","name":"Fitness center","value":true}]}
 </script>
@@ -27,280 +27,247 @@
 })();
 </script>
 <style>
-/* website-design-principles · Rancho Bernardo Swim & Tennis Club · idea: the clubhouse front desk and grounds directory · look: stucco paper, deep green ink, Zilla Slab over Source Sans 3, court green */
+/* website-design-principles · Rancho Bernardo Swim & Tennis Club · rebuild Dec 18: friendly and clean
+   object: the neighborhood club's front desk, with today's hours posted by the door
+   look: bright paper, pool-blue ink and accent, Rubik throughout, rounded photos, tonal bands (sky, sand) */
 /* Rules adapted from Hallmark (MIT) and unslop by Damir Sokolovsky (CC BY 4.0). */
 :root{
   color-scheme:light;
-  --paper:#f5f0e6; --paper-2:#ebe3d3; --ink:#1f2a24; --ink-2:#38453d; --muted:#5f6a62;
-  --rule:rgb(31 42 36 / .14); --rule-strong:rgb(31 42 36 / .32);
-  --accent:#2f5d3a; --accent-ink:#f5f0e6; --focus:#2f5d3a;
-  --band:#23392b; --band-ink:#f1ebdd; --band-soft:rgb(241 235 221 / .74);
-  --lane:#17201b;
-  --glass:rgb(245 240 230 / .7); --glass-solid:rgb(245 240 230 / .95);
-  --edge:rgb(255 255 255 / .6); --sheen:rgb(255 255 255 / .45); --drop:rgb(35 57 43 / .3);
-  --font-display:"Zilla Slab",Rockwell,Georgia,serif;
-  --font-body:"Source Sans 3",system-ui,-apple-system,sans-serif;
-  --radius:4px; --radius-panel:10px;
+  --paper:#fbfaf6; --sky:#eaf3f7; --sand:#f6f0e4; --white:#ffffff;
+  --ink:#15324a; --ink-2:#34506a; --muted:#566b7c;
+  --rule:rgb(21 50 74 / .12); --rule-strong:rgb(21 50 74 / .22);
+  --accent:#0b6a9e; --accent-2:#08577f; --accent-ink:#ffffff; --focus:#0b6a9e;
+  --shade:rgb(21 50 74 / .16);
+  --font:"Rubik",system-ui,-apple-system,"Segoe UI",sans-serif;
+  --r-photo:18px; --r-panel:20px; --r-pill:999px;
   --container:1180px; --gutter:clamp(18px,4vw,48px);
-  --bar-h:66px; --banner-h:30px; --bot:max(10px,env(safe-area-inset-bottom));
+  --bar-h:68px; --bot:max(10px,env(safe-area-inset-bottom));
   --ease:cubic-bezier(.2,.8,.2,1);
-  --text-display:clamp(2.4rem,1.5rem + 3vw,4rem); --text-h2:clamp(2rem,1.4rem + 2.2vw,3.2rem);
 }
 *,*::before,*::after{box-sizing:border-box}
-html{overflow-x:clip;scroll-behavior:smooth;scroll-padding-top:calc(var(--bar-h) + 20px);-webkit-text-size-adjust:100%}
-body{margin:0;overflow-x:clip;background:var(--paper);color:var(--ink);font:18px/1.6 var(--font-body);-webkit-font-smoothing:antialiased}
+html,body{overflow-x:clip}
+html{scroll-padding-top:calc(var(--bar-h) + 20px);-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--paper);color:var(--ink);font-family:var(--font);font-size:1.0625rem;line-height:1.6;-webkit-font-smoothing:antialiased}
 img{display:block;max-width:100%;height:auto}
-h1,h2,h3{font-family:var(--font-display);font-weight:600;margin:0;line-height:1.05;letter-spacing:-.01em;overflow-wrap:break-word;min-width:0;text-wrap:balance}
-h1{font-size:var(--text-display)} h2{font-size:var(--text-h2)} h3{font-size:1.35rem;line-height:1.15;font-weight:500}
-p{margin:0} p,li,figcaption,dd,td{text-wrap:pretty}
 a{color:inherit;text-underline-offset:3px;text-decoration-thickness:1px}
-a:hover{text-decoration-thickness:2px}
-button{font:inherit;color:inherit}
-:focus-visible{outline:2px solid var(--focus);outline-offset:3px}
-.wrap{max-width:var(--container);margin-inline:auto;padding-inline:var(--gutter)}
-.label{font-size:.9375rem;color:var(--muted)}
-.lede{font-size:clamp(1.0625rem,1rem + .3vw,1.25rem);color:var(--ink-2);max-width:38ch}
-section{padding-block:clamp(64px,9vw,120px)}
-
-/* buttons: the club sign board, square-ish with a painted edge */
-.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:50px;padding:0 22px;border-radius:var(--radius);border:2px solid var(--ink);background:none;font-weight:600;text-decoration:none;cursor:pointer;white-space:nowrap;transition:background-color .2s var(--ease),color .2s var(--ease),border-color .2s var(--ease),transform .12s}
-.btn.primary{background:var(--accent);border-color:var(--accent);color:var(--accent-ink);box-shadow:inset 0 1px 0 rgb(245 240 230 / .3),0 6px 16px -10px rgb(35 57 43 / .7)}
-.btn.primary:hover{background:var(--ink);border-color:var(--ink)}
-.btn:not(.primary):hover{background:var(--paper-2)}
-.btn:active{transform:scale(.98)}
-
-.banner{height:var(--banner-h);display:grid;place-items:center;background:var(--ink);color:var(--paper);font-size:.8125rem;padding:0 12px}
-
-/* top bar: the index strip, edge to edge on paper */
-.top{position:sticky;top:0;z-index:30;height:var(--bar-h);background:var(--paper);border-bottom:1px solid transparent;transition:border-color .25s,box-shadow .25s}
-.top.scrolled{border-bottom-color:var(--rule-strong);box-shadow:0 8px 20px -18px var(--drop)}
-.top .wrap{height:100%;display:flex;align-items:center;gap:24px}
-.wordmark{font-family:var(--font-display);font-weight:600;font-size:1.35rem;line-height:1;text-decoration:none;white-space:nowrap;transform-origin:left center;transition:scale .25s var(--ease)}
-.top.scrolled .wordmark{scale:.92}
-.index{display:flex;gap:2px;margin-left:auto;font-size:.9375rem}
-.index a{display:flex;align-items:baseline;gap:6px;padding:8px 10px;border-bottom:2px solid transparent;text-decoration:none;white-space:nowrap}
-.index a span{font-size:.75rem;color:var(--muted);font-variant-numeric:tabular-nums}
-.index a:hover{border-bottom-color:var(--rule-strong)}
-.index a[aria-current=true]{border-bottom-color:var(--accent)}
-.top .btn{min-height:44px;padding:0 16px;font-size:.9375rem}
-.menu-btn{display:none;margin-left:auto;min-width:44px;height:44px;padding:0 14px;border:2px solid var(--ink);border-radius:var(--radius);background:none;cursor:pointer;font-weight:600;font-size:.9375rem}
-.sheet{position:fixed;z-index:29;inset:calc(var(--bar-h)) 0 0 0;background:var(--paper);padding:20px var(--gutter) calc(var(--bot) + 20px);display:none;overflow-y:auto}
-.sheet.open{display:flex;flex-direction:column;animation:drop .18s var(--ease)}
-.sheet a{display:flex;align-items:baseline;gap:14px;padding:14px 0;border-bottom:1px solid var(--rule);text-decoration:none;font-family:var(--font-display);font-weight:500;font-size:2rem;line-height:1.1}
-.sheet a span{font-family:var(--font-body);font-size:.875rem;color:var(--muted);min-width:2ch}
-.sheet .btn{align-items:center;margin-top:24px;font-family:var(--font-body);font-size:1rem;font-weight:600;border-bottom:2px solid var(--accent);padding:0 22px;min-height:52px;justify-content:center}
-@keyframes drop{from{opacity:0;transform:translateY(-6px)}}
-
-/* first screen: the pool owns the screen, the front desk panel sits over it */
-.cover{position:relative;isolation:isolate;padding:0;min-height:calc(100svh - var(--bar-h) - var(--banner-h));min-height:max(560px,calc(100svh - var(--bar-h) - var(--banner-h)));display:flex;align-items:flex-end;overflow:hidden}
-.cover>img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 60%;z-index:-2}
-.cover::before{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(0deg,rgb(23 32 27 / .42) 0%,rgb(23 32 27 / .26) 18%,rgb(23 32 27 / .1) 38%,rgb(23 32 27 / 0) 60%)}
-.cover .wrap{width:100%;padding-bottom:clamp(24px,4vw,56px)}
-.desk{max-width:520px;padding:30px;border-radius:var(--radius-panel);display:flex;flex-direction:column;gap:16px}
-.glass{background:var(--glass);-webkit-backdrop-filter:blur(20px) saturate(140%);backdrop-filter:blur(20px) saturate(140%);border:1px solid var(--edge);box-shadow:0 18px 40px -22px var(--drop),inset 0 1px 0 var(--sheen)}
-@supports not ((backdrop-filter:blur(1px)) or (-webkit-backdrop-filter:blur(1px))){.glass{background:var(--glass-solid)}}
-.today{display:flex;flex-direction:column;gap:2px;padding-top:14px;border-top:1px solid var(--rule-strong);font-size:.9375rem}
-.today b{font-weight:600}
-.today .soon{color:var(--ink-2)}
-.actions{display:flex;flex-wrap:wrap;gap:12px;align-items:center}
-.actions .quiet{font-weight:600;font-size:.9375rem}
-
-/* section heads: number inline, heading left */
-.head{display:flex;flex-direction:column;gap:8px;margin-bottom:20px}
-.head .num{font-size:.9375rem;font-weight:600;color:var(--accent);font-variant-numeric:tabular-nums}
-.intro{display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,1fr);gap:clamp(28px,5vw,72px);align-items:start}
-
-/* 01 reserve */
-.reserve .lede{margin-bottom:24px}
-.howto{margin-top:36px;border-top:2px solid var(--ink)}
-.howto h3{padding:16px 0 6px}
-.howto ol{list-style:none;padding:0;margin:0;counter-reset:step}
-.howto li{counter-increment:step;display:grid;grid-template-columns:2.25rem minmax(0,1fr);padding:12px 0;border-bottom:1px solid var(--rule);text-wrap:pretty}
-.howto li::before{content:counter(step);font-family:var(--font-display);font-weight:600;font-size:1.25rem;line-height:1.35;color:var(--accent);font-variant-numeric:tabular-nums}
-.howto li b{font-weight:600}
-.howto p{margin-top:14px;color:var(--ink-2);font-size:.9375rem}
+a:hover{color:var(--accent)}
+:focus-visible{outline:2px solid var(--focus);outline-offset:3px;border-radius:6px}
+h1,h2,h3{margin:0;font-weight:500;line-height:1.1;text-wrap:balance;overflow-wrap:break-word;min-width:0}
+p{margin:0;text-wrap:pretty}
+table{border-collapse:collapse;width:100%;font-variant-numeric:tabular-nums}
 a[href^="tel:"]{white-space:nowrap}
-.guests{border-top:2px solid var(--ink)}
-.guests h3{padding:16px 0 6px}
-.guests table{width:100%;border-collapse:collapse;font-variant-numeric:tabular-nums}
-.guests td{padding:10px 0;border-bottom:1px solid var(--rule)}
-.guests td+td{text-align:right;font-weight:600}
-.guests p{margin-top:14px;color:var(--ink-2);font-size:.9375rem}
+.wrap{width:min(100% - 2 * var(--gutter),var(--container));margin-inline:auto}
+.banner{display:grid;place-items:center;min-height:30px;background:var(--ink);color:var(--paper);font-size:.8125rem;padding:4px 12px;text-align:center}
 
-/* 02 grounds: figures on the court-green band, then the directory with the lane line */
-.band{background:var(--band);color:var(--band-ink);padding-block:clamp(48px,6vw,80px)}
-.figures{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(20px,4vw,56px)}
-.figures b{display:block;font-family:var(--font-display);font-weight:600;font-size:clamp(2.6rem,1.8rem + 3vw,4.4rem);line-height:1;font-variant-numeric:tabular-nums}
-.figures span{display:block;margin-top:10px;color:var(--band-soft);font-size:1rem;max-width:22ch}
-.grounds{padding-top:clamp(56px,8vw,104px)}
-.directory{position:relative;list-style:none;margin:36px 0 0;padding:0}
-.lane{position:absolute;left:-34px;top:0;bottom:30px;width:8px;pointer-events:none}
-.lane i{position:absolute;inset:0;background:var(--lane);border-radius:1px;transform-origin:top;transform:scaleY(var(--p,1))}
-.lane b{position:absolute;left:50%;bottom:-10px;width:40px;height:8px;margin-left:-20px;background:var(--lane);border-radius:1px;opacity:var(--t,1);transition:opacity .3s}
-.directory li{display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1.3fr) 184px;gap:clamp(16px,3vw,40px);align-items:center;padding:20px 0;border-bottom:1px solid var(--rule)}
-.directory li:nth-child(2){border-top:1px solid var(--rule)}
-.directory li.lane{display:block;padding:0;border:0;position:absolute}
-.directory p{color:var(--ink-2)}
-.directory img{width:184px;aspect-ratio:3/2;object-fit:cover;border-radius:var(--radius);background:var(--paper-2)}
-.classes{margin-top:36px;max-width:70ch;color:var(--ink-2)}
-.classes b{color:var(--ink)}
+/* posted by the door: today's hours */
+.strip{background:var(--sky);font-size:.9375rem;color:var(--ink-2)}
+.strip .wrap{display:flex;justify-content:space-between;align-items:center;gap:16px;min-height:40px;padding-block:6px}
+.strip b{font-weight:500;color:var(--ink)}
+.strip .soon{margin-left:8px}
+.strip a{text-decoration:none;font-weight:500;color:var(--ink)}
 
-/* 03 rooms: a ruled rate card */
-.rooms{background:var(--paper-2)}
-.rates{width:100%;border-collapse:collapse;margin-top:36px;font-variant-numeric:tabular-nums}
-.rates th{text-align:left;font-size:.875rem;font-weight:600;color:var(--muted);padding:0 0 10px;border-bottom:2px solid var(--ink)}
+/* the bar */
+.top{position:sticky;top:0;z-index:30;background:rgb(251 250 246 / .92);backdrop-filter:saturate(1.4) blur(14px);-webkit-backdrop-filter:saturate(1.4) blur(14px);border-bottom:1px solid transparent;transition:border-color .2s}
+.top.scrolled{border-bottom-color:var(--rule)}
+.top .wrap{display:flex;align-items:center;gap:28px;height:var(--bar-h)}
+.wordmark{text-decoration:none;font-weight:600;font-size:1.125rem;line-height:1.15;margin-right:auto}
+.wordmark span{display:block;font-weight:400;font-size:.8125rem;color:var(--muted)}
+.nav{display:flex;gap:26px;font-size:.9688rem}
+.nav a{text-decoration:none;color:var(--ink-2);padding:6px 0;border-bottom:2px solid transparent}
+.nav a[aria-current="true"]{color:var(--ink);border-bottom-color:var(--accent)}
+.btn{display:inline-flex;align-items:center;justify-content:center;min-height:46px;padding:0 22px;border-radius:var(--r-pill);border:1.5px solid var(--rule-strong);background:var(--white);color:var(--ink);font:500 1rem/1 var(--font);text-decoration:none;cursor:pointer;transition:background-color .18s,border-color .18s,color .18s,translate .18s}
+.btn:hover{border-color:var(--accent);color:var(--accent)}
+.btn.primary{background:var(--accent);border-color:var(--accent);color:var(--accent-ink);box-shadow:0 1px 0 rgb(255 255 255 / .25) inset,0 6px 16px -8px var(--accent)}
+.btn.primary:hover{background:var(--accent-2);border-color:var(--accent-2);color:var(--accent-ink)}
+.btn:active{translate:0 1px}
+.menu-btn{display:none}
+.sheet{display:none}
+
+/* first screen */
+.hero{padding-block:clamp(36px,5vw,64px) 0}
+.hero-copy{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr);gap:24px 56px;align-items:end}
+h1{font-size:clamp(2.5rem,1.4rem + 3.6vw,4.4rem);letter-spacing:-.02em;line-height:1.04;max-width:13ch}
+.lede{font-size:1.1875rem;color:var(--ink-2);max-width:40ch}
+.actions{display:flex;flex-wrap:wrap;gap:12px;margin-top:22px}
+.hero-photo{margin:clamp(28px,3.5vw,44px) 0 0;border-radius:var(--r-photo);overflow:hidden;aspect-ratio:2.5/1;background:var(--sky)}
+.hero-photo img{width:100%;height:100%;object-fit:cover;object-position:50% 62%;animation:settle 1.6s var(--ease) both}
+@keyframes settle{from{opacity:0;scale:1.035}to{opacity:1;scale:1}}
+
+/* sections */
+section{padding-block:clamp(64px,8vw,104px)}
+.hero{padding-bottom:0}
+.band-sky{background:var(--sky)}
+.band-sand{background:var(--sand)}
+h2{font-size:clamp(1.9rem,1.3rem + 2vw,2.75rem);letter-spacing:-.015em}
+.sub{margin-top:14px;font-size:1.125rem;color:var(--ink-2);max-width:52ch}
+h3{font-size:1.1875rem}
+.two{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:48px 72px;align-items:start}
+
+/* reserve */
+.app{margin-top:14px;font-size:.9375rem;color:var(--muted)}
+.steps{list-style:none;margin:36px 0 0;padding:0;display:grid;gap:18px;counter-reset:step}
+.steps li{counter-increment:step;display:grid;grid-template-columns:36px minmax(0,1fr);gap:14px;align-items:start}
+.steps li::before{content:counter(step);display:grid;place-items:center;width:36px;height:36px;border-radius:50%;background:var(--white);border:1.5px solid var(--rule-strong);color:var(--accent);font-weight:500;font-size:1rem;font-variant-numeric:tabular-nums}
+.steps b{font-weight:500;display:block;color:var(--ink)}
+.steps span{color:var(--ink-2);padding-top:5px;display:block}
+.panel{background:var(--white);border-radius:var(--r-panel);padding:28px 30px 26px;border:1px solid var(--rule)}
+.panel h3{margin-bottom:10px}
+.panel td{padding:12px 0;border-bottom:1px solid var(--rule);color:var(--ink-2)}
+.panel td+td{text-align:right;color:var(--ink);font-weight:500;white-space:nowrap;padding-left:16px}
+.panel .note{margin-top:14px;font-size:.9375rem;color:var(--muted)}
+.help{margin-top:28px;font-size:.9375rem;color:var(--muted)}
+
+/* the club */
+.places{list-style:none;margin:40px 0 0;padding:0;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:36px 22px}
+.places img{width:100%;aspect-ratio:3/2;object-fit:cover;border-radius:14px;background:var(--sky)}
+.places h3{margin-top:14px;font-size:1.0625rem}
+.places p{margin-top:4px;font-size:.9375rem;color:var(--muted)}
+.classes{margin-top:48px;padding-top:28px;border-top:1px solid var(--rule);max-width:70ch;color:var(--ink-2)}
+.classes b{font-weight:500;color:var(--ink)}
+
+/* rooms */
+.rates{margin-top:36px;background:var(--white);border-radius:var(--r-panel);border:1px solid var(--rule);overflow:hidden}
+.rates th{text-align:left;font-size:.875rem;font-weight:500;color:var(--muted);padding:16px 24px 12px;border-bottom:1px solid var(--rule)}
+.rates td{padding:16px 24px;border-bottom:1px solid var(--rule);vertical-align:top;color:var(--ink-2)}
+.rates tr:last-child td{border-bottom:0}
 .rates th+th,.rates td+td{text-align:right}
-.rates td{padding:15px 0;border-bottom:1px solid var(--rule-strong);vertical-align:top}
-.rates td:first-child{font-family:var(--font-display);font-weight:500;font-size:1.2rem}
-.rates td small{display:block;font-family:var(--font-body);font-size:.875rem;color:var(--muted);margin-top:2px}
-.rates td:last-child{font-weight:600;white-space:nowrap}
-.after{display:flex;flex-wrap:wrap;gap:12px 28px;align-items:center;margin-top:28px;color:var(--ink-2)}
+.rates td:first-child{color:var(--ink);font-weight:500}
+.rates td small{display:block;font-weight:400;font-size:.875rem;color:var(--muted);margin-top:2px}
+.rates td:last-child{color:var(--ink);font-weight:500;white-space:nowrap}
+.rates td small.seats{display:none}
+.after{display:flex;flex-wrap:wrap;align-items:center;gap:12px 20px;margin-top:24px;color:var(--muted);font-size:.9375rem}
 
-/* 04 membership */
-.classes-list{list-style:none;margin:0;padding:0;border-top:2px solid var(--ink)}
-.classes-list li{display:grid;grid-template-columns:150px minmax(0,1fr);gap:20px;padding:16px 0;border-bottom:1px solid var(--rule)}
-.classes-list b{font-family:var(--font-display);font-weight:600;font-size:1.2rem}
-.welcome{margin-top:28px;display:flex;flex-direction:column;gap:14px;align-items:flex-start}
+/* membership */
+.kinds{list-style:none;margin:0;padding:0;border-top:1px solid var(--rule)}
+.kinds li{padding:18px 0;border-bottom:1px solid var(--rule);display:grid;grid-template-columns:8.5rem minmax(0,1fr);gap:16px}
+.kinds b{font-weight:500}
+.kinds span{color:var(--ink-2)}
+.welcome{margin-top:28px;display:flex;flex-wrap:wrap;align-items:center;gap:14px 18px}
+.welcome p{color:var(--ink-2)}
 
-/* 05 visit: the footer is the visit card */
-footer{background:var(--band);color:var(--band-ink);padding-block:clamp(64px,8vw,104px) 36px}
-footer a{color:var(--band-ink)}
-.visit{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(28px,5vw,64px);align-items:start}
+/* visit */
+footer{background:var(--sky);padding-block:clamp(64px,8vw,104px) 0}
 .visit figure{margin:0}
-.visit img{width:100%;aspect-ratio:3/2;object-fit:cover;border-radius:var(--radius)}
-.visit figcaption{margin-top:10px;color:var(--band-soft);font-size:.875rem}
-.visit .head .num{color:var(--band-soft)}
-.visit .addr{font-size:1.125rem;margin-top:4px}
-.visit .lines{display:flex;flex-direction:column;gap:4px;margin-top:14px}
-.hours{width:100%;border-collapse:collapse;margin-top:28px;font-variant-numeric:tabular-nums;font-size:.9375rem}
-.hours caption{text-align:left;font-weight:600;padding-bottom:6px;color:var(--band-ink)}
-.hours td{padding:8px 0;border-bottom:1px solid rgb(241 235 221 / .18)}
-.hours td+td{text-align:right}
-.hours+.hours{margin-top:22px}
-.visit .btn{border-color:var(--band-ink);margin-top:28px}
-.visit .btn:hover{background:rgb(241 235 221 / .1)}
-.fine{display:flex;flex-wrap:wrap;justify-content:space-between;gap:10px 24px;margin-top:56px;padding-top:22px;border-top:1px solid rgb(241 235 221 / .2);font-size:.875rem;color:var(--band-soft)}
-.fine a{color:var(--band-soft)}
-
+.visit img{width:100%;aspect-ratio:3/2;object-fit:cover;border-radius:var(--r-photo)}
+.visit figcaption{margin-top:10px;font-size:.875rem;color:var(--muted)}
+.addr{margin-top:18px;font-size:1.125rem}
+.lines{margin-top:8px;display:flex;flex-wrap:wrap;gap:4px 20px}
+.hours{margin-top:24px;font-size:.9688rem}
+.hours caption{text-align:left;font-weight:500;padding-bottom:6px}
+.hours td{padding:7px 0;border-bottom:1px solid var(--rule-strong);color:var(--ink-2)}
+.hours td+td{text-align:right;color:var(--ink);padding-left:16px}
+.visit .btn{margin-top:26px}
+.fine{display:flex;flex-wrap:wrap;justify-content:space-between;gap:8px 24px;margin-top:64px;padding-block:22px;border-top:1px solid var(--rule-strong);font-size:.875rem;color:var(--muted)}
 .dock{display:none}
 
-/* reveal */
-.rise{opacity:0;translate:0 28px;transition:opacity .9s var(--ease),translate .9s var(--ease)}
+/* gentle reveal */
+.prerise main>section:not(.hero),.prerise footer .visit{opacity:0}
+.rise{opacity:0;translate:0 18px;transition:opacity .8s var(--ease),translate .8s var(--ease)}
 .rise.shown{opacity:1;translate:0 0}
-.rise .st{opacity:0;translate:0 18px;transition:opacity .7s var(--ease),translate .9s var(--ease);transition-delay:calc(var(--i,0) * 90ms + 120ms)}
-.rise.shown .st{opacity:1;translate:0 0}
-html.prerise main>section:not(.cover),html.prerise footer{opacity:0}
-@media(prefers-reduced-motion:no-preference){
-  .cover>img{animation:settle 2.4s var(--ease) both}
-  .desk>*{animation:lift .9s var(--ease) both}
-  .desk>:nth-child(2){animation-delay:.12s}.desk>:nth-child(3){animation-delay:.24s}.desk>:nth-child(4){animation-delay:.36s}
-}
-@keyframes settle{from{scale:1.06}to{scale:1}}
-@keyframes lift{from{opacity:0;translate:0 16px}}
-@media(prefers-reduced-motion:reduce){
-  html{scroll-behavior:auto}
-  .rise,.rise .st{opacity:1;translate:none}
-  .lane i{transform:none}.lane b{opacity:1}
-  *,*::before,*::after{animation:none!important;transition:none!important}
-}
 
-@media(max-width:1060px){
-  .index a span{display:none}
+@media (max-width:980px){
+  .nav,.top .wrap>.btn{display:none}
+  .menu-btn{display:inline-flex;min-height:42px;padding:0 18px}
+  .sheet{position:fixed;z-index:29;inset:var(--bar-h) 0 0 0;background:var(--paper);padding:12px var(--gutter) calc(var(--bot) + 20px);overflow-y:auto}
+  .sheet.open{display:flex;flex-direction:column}
+  .sheet a:not(.btn){padding:16px 0;border-bottom:1px solid var(--rule);text-decoration:none;font-size:1.5rem;font-weight:500}
+  .sheet .btn{margin-top:24px;min-height:52px}
+  .hero-copy,.two{grid-template-columns:minmax(0,1fr)}
+  .places{grid-template-columns:repeat(2,minmax(0,1fr))}
 }
-@media(max-width:900px){
-  :root{--bar-h:58px}
-  .index,.top .btn{display:none}
-  .menu-btn{display:block}
-  footer{padding-bottom:calc(var(--bot) + 100px)}
-  .cover{display:block;min-height:0}
-  .cover>img{position:relative;height:50svh;z-index:0}
-  .cover::before{display:none}
-  .cover .wrap{padding-block:26px 8px}
-  .desk{padding:0;background:none;border:0;box-shadow:none;-webkit-backdrop-filter:none;backdrop-filter:none;max-width:none;gap:14px}
-  .intro,.visit{grid-template-columns:minmax(0,1fr)}
-  .figures{grid-template-columns:minmax(0,1fr);gap:26px}
-  .figures>div{display:grid;grid-template-columns:auto minmax(0,1fr);gap:18px;align-items:baseline}
-  .figures span{margin-top:0}
-  .lane{left:-12px;width:5px}
-  .lane b{width:15px;margin-left:-7.5px;height:5px;bottom:-8px}
-  .directory li{grid-template-columns:minmax(0,1fr) 104px;grid-template-areas:"n i" "f i";gap:4px 16px;align-items:start}
-  .directory li h3{grid-area:n}
-  .directory li p{grid-area:f;font-size:.9375rem}
-  .directory li img{grid-area:i;width:104px}
+@media (max-width:640px){
+  body{font-size:1rem}
+  .strip .wrap{font-size:.875rem}
+  .strip .soon{display:none}
+  .wordmark{font-size:1.0625rem}
+  .hero{padding-top:28px}
+  .lede{font-size:1.0625rem}
+  .actions .btn{flex:1 1 auto}
+  .hero-photo{aspect-ratio:4/3;margin-top:28px}
+  .panel{padding:22px 20px}
+  .places{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;gap:14px;margin-inline:calc(var(--gutter) * -1);padding:0 var(--gutter) 6px;scroll-padding-inline:var(--gutter);scrollbar-width:none}
+  .places::-webkit-scrollbar{display:none}
+  .places li{flex:0 0 72%;scroll-snap-align:start}
+  .swipe{display:block;margin-top:12px;font-size:.875rem;color:var(--muted)}
+  .rates th,.rates td{padding-inline:16px}
   .rates th:nth-child(2),.rates td:nth-child(2){display:none}
-  .rates td:first-child small.seats{display:block}
-  .classes-list li{grid-template-columns:minmax(0,1fr);gap:2px}
-  .dock{display:flex;position:fixed;z-index:30;left:0;right:0;bottom:var(--bot);margin-inline:auto;width:min(calc(100% - 2 * var(--gutter)),460px);border-radius:var(--radius-panel);padding:7px;gap:7px;background:var(--glass-solid);border:1px solid var(--rule-strong);box-shadow:0 12px 30px -16px var(--drop);translate:0 var(--dock-y,0px);transition:opacity .2s,translate .2s}
+  .rates td small.seats{display:block}
+  .kinds li{grid-template-columns:minmax(0,1fr);gap:2px}
+  .fine{padding-bottom:calc(96px + var(--bot))}
+  .dock{display:flex;position:fixed;z-index:30;left:0;right:0;bottom:var(--bot);margin-inline:auto;width:min(calc(100% - 2 * var(--gutter)),460px);border-radius:var(--r-pill);padding:6px;gap:6px;background:rgb(255 255 255 / .9);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);border:1px solid var(--rule);box-shadow:0 12px 30px -14px var(--shade);translate:0 var(--dock-y,0px);transition:opacity .2s,translate .2s}
   .dock.away{opacity:0;pointer-events:none;translate:0 calc(100% + 24px)}
-  .dock .btn{flex:1;min-height:50px;padding:0 10px;font-size:.9375rem}
+  .dock .btn{flex:1;min-height:48px}
 }
-@media(min-width:901px){.rates td small.seats{display:none}}
+@media (min-width:641px){.swipe{display:none}}
+@media (prefers-reduced-motion:reduce){
+  *,*::before,*::after{animation:none!important;transition:none!important}
+  .rise{opacity:1;translate:none}
+}
 </style>
 </head>
 <body>
 <div class="banner">Preview by Pickard Sites · not yet live</div>
+<div class="strip"><div class="wrap">
+  <p id="today" aria-live="polite"><b>Open every day, 6 am to 10 pm.</b> Pools and spa close at 9:30 pm.</p>
+  <a href="tel:+18584875002">858-487-5002</a>
+</div></div>
 
 <header class="top" id="top">
   <div class="wrap">
-    <a class="wordmark" href="#">RB Swim &amp; Tennis</a>
-    <nav class="index" aria-label="Main">
-      <a href="#reserve" data-s="reserve"><span>01</span>Reserve</a>
-      <a href="#grounds" data-s="grounds"><span>02</span>Grounds</a>
-      <a href="#rooms" data-s="rooms"><span>03</span>Rooms</a>
-      <a href="#membership" data-s="membership"><span>04</span>Membership</a>
-      <a href="#visit" data-s="visit"><span>05</span>Visit</a>
+    <a class="wordmark" href="#">RB Swim &amp; Tennis<span>Rancho Bernardo, San Diego</span></a>
+    <nav class="nav" aria-label="Main">
+      <a href="#reserve" data-s="reserve">Reserve</a>
+      <a href="#club" data-s="club">The club</a>
+      <a href="#rooms" data-s="rooms">Rooms</a>
+      <a href="#membership" data-s="membership">Membership</a>
+      <a href="#visit" data-s="visit">Visit</a>
     </nav>
-    <a class="btn primary" href="https://rbswim.clubautomation.com/">Member log in</a>
-    <button class="menu-btn" id="menuBtn" type="button" aria-expanded="false" aria-controls="sheet">Menu</button>
+    <a class="btn" href="https://rbswim.clubautomation.com/">Member log in</a>
+    <button class="btn menu-btn" id="menuBtn" type="button" aria-expanded="false" aria-controls="sheet">Menu</button>
   </div>
 </header>
 <nav class="sheet" id="sheet" aria-label="Main">
-  <a href="#reserve" data-s="reserve"><span>01</span>Reserve</a>
-  <a href="#grounds" data-s="grounds"><span>02</span>Grounds</a>
-  <a href="#rooms" data-s="rooms"><span>03</span>Rooms</a>
-  <a href="#membership" data-s="membership"><span>04</span>Membership</a>
-  <a href="#visit" data-s="visit"><span>05</span>Visit</a>
+  <a href="#reserve" data-s="reserve">Reserve</a>
+  <a href="#club" data-s="club">The club</a>
+  <a href="#rooms" data-s="rooms">Rooms</a>
+  <a href="#membership" data-s="membership">Membership</a>
+  <a href="#visit" data-s="visit">Visit</a>
   <a class="btn primary" href="https://rbswim.clubautomation.com/">Member log in</a>
 </nav>
 
 <main>
-  <section class="cover">
-    <img src="https://static.wixstatic.com/media/92b04f_580d7cc9909d48c5938fcd10b549b5bf~mv2.jpg/v1/fill/w_2400,h_1603,al_c,q_80,enc_auto/pool.jpg" width="2400" height="1603" alt="The club's main pool on a sunny day, seen from the end of the diving board" fetchpriority="high">
-    <div class="wrap">
-      <div class="desk glass">
-        <h1>A beautiful oasis in Rancho Bernardo</h1>
+  <section class="hero wrap">
+    <div class="hero-copy">
+      <h1>A beautiful oasis in Rancho Bernardo</h1>
+      <div>
         <p class="lede">Courts, pools and rooms for 3,000 member families since the 1960s.</p>
         <div class="actions" id="heroActions">
           <a class="btn primary" href="https://rbswim.clubautomation.com/">Reserve a court</a>
-          <a class="quiet" href="tel:+18584875002">858-487-5002</a>
+          <a class="btn" href="#club">See the club</a>
         </div>
-        <p class="today" id="today" aria-live="polite"><b>Open every day, 6 am to 10 pm</b><span>Pools and spa close at 9:30 pm.</span></p>
       </div>
     </div>
+    <figure class="hero-photo"><img src="https://static.wixstatic.com/media/92b04f_580d7cc9909d48c5938fcd10b549b5bf~mv2.jpg/v1/fill/w_2400,h_1603,al_c,q_80,enc_auto/pool.jpg" width="2400" height="1603" alt="The club's main pool on a sunny day, seen from the end of the diving board" fetchpriority="high"></figure>
   </section>
 
-  <section id="reserve" class="reserve wrap">
-    <div class="intro">
-      <div class="st" style="--i:0">
-        <div class="head"><span class="num">01</span><h2>Reserve online</h2></div>
-        <p class="lede">All reservations and payments now go through the club's member portal. Book tennis and pickleball courts, swim lanes and rooms, or pay dues, on the web or in the iPhone app.</p>
+  <section id="reserve" class="band-sky">
+    <div class="wrap two">
+      <div>
+        <h2>Book courts, lanes and rooms</h2>
+        <p class="sub">All reservations and payments now go through the club's member portal, on the web or in the iPhone app.</p>
         <div class="actions">
           <a class="btn primary" href="https://rbswim.clubautomation.com/">Open the member portal</a>
           <a class="btn" href="https://rbswim.clubautomation.com/member-portal/create-account">First time? Set up access</a>
         </div>
-        <p class="label" style="margin-top:16px"><a href="https://apps.apple.com/us/app/id6446954315">Get the RB Swim and Tennis Club app for iPhone</a></p>
-        <div class="howto">
-          <h3>How to book</h3>
-          <ol>
-            <li><span><b>Set up access once.</b> Use <a href="https://rbswim.clubautomation.com/member-portal/create-account">first-time setup</a> to make your member login.</span></li>
-            <li><span><b>Sign in.</b> Use that login on the member portal or in the iPhone app.</span></li>
-            <li><span><b>Pick and book.</b> Choose a court, lane or room, then a time.</span></li>
-            <li><span><b>Bringing guests?</b> They check in at the back office with you.</span></li>
-          </ol>
-          <p>Trouble signing in? Call the front desk at <a href="tel:+18584875002">858-487-5002</a>.</p>
-        </div>
+        <p class="app"><a href="https://apps.apple.com/us/app/id6446954315">Get the club app for iPhone</a></p>
+        <ol class="steps" aria-label="How to book">
+          <li><span><b>Set up access once</b>Make your member login with first-time setup.</span></li>
+          <li><span><b>Sign in</b>On the member portal or in the iPhone app.</span></li>
+          <li><span><b>Pick and book</b>Choose a court, lane or room, then a time.</span></li>
+        </ol>
+        <p class="help">Trouble signing in? Call the front desk at <a href="tel:+18584875002">858-487-5002</a>.</p>
       </div>
-      <div class="guests st" style="--i:1">
+      <div class="panel">
         <h3>Bringing guests</h3>
         <table>
           <tr><td>Guests per household, per day</td><td>Up to 7</td></tr>
@@ -309,41 +276,35 @@ html.prerise main>section:not(.cover),html.prerise footer{opacity:0}
           <tr><td>In the fitness center</td><td>2</td></tr>
           <tr><td>Tennis or pickleball guest pass</td><td>$8</td></tr>
         </table>
-        <p>Guests check in at the back office with a member present.</p>
+        <p class="note">Guests check in at the back office with a member present.</p>
       </div>
     </div>
   </section>
 
-  <section id="grounds" class="band">
+  <section id="club">
     <div class="wrap">
-      <div class="figures">
-        <div class="st" style="--i:0"><b>15</b><span>lit courts: 7 for tennis and 8 for pickleball</span></div>
-        <div class="st" style="--i:1"><b>3,000+</b><span>member families in Rancho Bernardo</span></div>
-        <div class="st" style="--i:2"><b>230</b><span>guests in our two largest rooms together</span></div>
-      </div>
+      <h2>What's on the grounds</h2>
+      <p class="sub">Fifteen lit courts, two pools and plenty more, all in one neighborhood club.</p>
+      <ul class="places">
+        <li><img src="https://static.wixstatic.com/media/92b04f_3c8b27aa27d742d0ba6083ccb6faa511~mv2.jpg/v1/fill/w_640,h_427,al_c,q_80,enc_auto/tennis.jpg" width="640" height="427" alt="A tennis court at the club" loading="lazy"><h3>Tennis</h3><p>Seven lit courts, open until 10 pm.</p></li>
+        <li><img src="https://static.wixstatic.com/media/92b04f_0059def7bb934e3f912763322742749f~mv2.jpg/v1/fill/w_640,h_427,al_c,q_80,enc_auto/pickleball.jpg" width="640" height="427" alt="The club's pickleball courts" loading="lazy"><h3>Pickleball</h3><p>Eight lit courts.</p></li>
+        <li><img src="https://static.wixstatic.com/media/92b04f_a8f2e35dd4484c4ca5a3681cdb452cbf~mv2.jpg/v1/fill/w_640,h_427,al_c,q_80,enc_auto/pools.jpg" width="640" height="427" alt="One of the club's pools" loading="lazy"><h3>Pools</h3><p>Two pools, a wading pool for toddlers and the adults-only Club 21 pool.</p></li>
+        <li><img src="https://static.wixstatic.com/media/92b04f_e04c8319d2ce4d80816e372e77bd6468~mv2.jpg/v1/fill/w_640,h_427,al_c,q_80,enc_auto/spa.jpg" width="640" height="427" alt="A hot tub beside the pool" loading="lazy"><h3>Spas and saunas</h3><p>Two hot tubs, saunas, changing rooms and lockers.</p></li>
+        <li><img src="https://static.wixstatic.com/media/92b04f_6c7bb784a9ee424d83da078311acaa21~mv2.jpg/v1/fill/w_640,h_427,al_c,q_80,enc_auto/fitness.jpg" width="640" height="427" alt="Machines and weights in the fitness center" loading="lazy"><h3>Fitness center</h3><p>Ages 13 to 16 come with an adult.</p></li>
+        <li><img src="https://static.wixstatic.com/media/92b04f_3d8bc5ac9ebf492eb39404095fc21590~mv2.jpg/v1/fill/w_640,h_427,al_c,q_80,enc_auto/basketball.jpg" width="640" height="427" alt="The lit basketball court" loading="lazy"><h3>Racquetball and basketball</h3><p>One court for each, the basketball court lit.</p></li>
+        <li><img src="https://static.wixstatic.com/media/92b04f_317578ac19e64b27827e345444864c79~mv2.jpg/v1/fill/w_640,h_427,al_c,q_80,enc_auto/woodshop.jpg" width="640" height="427" alt="Tools and benches in the woodshop" loading="lazy"><h3>Woodshop</h3><p>1,500 square feet, run by the RB Woodcrafters.</p></li>
+        <li><img src="https://static.wixstatic.com/media/92b04f_06c54ede46c14ff8ade3a15506b320d4~mv2.jpg/v1/fill/w_640,h_427,al_c,q_80,enc_auto/playground.jpg" width="640" height="427" alt="The club playground" loading="lazy"><h3>Playground and library</h3><p>A playground for little ones and a small free library.</p></li>
+      </ul>
+      <p class="swipe">Swipe to see more.</p>
+      <p class="classes"><b>Classes run all week:</b> tennis, pickleball, swimming, taekwondo, yoga, tai chi, line dancing and more. Non-members are welcome in every class except swim lessons.</p>
     </div>
   </section>
-  <section class="grounds wrap" aria-labelledby="groundsHead">
-    <div class="head st" style="--i:0"><span class="num">02</span><h2 id="groundsHead">The grounds</h2></div>
-    <ul class="directory st" style="--i:1" id="directory">
-      <li class="lane" aria-hidden="true"><i></i><b></b></li>
-      <li><h3>Tennis</h3><p>Seven lit courts, open until 10 pm.</p><img src="https://static.wixstatic.com/media/92b04f_3c8b27aa27d742d0ba6083ccb6faa511~mv2.jpg/v1/fill/w_400,h_267,al_c,q_80,enc_auto/tennis.jpg" width="400" height="267" alt="A tennis court at the club" loading="lazy"></li>
-      <li><h3>Pickleball</h3><p>Eight lit courts.</p><img src="https://static.wixstatic.com/media/92b04f_0059def7bb934e3f912763322742749f~mv2.jpg/v1/fill/w_400,h_267,al_c,q_80,enc_auto/pickleball.jpg" width="400" height="267" alt="The club's pickleball courts" loading="lazy"></li>
-      <li><h3>Pools</h3><p>Two pools and a toddler wading pool, plus the Club 21 pool and spa for adults.</p><img src="https://static.wixstatic.com/media/92b04f_a8f2e35dd4484c4ca5a3681cdb452cbf~mv2.jpg/v1/fill/w_400,h_267,al_c,q_80,enc_auto/pools.jpg" width="400" height="267" alt="One of the club's pools" loading="lazy"></li>
-      <li><h3>Spas and saunas</h3><p>Two hot tubs, saunas, changing rooms and lockers.</p><img src="https://static.wixstatic.com/media/92b04f_e04c8319d2ce4d80816e372e77bd6468~mv2.jpg/v1/fill/w_400,h_267,al_c,q_80,enc_auto/spa.jpg" width="400" height="267" alt="A hot tub beside the pool" loading="lazy"></li>
-      <li><h3>Fitness center</h3><p>Ages 13 to 16 come with an adult.</p><img src="https://static.wixstatic.com/media/92b04f_6c7bb784a9ee424d83da078311acaa21~mv2.jpg/v1/fill/w_400,h_267,al_c,q_80,enc_auto/fitness.jpg" width="400" height="267" alt="Machines and weights in the fitness center" loading="lazy"></li>
-      <li><h3>Racquetball and basketball</h3><p>A racquetball court and a lit basketball court.</p><img src="https://static.wixstatic.com/media/92b04f_3d8bc5ac9ebf492eb39404095fc21590~mv2.jpg/v1/fill/w_400,h_267,al_c,q_80,enc_auto/basketball.jpg" width="400" height="267" alt="The lit basketball court" loading="lazy"></li>
-      <li><h3>Woodshop</h3><p>1,500 square feet, run by the RB Woodcrafters.</p><img src="https://static.wixstatic.com/media/92b04f_317578ac19e64b27827e345444864c79~mv2.jpg/v1/fill/w_400,h_267,al_c,q_80,enc_auto/woodshop.jpg" width="400" height="267" alt="Tools and benches in the woodshop" loading="lazy"></li>
-      <li><h3>Playground and library</h3><p>A playground for little ones and a small free library.</p><img src="https://static.wixstatic.com/media/92b04f_06c54ede46c14ff8ade3a15506b320d4~mv2.jpg/v1/fill/w_400,h_267,al_c,q_80,enc_auto/playground.jpg" width="400" height="267" alt="The club playground" loading="lazy"></li>
-    </ul>
-    <p class="classes st" style="--i:2"><b>Classes</b> run all week: tennis, pickleball, swimming, taekwondo, yoga, tai chi, line dancing and more. Non-members are welcome in every class except swim lessons.</p>
-  </section>
 
-  <section id="rooms" class="rooms">
+  <section id="rooms" class="band-sand">
     <div class="wrap">
-      <div class="head st" style="--i:0"><span class="num">03</span><h2>Rooms for your event</h2></div>
-      <p class="lede st" style="--i:1">Members can rent a room for up to six hours, setup included. A signed contract and deposit hold the date.</p>
-      <table class="rates st" style="--i:2">
+      <h2>Rooms for your next party</h2>
+      <p class="sub">Members can rent a room for up to six hours, setup included. A signed contract and deposit hold the date.</p>
+      <table class="rates">
         <thead><tr><th scope="col">Room</th><th scope="col">Guests</th><th scope="col">Rate</th></tr></thead>
         <tbody>
           <tr><td>Multipurpose Rooms 1 and 2<small>Book one or both</small><small class="seats">115 guests each, 230 together</small></td><td>115 each, 230 together</td><td>$450 each<small>$900 for both</small></td></tr>
@@ -354,24 +315,24 @@ html.prerise main>section:not(.cover),html.prerise footer{opacity:0}
           <tr><td>Multipurpose Rooms 4 and 5<small>Meetings and small groups</small></td><td></td><td>$40 an hour</td></tr>
         </tbody>
       </table>
-      <div class="after st" style="--i:3">
+      <div class="after">
         <a class="btn" href="mailto:rbstcroomrental@gmail.com">Ask about a date</a>
         <span>Projector $40, TV $50.</span>
       </div>
     </div>
   </section>
 
-  <section id="membership" class="wrap">
-    <div class="intro">
-      <div class="st" style="--i:0">
-        <div class="head"><span class="num">04</span><h2>Membership</h2></div>
-        <p class="lede">Homes in the club's area come with membership. Neighbors across Rancho Bernardo can join as associate members.</p>
+  <section id="membership">
+    <div class="wrap two">
+      <div>
+        <h2>Become a member</h2>
+        <p class="sub">Homes in the club's area come with membership. Neighbors across Rancho Bernardo can join as associate members.</p>
         <div class="welcome">
           <p>New to the neighborhood? Lorie Teagno will get you set up.</p>
           <a class="btn primary" href="mailto:rbstcwelcome@gmail.com">Email Lorie</a>
         </div>
       </div>
-      <ul class="classes-list st" style="--i:1">
+      <ul class="kinds">
         <li><b>Class A</b><span>Unlimited use of the club.</span></li>
         <li><b>Class B</b><span>Six visits per household each year.</span></li>
         <li><b>Associate</b><span>For Rancho Bernardo residents outside the club's area. No vote.</span></li>
@@ -382,13 +343,13 @@ html.prerise main>section:not(.cover),html.prerise footer{opacity:0}
 
 <footer id="visit">
   <div class="wrap">
-    <div class="visit">
-      <figure class="st" style="--i:0">
+    <div class="visit two">
+      <figure>
         <img src="https://static.wixstatic.com/media/92b04f_1fc790eebcb34d3d893496e6d7722b7e~mv2.jpg/v1/fill/w_1200,h_800,al_c,q_80,enc_auto/aerial.jpg" width="1200" height="800" alt="Aerial view of the club's courts, pools and clubhouse" loading="lazy">
         <figcaption>The club from above: courts, pools and the clubhouse.</figcaption>
       </figure>
-      <div class="st" style="--i:1">
-        <div class="head"><span class="num">05</span><h2>Visit the club</h2></div>
+      <div>
+        <h2>Come see us</h2>
         <p class="addr">16955 Bernardo Oaks Dr.<br>San Diego, CA 92128</p>
         <p class="lines"><a href="tel:+18584875002">858-487-5002</a><a href="mailto:rbstcwelcome@gmail.com">rbstcwelcome@gmail.com</a></p>
         <table class="hours">
@@ -408,7 +369,7 @@ html.prerise main>section:not(.cover),html.prerise footer{opacity:0}
       </div>
     </div>
     <div class="fine">
-      <span>Rancho Bernardo Swim &amp; Tennis Club · A smoke-free club</span>
+      <span>Rancho Bernardo Swim &amp; Tennis Club, a smoke-free club</span>
       <a href="https://www.rbstc.com/">Current site, newsletter and club rules</a>
     </div>
   </div>
@@ -423,38 +384,24 @@ html.prerise main>section:not(.cover),html.prerise footer{opacity:0}
 {
 const topbar=document.getElementById('top'),sheet=document.getElementById('sheet'),menuBtn=document.getElementById('menuBtn');
 const still=matchMedia('(prefers-reduced-motion: reduce)').matches;
-
-/* full-screen index menu on phones */
 const setMenu=open=>{sheet.classList.toggle('open',open);menuBtn.setAttribute('aria-expanded',open);menuBtn.textContent=open?'Close':'Menu';document.body.style.overflow=open?'hidden':''};
 menuBtn.addEventListener('click',()=>setMenu(!sheet.classList.contains('open')));
 sheet.addEventListener('click',e=>{if(e.target.closest('a'))setMenu(false)});
 document.addEventListener('keydown',e=>{if(e.key==='Escape')setMenu(false)});
 if(new URLSearchParams(location.search).get('open')==='1')setMenu(true);
 
-/* the bar settles once scrolled */
-const onScroll=()=>topbar.classList.toggle('scrolled',scrollY>20);
+const onScroll=()=>topbar.classList.toggle('scrolled',topbar.getBoundingClientRect().top<=0&&scrollY>80);
 addEventListener('scroll',onScroll,{passive:true});onScroll();
 
-/* section in view */
 const links=[...document.querySelectorAll('[data-s]')];
 const spy=new IntersectionObserver(es=>{for(const e of es)if(e.isIntersecting)for(const a of links)a.setAttribute('aria-current',a.dataset.s===e.target.id)},{rootMargin:'-45% 0px -50% 0px'});
 for(const id of new Set(links.map(a=>a.dataset.s))){const el=document.getElementById(id);if(el)spy.observe(el)}
-const groundsBody=document.querySelector('.grounds');
-new IntersectionObserver(es=>{for(const e of es)if(e.isIntersecting)for(const a of links)a.setAttribute('aria-current',a.dataset.s==='grounds')},{rootMargin:'-45% 0px -50% 0px'}).observe(groundsBody);
 
-/* reveal */
 if(!still&&'IntersectionObserver' in window){
   const rise=new IntersectionObserver(es=>{for(const e of es)if(e.isIntersecting){e.target.classList.add('shown');rise.unobserve(e.target)}},{rootMargin:'0px 0px -6% 0px'});
-  for(const el of document.querySelectorAll('main>section:not(.cover),footer')){el.classList.add('rise');rise.observe(el)}
+  for(const el of document.querySelectorAll('main>section:not(.hero),footer .visit')){el.classList.add('rise');rise.observe(el)}
 }
 document.documentElement.classList.remove('prerise');
-
-/* signature: the pool's lane line draws down the directory with the scroll and ends in the T */
-const dir=document.getElementById('directory'),lane=dir.querySelector('.lane');
-if(!still){
-  const drawLane=()=>{const r=dir.getBoundingClientRect();const p=Math.min(1,Math.max(0,(innerHeight*.62-r.top)/(r.height-30)));lane.style.setProperty('--p',p.toFixed(4));lane.style.setProperty('--t',p>.985?1:0)};
-  addEventListener('scroll',drawLane,{passive:true});addEventListener('resize',drawLane);drawLane();
-}
 
 /* today's hours, in the club's own time zone, with the next holiday if one is close */
 (function(){
@@ -466,13 +413,11 @@ if(!still){
   const list=Y=>[[Date.UTC(Y,0,1),"New Year's Day","noon to 5 pm"],[easter(Y),'Easter','noon to 6 pm'],[thanks(Y),'Thanksgiving','6 am to noon'],[Date.UTC(Y,11,24),'Christmas Eve','6 am to noon'],[Date.UTC(Y,11,25),'Christmas Day','closed'],[Date.UTC(Y,11,31),"New Year's Eve",'6 am to noon']];
   const now=Date.UTC(y,m-1,d),day=864e5,all=list(y).concat(list(y+1));
   const hit=all.find(h=>h[0]===now),next=all.find(h=>h[0]>now&&h[0]-now<=14*day);
-  const cap=s=>s.charAt(0).toUpperCase()+s.slice(1);
-  let html=hit?(hit[2]==='closed'?'<b>Closed today for '+hit[1]+'</b>':'<b>Open today, '+hit[2]+'</b><span>'+hit[1]+' hours.</span>'):'<b>Open today, 6 am to 10 pm</b><span>Pools and spa close at 9:30 pm.</span>';
+  let html=hit?(hit[2]==='closed'?'<b>Closed today for '+hit[1]+'.</b>':'<b>Open today, '+hit[2]+'.</b> '+hit[1]+' hours.'):'<b>Open today, 6 am to 10 pm.</b> Pools and spa close at 9:30 pm.';
   if(next)html+='<span class="soon">'+next[1]+': '+(next[2]==='closed'?'closed':next[2])+'.</span>';
   el.innerHTML=html;
 })();
 
-/* phone bar: hidden while the hero's own button is on screen, kept on the visible bottom, away while typing */
 const dock=document.querySelector('.dock'),vv=window.visualViewport;let heroSeen=true;
 const typing=()=>{const a=document.activeElement;return !!(a&&a.matches('input,textarea,select'))};
 const placeDock=()=>{let y=0;if(vv&&vv.scale<1.02){const gap=Math.round(innerHeight-vv.height-vv.offsetTop);if(Math.abs(gap)>2&&Math.abs(gap)<innerHeight/2)y=-gap}dock.style.setProperty('--dock-y',y+'px');dock.classList.toggle('away',typing()||heroSeen)};
