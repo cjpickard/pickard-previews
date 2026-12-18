@@ -40,7 +40,7 @@
   --container:1240px; --gutter:clamp(18px,4vw,48px);
   --strip:52px; --bot:max(10px,env(safe-area-inset-bottom));
   --ease:cubic-bezier(.2,.8,.2,1);
-  --nf:clamp(3.4rem,1.2rem + 8.6vw,9.2rem);
+  --nf:clamp(3.4rem,1.2rem + 7.4vw,8.4rem);
 }
 *,*::before,*::after{box-sizing:border-box}
 html{overflow-x:clip;scroll-behavior:smooth;scroll-padding-top:calc(var(--strip) + 24px);-webkit-text-size-adjust:100%}
@@ -67,7 +67,8 @@ section{padding-block:clamp(72px,9vw,136px)}
 .banner{background:var(--ink);color:var(--paper);font-size:.75rem;text-align:center;padding:6px 12px}
 
 /* the index strip: name, chapters with plate counts, one action. Inverts over photos. */
-.strip{position:sticky;top:0;z-index:30;height:var(--strip);mix-blend-mode:difference;color:#fff}
+.strip{position:sticky;top:0;z-index:30;height:var(--strip);color:var(--ink);transition:background-color .3s var(--ease),box-shadow .3s}
+.strip.past{background:rgb(236 235 230 / .84);-webkit-backdrop-filter:blur(16px) saturate(140%);backdrop-filter:blur(16px) saturate(140%);box-shadow:0 1px 0 var(--rule)}
 .strip .wrap{height:100%;display:grid;grid-template-columns:minmax(0,1fr) auto minmax(0,1fr);align-items:center;gap:24px}
 .strip .nm{font-family:var(--font-display);font-size:1.3rem;text-decoration:none;white-space:nowrap;opacity:0;translate:0 6px;transition:opacity .4s var(--ease),translate .4s var(--ease);pointer-events:none}
 .strip.past .nm{opacity:1;translate:0 0;pointer-events:auto}
