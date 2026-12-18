@@ -46,31 +46,33 @@ a{color:inherit}
 .quiet:hover{border-color:var(--ink)}
 .menu-btn{display:none;background:none;border:1px solid var(--rule);border-radius:2px;min-height:44px;padding:0 16px;font:500 15px var(--body);color:var(--ink)}
 
-/* First screen: the sermon title */
-.title{padding:clamp(40px,7vh,84px) 0 clamp(56px,9vh,104px)}
-.title .wrap{display:grid;grid-template-columns:minmax(0,1fr) 300px;gap:clamp(40px,7vw,110px);align-items:center}
+/* One stage: the title, the three points, and the reel that stays */
+.stage{display:grid;grid-template-columns:minmax(0,1fr) 280px;column-gap:clamp(48px,6vw,96px)}
+.lead{grid-column:1;grid-row:1;padding:clamp(40px,7vh,84px) 0 clamp(56px,9vh,104px)}
 .preacher{font-size:15px;color:var(--ink-2);margin-bottom:22px}
-h1{font:400 clamp(46px,6.4vw,88px)/1.02 var(--display);letter-spacing:-.012em}
+h1{font:400 clamp(46px,6vw,84px)/1.02 var(--display);letter-spacing:-.012em}
 h1 span{display:block}
-
 .lede{font-size:clamp(18px,1.5vw,20px);line-height:1.55;max-width:34em;margin:28px 0 34px;color:var(--ink)}
 .acts{display:flex;align-items:center;gap:26px;flex-wrap:wrap}
 
-.clip{margin:0}
+/* The reel */
+.reel{grid-column:2;grid-row:1 / span 2;padding:clamp(40px,7vh,84px) 0 64px}
+.reel-slot{position:sticky;top:calc(var(--bar) + 28px)}
+.reel-fig{margin:0}
 .frame{aspect-ratio:9/16;width:100%;border-radius:3px;overflow:hidden;background:var(--night);position:relative;box-shadow:0 30px 60px -30px rgba(27,26,23,.45),0 0 0 1px rgba(27,26,23,.08)}
 .frame video{display:block;width:100%;height:100%;object-fit:cover;object-position:50% 30%}
-.sound{position:absolute;right:12px;bottom:12px;min-height:36px;padding:0 14px;border:0;border-radius:2px;font:500 13.5px/1 var(--body);color:#f6f3ec;cursor:pointer;
-  background:rgba(29,38,53,.55);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);box-shadow:inset 0 0 0 1px rgba(255,255,255,.18)}
-.sound:hover{background:rgba(29,38,53,.75)}
-.has-clip{display:grid;grid-template-columns:minmax(0,1fr) 220px;column-gap:clamp(32px,5vw,64px);align-items:start}
-.has-clip>*{grid-column:1}
-.has-clip .side{grid-column:2;grid-row:1 / span 4;margin-top:6px}
-  background:radial-gradient(120% 70% at 50% 18%,rgba(236,231,221,.10),rgba(236,231,221,0) 60%)}
-.clip figcaption{font-size:13.5px;color:var(--ink-2);margin-top:12px}
+.hold{position:absolute;right:10px;bottom:10px;min-height:34px;padding:0 13px;border:0;border-radius:2px;font:500 13px/1 var(--body);color:#f6f3ec;cursor:pointer;
+  background:rgba(29,38,53,.5);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);box-shadow:inset 0 0 0 1px rgba(255,255,255,.18)}
+.hold:hover{background:rgba(29,38,53,.72)}
+.cuts{display:flex;gap:4px;margin-top:14px}
+.cuts button{position:relative;height:16px;padding:0;border:0;background:none;cursor:pointer}
+.cuts button::before{content:"";position:absolute;left:0;right:0;top:7px;height:2px;background:var(--rule)}
+.cuts i{position:absolute;left:0;top:7px;height:2px;width:0;background:var(--accent)}
+.reel-fig figcaption{font-size:13.5px;color:var(--ink-2);margin-top:6px}
+.back{display:none}
 
 /* The three points with the outline in the margin */
-.points{border-top:1px solid var(--rule)}
-.points>.wrap{display:grid;grid-template-columns:220px minmax(0,1fr);gap:clamp(32px,6vw,90px)}
+.points{grid-column:1;grid-row:2;border-top:1px solid var(--rule);display:grid;grid-template-columns:170px minmax(0,1fr);gap:clamp(28px,4vw,56px)}
 .outline{position:sticky;top:calc(var(--bar) + 40px);align-self:start;padding-top:72px;list-style:none;padding-left:0}
 .outline li{position:relative;padding:9px 0 9px 18px}
 .outline a{text-decoration:none;color:var(--ink-2);font-size:15px;transition:color .4s}
@@ -89,7 +91,7 @@ h2{font:400 clamp(34px,3.6vw,50px)/1.08 var(--display);letter-spacing:-.008em;ma
 .talks span{font-size:14px;color:var(--ink-2);white-space:nowrap}
 
 /* Tonal band for the story */
-.band{background:var(--paper-2);border-radius:3px;margin:28px 0;padding:64px clamp(28px,4vw,56px);border-bottom:0}
+.band{background:var(--paper-2);border-radius:3px;margin:28px 0;padding:56px clamp(24px,3vw,44px);border-bottom:0}
 .point.band+.point{border-top:0}
 
 /* The invitation */
@@ -125,14 +127,18 @@ footer small{display:block;margin-top:14px;color:var(--ink-2);font-size:13.5px}
 @media (max-width:900px){
   .bar nav{display:none}
   .menu-btn{display:inline-flex;align-items:center}
-  .title .wrap{grid-template-columns:1fr;gap:40px}
-  .title .wrap{gap:0}
-  .title .wrap>div{display:contents}
-  .preacher{order:0} .title h1{order:1} .title .clip{order:2;margin:28px 0 4px} .lede{order:3} .acts{order:4}
-  .title .frame{aspect-ratio:3/4}
-  .has-clip{display:block}
-  .has-clip .side{max-width:260px;margin-top:36px}
-  .points>.wrap{grid-template-columns:1fr;gap:0}
+  .stage{display:flex;flex-direction:column}
+  .lead{display:contents}
+  .preacher{order:0;margin-top:36px} h1{order:1} .reel{order:2;padding:28px 0 0} .lede{order:3} .acts{order:4;margin-bottom:56px} .points{order:5}
+  .reel-slot{position:relative;top:auto}
+  .reel .frame{aspect-ratio:3/4}
+  .points{display:block}
+  .reel-fig.mini{position:fixed;right:12px;bottom:84px;width:92px;z-index:31;animation:pop .4s cubic-bezier(.2,.7,.2,1)}
+  .reel-fig.mini .frame{aspect-ratio:9/16;box-shadow:0 14px 30px -10px rgba(27,26,23,.55),0 0 0 1px rgba(255,255,255,.4)}
+  .reel-fig.mini .cuts,.reel-fig.mini figcaption,.reel-fig.mini .hold{display:none}
+  .reel-fig.mini .back{display:block;position:absolute;inset:0;background:none;border:0;cursor:pointer}
+  .reel-fig.mini.away{opacity:0;pointer-events:none}
+  @keyframes pop{from{opacity:0;transform:translateY(12px) scale(.9)}to{opacity:1;transform:none}}
   .outline{display:none}
   .point{padding:56px 0 60px}
   .band{margin:0 calc(var(--gut) * -1);border-radius:0;padding:56px var(--gut)}
@@ -155,6 +161,7 @@ footer small{display:block;margin-top:14px;color:var(--ink-2);font-size:13.5px}
   html{scroll-behavior:auto}
   .rise{opacity:1;transform:none;transition:none}
   .outline li::before,.dock,.bar{transition:none}
+  .reel-fig.mini{animation:none}
 }
 </style>
 </head>
@@ -182,36 +189,39 @@ footer small{display:block;margin-top:14px;color:var(--ink-2);font-size:13.5px}
 </div>
 
 <main id="top">
-  <section class="title">
-    <div class="wrap">
-      <div>
-        <p class="preacher rise">Christopher Hilken, senior pastor of College Avenue Church, San Diego</p>
-        <h1 class="rise"><span>Hard questions,</span><span>deep grief,</span><span>good grace</span></h1>
-        <p class="lede rise">Chris is a pastor, an apologist and a father of five who knows grief from the inside. He speaks and coaches on the reasons for faith, on loss, and on the gospel that holds both.</p>
-        <div class="acts rise" id="heroActs">
-          <a class="btn" href="#invite">Invite Chris to speak</a>
-          <a class="quiet" href="#questions">See his talks</a>
-        </div>
+  <div class="stage wrap">
+    <div class="lead">
+      <p class="preacher rise">Christopher Hilken, senior pastor of College Avenue Church, San Diego</p>
+      <h1 class="rise"><span>Hard questions,</span><span>deep grief,</span><span>good grace</span></h1>
+      <p class="lede rise">Chris is a pastor, an apologist and a father of five who knows grief from the inside. He speaks and coaches on the reasons for faith, on loss, and on the gospel that holds both.</p>
+      <div class="acts rise" id="heroActs">
+        <a class="btn" href="#invite">Invite Chris to speak</a>
+        <a class="quiet" href="#questions">See his talks</a>
       </div>
-      <figure class="clip rise">
-        <div class="frame">
-          <video src="chris-preaching.mp4" poster="chris-preaching.jpg" muted playsinline loop autoplay preload="metadata" aria-label="Chris preaching"></video>
-          <button class="sound" type="button" aria-pressed="false">Sound on</button>
-        </div>
-        <figcaption>Chris preaching</figcaption>
-      </figure>
     </div>
-  </section>
 
-  <div class="points">
-    <div class="wrap">
+    <aside class="reel" aria-label="Chris preaching">
+      <div class="reel-slot" id="reelSlot">
+        <figure class="reel-fig" id="reel">
+          <div class="frame">
+            <video id="reelVid" src="chris-reel.mp4" poster="chris-reel.jpg" muted playsinline loop autoplay preload="auto" aria-label="Chris preaching, four moments cut together"></video>
+            <button class="hold" id="hold" type="button">Pause</button>
+            <button class="back" id="back" type="button" aria-label="Back to the video"></button>
+          </div>
+          <div class="cuts" id="cuts" aria-label="Jump to a moment"></div>
+          <figcaption>Chris preaching</figcaption>
+        </figure>
+      </div>
+    </aside>
+
+    <div class="points">
       <ol class="outline" aria-label="On this page">
         <li><a href="#questions"><span class="n">I</span>Hard questions</a></li>
         <li><a href="#grief"><span class="n">II</span>Deep grief</a></li>
         <li><a href="#grace"><span class="n">III</span>Good grace</a></li>
       </ol>
       <div>
-        <section class="point has-clip" id="questions">
+        <section class="point" id="questions">
           <span class="num rise">I</span>
           <h2 class="rise">Reasons to believe</h2>
           <p class="rise">Chris is a trained apologist and teaches theology and apologetics at Summit Bible College. He takes the honest objections seriously and answers them plainly, for skeptics and for believers who have quietly wondered.</p>
@@ -220,28 +230,16 @@ footer small{display:block;margin-top:14px;color:var(--ink-2);font-size:13.5px}
             <li>Is there good reason to believe God exists?<span>Class</span></li>
             <li>Why is there suffering?<span>High Desert Church</span></li>
           </ol>
-          <figure class="clip side rise">
-            <div class="frame">
-              <video src="chris-questions.mp4" poster="chris-questions.jpg" muted playsinline loop preload="none" aria-label="Chris preaching"></video>
-              <button class="sound" type="button" aria-pressed="false">Sound on</button>
-            </div>
-          </figure>
         </section>
 
-        <section class="point band has-clip" id="grief">
+        <section class="point band" id="grief">
           <span class="num rise">II</span>
           <h2 class="rise">Grief he has walked</h2>
           <p class="rise">In 2021 Chris's wife, Paige, died by suicide after a serious medical diagnosis. He stepped away from ministry for a year to grieve and to walk their five children through it, then came back to the pulpit.</p>
           <p class="rise">He now counsels people through loss, one on one and in groups, and speaks to churches about grief without easy answers.</p>
-          <figure class="clip side rise">
-            <div class="frame">
-              <video src="chris-grief.mp4" poster="chris-grief.jpg" muted playsinline loop preload="none" aria-label="Chris preaching"></video>
-              <button class="sound" type="button" aria-pressed="false">Sound on</button>
-            </div>
-          </figure>
         </section>
 
-        <section class="point has-clip" id="grace">
+        <section class="point" id="grace">
           <span class="num rise">III</span>
           <h2 class="rise">The gospel, preached plainly</h2>
           <p class="rise">Before College Avenue, Chris spent ten years at North Coast Church as a teaching pastor and young adult leader. He also co-leads Dad Tired, a podcast and movement for Christian fathers, with Jerrad Lopes.</p>
@@ -250,12 +248,6 @@ footer small{display:block;margin-top:14px;color:var(--ink-2);font-size:13.5px}
             <li>The peace Jesus offers, and the peace the world offers<span>Sermon</span></li>
             <li>God's will is often messy: the Christmas story<span>Sermon</span></li>
           </ol>
-          <figure class="clip side rise">
-            <div class="frame">
-              <video src="chris-teaching.mp4" poster="chris-teaching.jpg" muted playsinline loop preload="none" aria-label="Chris teaching"></video>
-              <button class="sound" type="button" aria-pressed="false">Sound on</button>
-            </div>
-          </figure>
         </section>
       </div>
     </div>
@@ -311,7 +303,7 @@ history.scrollRestoration='manual'; window.scrollTo(0,0);
 const bar=document.getElementById('bar');
 addEventListener('scroll',()=>bar.classList.toggle('settled',scrollY>8),{passive:true});
 const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}}),{threshold:.15});
-document.querySelectorAll('.rise').forEach((el,i)=>{el.style.transitionDelay=(el.closest('.title')?i*90:0)+'ms';io.observe(el)});
+document.querySelectorAll('.rise').forEach((el,i)=>{el.style.transitionDelay=(el.closest('.lead')?i*90:0)+'ms';io.observe(el)});
 const lis=[...document.querySelectorAll('.outline li')];
 const ids=['questions','grief','grace'];
 const po=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){const k=ids.indexOf(e.target.id);lis.forEach((l,j)=>l.classList.toggle('on',j===k))}}),{rootMargin:'-45% 0px -50% 0px'});
@@ -324,12 +316,24 @@ const sheet=document.getElementById('sheet'),mb=document.getElementById('menuBtn
 mb.onclick=()=>{sheet.classList.add('open');mb.setAttribute('aria-expanded','true')};
 const close=()=>{sheet.classList.remove('open');mb.setAttribute('aria-expanded','false')};
 document.getElementById('menuClose').onclick=close;sheet.querySelectorAll('a').forEach(a=>a.onclick=close);
-const still=matchMedia('(prefers-reduced-motion: reduce)').matches;
-const vids=[...document.querySelectorAll('.frame video')];
-vids.forEach(v=>{v.removeAttribute('autoplay');const b=v.nextElementSibling;
-  new IntersectionObserver(([e])=>{if(e.isIntersecting){if(!still||!v.muted)v.play().catch(()=>{})}else v.pause()},{threshold:.35}).observe(v);
-  b.onclick=()=>{const on=v.muted;vids.forEach(o=>{o.muted=true;o.nextElementSibling.textContent='Sound on';o.nextElementSibling.setAttribute('aria-pressed','false')});
-    if(on){v.muted=false;v.play().catch(()=>{});b.textContent='Sound off';b.setAttribute('aria-pressed','true')}}});
+const still=matchMedia('(prefers-reduced-motion: reduce)').matches,phone=matchMedia('(max-width:900px)');
+const vid=document.getElementById('reelVid'),hold=document.getElementById('hold'),cutsEl=document.getElementById('cuts');
+const marks=[0,11.45,22.1,29.92,39.3];let bars=[];
+for(let k=0;k<4;k++){const b=document.createElement('button');b.type='button';b.style.flex=(marks[k+1]-marks[k]);b.setAttribute('aria-label','Moment '+(k+1)+' of 4');
+  b.innerHTML='<i></i>';b.onclick=()=>{vid.currentTime=marks[k]+.05;vid.play().catch(()=>{});setHold()};cutsEl.appendChild(b);bars.push(b.firstChild)}
+const setHold=()=>hold.textContent=vid.paused?'Play':'Pause';
+hold.onclick=()=>{vid.paused?vid.play().catch(()=>{}):vid.pause();setHold()};
+if(still){vid.removeAttribute('autoplay');vid.pause()}
+vid.addEventListener('play',setHold);vid.addEventListener('pause',setHold);
+(function tick(){const t=vid.currentTime;bars.forEach((b,k)=>{const f=Math.min(1,Math.max(0,(t-marks[k])/(marks[k+1]-marks[k])));b.style.width=(f*100)+'%'});requestAnimationFrame(tick)})();
+const reel=document.getElementById('reel'),slot=document.getElementById('reelSlot');
+let past=false,atInvite=false;
+const setMini=()=>{const m=phone.matches&&past;if(m&&!reel.classList.contains('mini')){slot.style.height=slot.offsetHeight+'px';reel.classList.add('mini')}
+  if(!m&&reel.classList.contains('mini')){reel.classList.remove('mini');slot.style.height=''}reel.classList.toggle('away',atInvite)};
+new IntersectionObserver(([e])=>{past=!e.isIntersecting&&e.boundingClientRect.top<0;setMini()}).observe(slot);
+new IntersectionObserver(([e])=>{atInvite=e.isIntersecting;setMini()},{threshold:.05}).observe(document.getElementById('invite'));
+phone.addEventListener('change',setMini);
+document.getElementById('back').onclick=()=>slot.scrollIntoView({behavior:still?'auto':'smooth',block:'center'});
 document.getElementById('inviteForm').onsubmit=e=>{e.preventDefault();document.getElementById('sent').textContent='This is a preview, so nothing was sent.'};
 </script>
 </body>
