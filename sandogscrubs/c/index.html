@@ -1,0 +1,583 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>SD Scrubs | Property care and enhancement in San Diego</title>
+<meta name="description" content="SD Scrubs, formerly San Dog Scrubs, is a veteran-founded San Diego company that cleans, tends and finishes homes for homeowners and listing agents.">
+<meta name="robots" content="noindex">
+<link rel="canonical" href="https://sandogscrubs.com/">
+<meta property="og:type" content="website">
+<meta property="og:title" content="SD Scrubs | Property care and enhancement in San Diego">
+<meta property="og:description" content="From the curb to the pool: cleaning, landscaping, pool care and the finishing touches for San Diego homes and the agents who list them.">
+<meta property="og:image" content="https://i0.wp.com/sandogscrubs.com/wp-content/uploads/2026/08/IMG_9506.jpeg?w=1200">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#f3f5f2">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="preconnect" href="https://i0.wp.com">
+<link href="https://fonts.googleapis.com/css2?family=Literata:opsz,wght@7..72,400;7..72,500&family=Schibsted+Grotesk:wght@500&display=swap" rel="stylesheet">
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"HomeAndConstructionBusiness","name":"SD Scrubs","alternateName":"San Dog Scrubs","legalName":"San Dog Scrubs LLC","description":"Veteran-founded property maintenance and enhancement company in San Diego, California, for homeowners and real estate agents.","url":"https://sandogscrubs.com/","image":"https://i0.wp.com/sandogscrubs.com/wp-content/uploads/2026/08/IMG_9506.jpeg?w=1200","telephone":"+1-858-280-2990","email":"noah@sandogscrubs.com","founder":{"@type":"Person","name":"Noah Burroughs"},"areaServed":{"@type":"City","name":"San Diego","containedInPlace":{"@type":"State","name":"California"}},"sameAs":["https://www.instagram.com/sandogscrubs"],
+"hasOfferCatalog":{"@type":"OfferCatalog","name":"Property maintenance and enhancement","itemListElement":[
+{"@type":"OfferCatalog","name":"Interior and exterior cleaning","itemListElement":[
+{"@type":"Offer","itemOffered":{"@type":"Service","name":"Interior cleaning"}},
+{"@type":"Offer","itemOffered":{"@type":"Service","name":"House washing"}},
+{"@type":"Offer","itemOffered":{"@type":"Service","name":"Soft washing","description":"Low-pressure cleaning for stucco, wood and fascia"}},
+{"@type":"Offer","itemOffered":{"@type":"Service","name":"Roof cleaning","description":"Low-pressure removal of lichen, moss and algae from tile"}},
+{"@type":"Offer","itemOffered":{"@type":"Service","name":"Residential pressure washing"}},
+{"@type":"Offer","itemOffered":{"@type":"Service","name":"Commercial pressure washing"}},
+{"@type":"Offer","itemOffered":{"@type":"Service","name":"Window cleaning","description":"Water-fed poles, skylights and multi-story glass"}},
+{"@type":"Offer","itemOffered":{"@type":"Service","name":"Gutter cleaning"}},
+{"@type":"Offer","itemOffered":{"@type":"Service","name":"Solar panel cleaning","description":"Purified water"}}]},
+{"@type":"OfferCatalog","name":"Landscaping and pool cleaning","itemListElement":[
+{"@type":"Offer","itemOffered":{"@type":"Service","name":"Landscaping"}},
+{"@type":"Offer","itemOffered":{"@type":"Service","name":"Pool cleaning"}}]},
+{"@type":"OfferCatalog","name":"Property enhancement","itemListElement":[
+{"@type":"Offer","itemOffered":{"@type":"Service","name":"Property enhancement","description":"Listing preparation before photography, showings or close"}}]}]}}
+</script>
+<script>
+(function(){
+  if('scrollRestoration' in history) history.scrollRestoration='manual';
+  if(location.hash) history.replaceState(null,'',location.pathname+location.search);
+  addEventListener('load',function(){scrollTo(0,0)});
+  var d=document.documentElement;d.classList.add('js');
+  if('IntersectionObserver' in window && !matchMedia('(prefers-reduced-motion: reduce)').matches) d.classList.add('prerise');
+})();
+</script>
+<style>
+/* website-design-principles · SD Scrubs · direction C, the walkthrough
+   idea: the walk a crew makes around a property before it is shown, curb to finish, in order
+   look: sea-salt paper, deep sea ink, sand well, sea-blue route line; Schibsted Grotesk over Literata */
+:root{
+  color-scheme:light;
+  --paper:#f3f5f2; --paper-2:#e7ebe7; --sand:#ebe5da;
+  --ink:#0d2026; --ink-2:#1b343c; --ink-soft:#48585d;
+  --rule:rgb(13 32 38 / .13); --rule-strong:rgb(13 32 38 / .3);
+  --sea:#078ba0; --focus:#078ba0;
+  --shade:rgb(13 32 38 / .55); --lift:rgb(243 245 242 / .2);
+  --font-display:"Schibsted Grotesk",ui-sans-serif,system-ui,sans-serif;
+  --font-body:"Literata",Georgia,"Times New Roman",serif;
+  --radius:6px;
+  --rail:240px;
+  --container:1000px; --gutter:clamp(20px,4vw,48px);
+  --bar-h:58px;
+  --ease:cubic-bezier(.2,.8,.2,1);
+  --text-h1:clamp(2.6rem,1.2rem + 4vw,5rem);
+  --text-statement:clamp(1.55rem,1.05rem + 1.35vw,2.35rem);
+}
+*,*::before,*::after{box-sizing:border-box}
+html{overflow-x:clip;scroll-behavior:smooth;scroll-padding-top:calc(var(--bar-h) + 16px);-webkit-text-size-adjust:100%}
+body{margin:0;overflow-x:clip;background:var(--paper);color:var(--ink);font:400 17px/1.6 var(--font-body);font-optical-sizing:auto;-webkit-font-smoothing:antialiased}
+img{display:block;max-width:100%;height:auto}
+h1,h2,h3{margin:0;font-weight:500;overflow-wrap:break-word;min-width:0;text-wrap:balance}
+p{margin:0}
+p,li,figcaption,blockquote{text-wrap:pretty}
+a{color:inherit}
+button{font:inherit;color:inherit}
+:focus-visible{outline:2px solid var(--focus);outline-offset:3px}
+.wrap{max-width:var(--container);margin-inline:auto;padding-inline:var(--gutter)}
+.vh{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+
+/* preview banner */
+.banner{background:var(--paper-2);color:var(--ink-soft);font-size:.8125rem;line-height:1.4;text-align:center;padding:7px 12px}
+
+/* links: ink text, sea underline */
+.tlink{color:var(--ink);text-decoration:underline;text-decoration-color:var(--sea);text-decoration-thickness:1px;text-underline-offset:.28em;transition:text-decoration-color .2s var(--ease)}
+.tlink:hover{text-decoration-color:var(--ink)}
+
+/* buttons */
+.btn{display:inline-flex;align-items:center;justify-content:center;min-height:48px;padding:0 22px;border-radius:var(--radius);border:1px solid var(--ink);background:var(--ink);color:var(--paper);font:500 1rem/1 var(--font-display);text-decoration:none;white-space:nowrap;cursor:pointer;
+  box-shadow:inset 0 1px 0 var(--lift),0 8px 20px -12px var(--shade);transition:background-color .2s var(--ease),border-color .2s var(--ease),transform .12s var(--ease)}
+.btn:hover{background:var(--ink-2);border-color:var(--ink-2)}
+.btn:active{transform:scale(.98)}
+.btn.line{background:transparent;color:var(--ink);border-color:var(--rule-strong);box-shadow:none}
+.btn.line:hover{border-color:var(--ink);background:transparent}
+.btn.bar{display:flex;width:100%}
+
+/* ---------- the rail (desktop) ---------- */
+.rail{display:none}
+.route{position:relative;--k:0}
+.route ol{list-style:none;margin:0;padding:0}
+.route::before{content:"";position:absolute;left:4px;top:0;bottom:22px;width:1px;background:var(--rule-strong)}
+.route .fill{position:absolute;left:3.5px;top:0;width:2px;height:calc(100% - 22px);background:var(--sea);transform-origin:top;transform:scaleY(var(--k));transition:transform .7s var(--ease)}
+.route a{position:relative;display:grid;grid-template-columns:22px minmax(0,1fr);align-items:center;min-height:44px;padding-left:24px;text-decoration:none;color:var(--ink-soft);font-size:.96875rem;line-height:1.3;transition:color .25s var(--ease)}
+.route a .n{font-variant-numeric:tabular-nums}
+.route a::before{content:"";position:absolute;left:1.5px;top:50%;width:6px;height:6px;margin-top:-3px;border-radius:1px;background:var(--ink);opacity:0;transform:scale(.4);transition:opacity .3s var(--ease),transform .3s var(--ease)}
+.route a:hover{color:var(--ink)}
+.route a[aria-current=true]{color:var(--ink)}
+.route a[aria-current=true]::before{opacity:1;transform:none}
+.route a[aria-current=true] .t{font-weight:500}
+
+@media (min-width:1080px){
+  html{scroll-padding-top:32px}
+  body{padding-left:var(--rail)}
+  .rail{display:flex;flex-direction:column;justify-content:space-between;gap:32px;position:fixed;z-index:30;inset:0 auto 0 0;width:var(--rail);padding:30px 26px 28px 30px;background:var(--paper);border-right:1px solid var(--rule)}
+  .rail .mark{display:block;width:180px;transform-origin:left center;transition:transform .35s var(--ease)}
+  .rail.scrolled .mark{transform:scale(.9)}
+  .rail .act{display:grid;gap:12px;transition:opacity .4s var(--ease),transform .4s var(--ease)}
+  .js .rail .act.away{opacity:0;transform:translateY(6px);visibility:hidden;transition:opacity .3s var(--ease),transform .3s var(--ease),visibility 0s .3s}
+  .rail .act .btn{padding:0 12px;font-size:.9375rem}
+  .rail .act .tlink{display:flex;align-items:center;min-height:44px;font-size:.96875rem;font-variant-numeric:tabular-nums}
+  .phonebar,.dock,.panel{display:none!important}
+}
+@media (max-width:1079.98px){.rail{display:none}}
+
+/* ---------- phone chrome ---------- */
+.phonebar{position:sticky;top:0;z-index:40;height:var(--bar-h);background:var(--paper);border-bottom:1px solid var(--rule)}
+.phonebar .in{height:100%;display:flex;align-items:center;justify-content:space-between;gap:16px;padding-inline:var(--gutter)}
+.phonebar .mark{width:150px;transform-origin:left center;transition:transform .35s var(--ease)}
+.phonebar.scrolled .mark{transform:scale(.92)}
+.progress{position:absolute;left:0;right:0;top:0;height:2px;background:var(--sea);transform-origin:left;transform:scaleX(var(--p,0))}
+.menu-btn{min-height:44px;min-width:76px;padding:0 14px;border:1px solid var(--rule-strong);border-radius:var(--radius);background:transparent;font:500 .9375rem/1 var(--font-display);cursor:pointer}
+.menu-btn[aria-expanded=true]{border-color:var(--ink)}
+.panel{position:absolute;left:0;right:0;top:100%;background:var(--paper);border-bottom:1px solid var(--rule);box-shadow:0 24px 40px -28px var(--shade);padding:8px var(--gutter) 18px;display:none}
+.panel.open{display:block;animation:drop .28s var(--ease)}
+.panel ol{list-style:none;margin:0;padding:0}
+.panel a{display:grid;grid-template-columns:28px minmax(0,1fr);align-items:center;min-height:50px;padding-left:14px;border-left:2px solid transparent;text-decoration:none;color:var(--ink-soft);font-size:1.0625rem}
+.panel a .n{font-variant-numeric:tabular-nums}
+.panel a[aria-current=true]{color:var(--ink);border-left-color:var(--sea)}
+.panel a[aria-current=true] .t{font-weight:500}
+@keyframes drop{from{opacity:0;transform:translateY(-8px)}}
+
+.dock{position:fixed;z-index:40;left:0;right:0;bottom:0;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;padding:10px 12px max(10px,env(safe-area-inset-bottom));background:var(--paper);border-top:1px solid var(--rule);transition:transform .3s var(--ease),opacity .3s var(--ease)}
+.dock .btn{min-height:50px;padding:0 8px;font-size:.9375rem}
+.js .dock.away{transform:translateY(110%);opacity:0;pointer-events:none}
+@media (max-width:1079.98px){body{padding-bottom:calc(72px + env(safe-area-inset-bottom))}}
+
+/* ---------- first screen: the sentence, then the pool ---------- */
+.hero{padding-top:clamp(32px,4.4vw,60px);padding-bottom:clamp(56px,8vw,104px)}
+.hero h1{font-family:var(--font-display);font-size:var(--text-h1);line-height:1.02;letter-spacing:-.028em;max-width:13ch}
+.hero .line{margin-top:clamp(14px,1.6vw,22px);font-size:clamp(1.0625rem,.98rem + .35vw,1.3125rem);line-height:1.5;color:var(--ink-soft);max-width:40em}
+.hero .acts{display:flex;flex-wrap:wrap;align-items:center;gap:12px 28px;margin-top:clamp(22px,2.6vw,32px)}
+.hero .acts .tlink{display:inline-flex;align-items:center;min-height:44px;font-variant-numeric:tabular-nums}
+.strip{margin:clamp(28px,3vw,40px) 0 0}
+.strip .ph{aspect-ratio:21/9;overflow:hidden;border-radius:var(--radius);background:var(--paper-2)}
+.strip img{width:100%;height:100%;object-fit:cover;object-position:50% 62%}
+figcaption{margin-top:12px;font-size:.875rem;line-height:1.45;color:var(--ink-soft)}
+
+/* ---------- the stops ---------- */
+.stops{padding-bottom:clamp(40px,6vw,80px)}
+.stop{display:grid;grid-template-columns:minmax(0,1fr);gap:28px;padding-block:clamp(48px,6.5vw,88px)}
+.stop-head{display:flex;gap:14px;font:500 1.0625rem/1.4 var(--font-body);color:var(--ink)}
+.stop-head .n{color:var(--ink-soft);font-weight:400;font-variant-numeric:tabular-nums;min-width:1ch}
+.statement{margin-top:12px;font-family:var(--font-display);font-weight:500;font-size:var(--text-statement);line-height:1.12;letter-spacing:-.018em;max-width:18ch;text-wrap:balance}
+.stop .say{margin-top:18px;color:var(--ink-soft);max-width:36ch}
+.work{list-style:none;margin:24px 0 0;padding:0;max-width:30rem}
+.work li{padding:11px 0;border-top:1px solid var(--rule);font-size:.96875rem;line-height:1.45}
+.work li:last-child{border-bottom:1px solid var(--rule)}
+.stop figure{margin:0}
+.stop .ph{overflow:hidden;border-radius:var(--radius);background:var(--paper-2)}
+.stop .ph img{width:100%;height:100%;object-fit:cover}
+.r1{aspect-ratio:1/1}.r45{aspect-ratio:4/5}.r43{aspect-ratio:4/3}
+
+/* the one type-only stop: a single calm row */
+.stop.quiet{padding-block:clamp(40px,5vw,64px)}
+.stop.quiet .statement{max-width:24ch}
+
+/* drag to compare */
+.compare{position:relative;aspect-ratio:3/2;overflow:hidden;border-radius:var(--radius);background:var(--paper-2);--x:50%;touch-action:pan-y;user-select:none;-webkit-user-select:none;cursor:ew-resize}
+.compare .layer{position:absolute;inset:0;overflow:hidden}
+.compare .layer .in{position:absolute;inset:0;overflow:hidden}
+.compare .layer img{position:absolute;left:0;width:100%;height:206%;max-width:none;object-fit:cover}
+.compare .before img{top:0}
+.compare .after img{top:-106%}
+.compare .after{transform:translateX(var(--x))}
+.compare .after .in{transform:translateX(calc(-1 * var(--x)))}
+.compare .seam{position:absolute;inset:0;pointer-events:none;transform:translateX(var(--x))}
+.compare .seam::before{content:"";position:absolute;left:-1px;top:0;bottom:0;width:2px;background:var(--paper)}
+.compare .knob{position:absolute;left:-22px;top:50%;margin-top:-22px;width:44px;height:44px;border-radius:50%;background:var(--paper);box-shadow:0 6px 16px -8px var(--shade);display:grid;place-items:center}
+.compare .knob::before{content:"";width:8px;height:16px;border-left:1.5px solid var(--ink);border-right:1.5px solid var(--ink)}
+.compare .tag{position:absolute;top:12px;padding:5px 10px;border-radius:4px;background:var(--paper);color:var(--ink);font-size:.8125rem;line-height:1.2;pointer-events:none}
+.compare .tag.b{left:12px}.compare .tag.a{right:12px}
+.compare input{position:absolute;inset:0;width:100%;height:100%;margin:0;opacity:0;pointer-events:none}
+.compare:has(input:focus-visible){outline:2px solid var(--focus);outline-offset:3px}
+.cmp-cap{display:flex;justify-content:space-between;gap:16px}
+
+/* ---------- for listing agents: the sand well ---------- */
+.agents{background:var(--sand);padding-block:clamp(64px,8vw,112px)}
+.agents .grid{display:grid;grid-template-columns:minmax(0,1fr);gap:28px}
+.agents h2{font-family:var(--font-display);font-size:clamp(2rem,1.3rem + 2.2vw,3.1rem);line-height:1.04;letter-spacing:-.024em}
+.agents .lines{display:grid;gap:14px;max-width:34rem}
+.agents .lines p+p{padding-top:14px;border-top:1px solid var(--rule)}
+.agents .btn{margin-top:14px;justify-self:start}
+
+/* ---------- Noah ---------- */
+.noah{padding-block:clamp(72px,9vw,128px)}
+.noah .grid{display:grid;grid-template-columns:minmax(0,1fr);gap:28px;align-items:start}
+.noah figure{margin:0;max-width:220px}
+.noah .ph{aspect-ratio:1/1;overflow:hidden;border-radius:var(--radius);background:var(--paper-2)}
+.noah .ph img{width:100%;height:100%;object-fit:cover}
+.noah blockquote{margin:12px 0 0;font-family:var(--font-display);font-weight:500;font-size:clamp(1.5rem,1.05rem + 1.3vw,2.2rem);line-height:1.16;letter-spacing:-.018em;text-indent:-.42em;max-width:22ch}
+.noah .say{margin-top:22px;color:var(--ink-soft);max-width:38rem}
+
+/* ---------- credits ---------- */
+footer{background:var(--paper-2);padding-block:clamp(56px,7vw,88px) 32px;font-size:.875rem;line-height:1.5;color:var(--ink-soft)}
+footer .badge{width:200px;margin-bottom:36px}
+footer .cols{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:24px 40px;max-width:560px}
+footer ul{list-style:none;margin:0;padding:0}
+footer li{min-height:44px;display:flex;align-items:center}
+footer .cols a{color:var(--ink);text-decoration:underline;text-decoration-color:var(--rule-strong);text-underline-offset:.25em;min-height:44px;display:inline-flex;align-items:center}
+footer .cols a:hover{text-decoration-color:var(--sea)}
+footer .legal{margin-top:40px;padding-top:18px;border-top:1px solid var(--rule)}
+
+/* ---------- wider screens ---------- */
+@media (min-width:760px){
+  .stop{grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(40px,5.5vw,72px);align-items:center}
+  .stop.flip figure{order:-1}
+  .stop.roof{grid-template-columns:minmax(0,.82fr) minmax(0,1.18fr)}
+  .stop.quiet{grid-template-columns:minmax(0,1fr)}
+  .stop.quiet .text{display:grid;grid-template-columns:minmax(150px,.42fr) minmax(0,1fr);gap:clamp(24px,4vw,56px);align-items:baseline}
+  .stop.quiet .statement{margin-top:0}
+  .agents .grid{grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr);gap:clamp(32px,6vw,80px);align-items:start}
+  .noah .grid{grid-template-columns:minmax(0,.36fr) minmax(0,.64fr);gap:clamp(32px,6vw,80px)}
+  .noah figure{max-width:300px}
+}
+@media (max-width:759.98px){
+  .hero .acts{flex-direction:column;align-items:stretch;gap:8px}
+  .hero .acts .btn{width:100%;min-height:52px}
+  .hero .acts .tlink{justify-content:flex-start}
+  .strip .ph{aspect-ratio:4/3}
+  .strip img{object-position:58% 60%}
+  .stop{gap:24px}
+  .r45{aspect-ratio:4/3}
+  .compare{aspect-ratio:4/3.2}
+  .cmp-cap{flex-direction:column;gap:2px}
+  .agents .btn{justify-self:stretch;width:100%}
+  footer .badge{width:170px}
+}
+
+/* ---------- reveal: gentle fade-ups ---------- */
+.rise{opacity:0;transform:translateY(24px);transition:opacity .9s var(--ease),transform .9s var(--ease)}
+.rise.shown{opacity:1;transform:none}
+.rise .st{opacity:0;transform:translateY(16px);transition:opacity .7s var(--ease),transform .8s var(--ease);transition-delay:calc(var(--i,0) * 90ms + 120ms)}
+.rise.shown .st{opacity:1;transform:none}
+html.prerise .stop,html.prerise .agents,html.prerise .noah,html.prerise footer{opacity:0}
+
+@media (prefers-reduced-motion:reduce){
+  html{scroll-behavior:auto}
+  .rise,.rise .st{opacity:1;transform:none}
+  *,*::before,*::after{animation:none!important;transition:none!important}
+}
+</style>
+</head>
+<body>
+
+<aside class="rail" id="rail" aria-label="Site">
+  <a href="#top" aria-label="SD Scrubs, back to the top"><img class="mark" src="../img/mark-ink.webp" width="1043" height="113" alt="SD Scrubs"></a>
+  <nav aria-label="The walk">
+    <div class="route" id="route">
+      <span class="fill" aria-hidden="true"></span>
+      <ol>
+      <li><a href="#curb" data-s="curb"><span class="n">1</span><span class="t">The curb</span></a></li>
+      <li><a href="#facade" data-s="facade"><span class="n">2</span><span class="t">The facade</span></a></li>
+      <li><a href="#roofline" data-s="roofline"><span class="n">3</span><span class="t">The roofline</span></a></li>
+      <li><a href="#grounds" data-s="grounds"><span class="n">4</span><span class="t">The grounds</span></a></li>
+      <li><a href="#water" data-s="water"><span class="n">5</span><span class="t">The water</span></a></li>
+      <li><a href="#inside" data-s="inside"><span class="n">6</span><span class="t">Inside</span></a></li>
+      <li><a href="#finish" data-s="finish"><span class="n">7</span><span class="t">The finish</span></a></li>
+      </ol>
+    </div>
+  </nav>
+  <div class="act away" id="railAct">
+    <a class="tlink" href="tel:+18582802990">(858) 280-2990</a>
+    <a class="btn bar" href="https://sandogscrubs.com/request-an-estimate/">Request an estimate</a>
+  </div>
+</aside>
+
+<div class="banner" id="top">Preview by Pickard Sites · not yet live</div>
+
+<header class="phonebar" id="phonebar">
+  <span class="progress" id="progress" aria-hidden="true"></span>
+  <div class="in">
+    <a href="#top" aria-label="SD Scrubs, back to the top"><img class="mark" src="../img/mark-ink.webp" width="1043" height="113" alt="SD Scrubs"></a>
+    <button class="menu-btn" id="menuBtn" type="button" aria-expanded="false" aria-controls="panel">Menu</button>
+  </div>
+  <nav class="panel" id="panel" aria-label="The walk">
+    <ol>
+      <li><a href="#curb" data-s="curb"><span class="n">1</span><span class="t">The curb</span></a></li>
+      <li><a href="#facade" data-s="facade"><span class="n">2</span><span class="t">The facade</span></a></li>
+      <li><a href="#roofline" data-s="roofline"><span class="n">3</span><span class="t">The roofline</span></a></li>
+      <li><a href="#grounds" data-s="grounds"><span class="n">4</span><span class="t">The grounds</span></a></li>
+      <li><a href="#water" data-s="water"><span class="n">5</span><span class="t">The water</span></a></li>
+      <li><a href="#inside" data-s="inside"><span class="n">6</span><span class="t">Inside</span></a></li>
+      <li><a href="#finish" data-s="finish"><span class="n">7</span><span class="t">The finish</span></a></li>
+    </ol>
+  </nav>
+</header>
+
+<main>
+  <section class="hero wrap" aria-labelledby="h1">
+    <h1 id="h1">From the curb to the pool.</h1>
+    <p class="line">SD Scrubs cleans, tends and finishes San Diego homes before they’re seen.</p>
+    <div class="acts" id="heroActs">
+      <a class="btn" href="https://sandogscrubs.com/request-an-estimate/">Request an estimate</a>
+      <a class="tlink" href="tel:+18582802990">Call (858) 280-2990</a>
+    </div>
+    <figure class="strip">
+      <div class="ph">
+        <img src="https://i0.wp.com/sandogscrubs.com/wp-content/uploads/2026/08/IMG_9506.jpeg?w=2000"
+             srcset="https://i0.wp.com/sandogscrubs.com/wp-content/uploads/2026/08/IMG_9506.jpeg?w=1000 1000w, https://i0.wp.com/sandogscrubs.com/wp-content/uploads/2026/08/IMG_9506.jpeg?w=1500 1500w, https://i0.wp.com/sandogscrubs.com/wp-content/uploads/2026/08/IMG_9506.jpeg?w=2000 2000w"
+             sizes="(min-width:1080px) min(904px, calc(100vw - 336px)), 100vw"
+             width="2000" height="1125" alt="A white coastal home at dusk with an infinity pool, a lawn and palms" fetchpriority="high">
+      </div>
+      <figcaption>Where the walk ends: the pool, at dusk</figcaption>
+    </figure>
+  </section>
+
+  <div class="stops wrap">
+    <section class="stop" id="curb" aria-labelledby="s1">
+      <div class="text">
+        <h2 class="stop-head st" style="--i:0" id="s1"><span class="n">1</span>The curb</h2>
+        <p class="statement st" style="--i:1">Driveways, walkways and entries, washed.</p>
+        <p class="say st" style="--i:2">The first thing anyone sees is the ground they walk in on.</p>
+        <ul class="work st" style="--i:3">
+          <li>Residential pressure washing</li>
+          <li>Commercial pressure washing</li>
+        </ul>
+      </div>
+      <figure class="st" style="--i:2">
+        <div class="ph r1"><img loading="lazy" src="https://i0.wp.com/sandogscrubs.com/wp-content/uploads/2026/08/9F64D859-9FE6-453D-A1E6-E803E2089BA6.jpeg?w=1200" width="1200" height="1200" alt="A concrete side yard before and after pressure washing"></div>
+        <figcaption>Concrete side yard, before and after</figcaption>
+      </figure>
+    </section>
+
+    <section class="stop flip" id="facade" aria-labelledby="s2">
+      <div class="text">
+        <h2 class="stop-head st" style="--i:0" id="s2"><span class="n">2</span>The facade</h2>
+        <p class="statement st" style="--i:1">Walls and glass, at the right pressure.</p>
+        <p class="say st" style="--i:2">Stucco, wood and fascia are soft washed at low pressure.</p>
+        <ul class="work st" style="--i:3">
+          <li>House washing</li>
+          <li>Soft washing for stucco, wood and fascia</li>
+          <li>Windows by water-fed pole, including skylights and multi-story glass</li>
+        </ul>
+      </div>
+      <figure class="st" style="--i:2">
+        <div class="ph r1"><img loading="lazy" src="https://i0.wp.com/sandogscrubs.com/wp-content/uploads/2026/08/A4ECA8FE-096E-4A51-A6DA-EB8045753372.jpeg?w=1200" width="1200" height="1200" alt="A stucco planter wall before and after soft washing"></div>
+        <figcaption>Stucco planter wall, before and after</figcaption>
+      </figure>
+    </section>
+
+    <section class="stop roof" id="roofline" aria-labelledby="s3">
+      <div class="text">
+        <h2 class="stop-head st" style="--i:0" id="s3"><span class="n">3</span>The roofline</h2>
+        <p class="statement st" style="--i:1">Tile, gutters and panels, cleared.</p>
+        <p class="say st" style="--i:2">Low-pressure roof cleaning removes lichen, moss and algae from tile.</p>
+        <ul class="work st" style="--i:3">
+          <li>Roof cleaning</li>
+          <li>Gutter cleaning</li>
+          <li>Solar panels rinsed with purified water</li>
+        </ul>
+      </div>
+      <figure class="st" style="--i:2">
+        <div class="compare" id="compare">
+          <div class="layer before"><div class="in"><img loading="lazy" src="https://i0.wp.com/sandogscrubs.com/wp-content/uploads/2026/08/AC4871D0-BDB3-426F-99C1-FE83FF10350C.jpeg?w=1200" width="1200" height="1200" alt="Concrete tile roof before cleaning, covered in yellow lichen"></div></div>
+          <div class="layer after" aria-hidden="true"><div class="in"><img loading="lazy" src="https://i0.wp.com/sandogscrubs.com/wp-content/uploads/2026/08/AC4871D0-BDB3-426F-99C1-FE83FF10350C.jpeg?w=1200" width="1200" height="1200" alt=""></div></div>
+          <div class="seam" aria-hidden="true"><span class="knob"></span></div>
+          <span class="tag b" aria-hidden="true">Before</span><span class="tag a" aria-hidden="true">After</span>
+          <input type="range" min="0" max="100" value="50" step="1" aria-label="Roof before and after cleaning: move to compare" aria-valuetext="Half before, half after">
+        </div>
+        <figcaption class="cmp-cap"><span>Concrete tile roof, lichen removed</span><span>Drag the line to compare</span></figcaption>
+      </figure>
+    </section>
+
+    <section class="stop flip" id="grounds" aria-labelledby="s4">
+      <div class="text">
+        <h2 class="stop-head st" style="--i:0" id="s4"><span class="n">4</span>The grounds</h2>
+        <p class="statement st" style="--i:1">Landscaping, so the grounds match the house.</p>
+      </div>
+      <figure class="st" style="--i:2">
+        <div class="ph r45"><img loading="lazy" src="https://i0.wp.com/sandogscrubs.com/wp-content/uploads/2026/08/IMG_6376-1.jpeg?w=1200" width="1200" height="800" alt="A Spanish-style home at dusk with tall palms, a lit courtyard and a long driveway"></div>
+        <figcaption>A Spanish-style home at dusk, palms along the drive</figcaption>
+      </figure>
+    </section>
+
+    <section class="stop" id="water" aria-labelledby="s5">
+      <div class="text">
+        <h2 class="stop-head st" style="--i:0" id="s5"><span class="n">5</span>The water</h2>
+        <p class="statement st" style="--i:1">Pool cleaning, so the water is ready to be seen.</p>
+      </div>
+      <figure class="st" style="--i:2">
+        <div class="ph r1"><img loading="lazy" src="https://i0.wp.com/sandogscrubs.com/wp-content/uploads/2026/08/IMG_4735.jpeg?w=1200" width="1200" height="1200" alt="A spa and pool deck before and after cleaning"></div>
+        <figcaption>Spa and pool deck, before and after</figcaption>
+      </figure>
+    </section>
+
+    <section class="stop quiet" id="inside" aria-labelledby="s6">
+      <div class="text">
+        <h2 class="stop-head st" style="--i:0" id="s6"><span class="n">6</span>Inside</h2>
+        <p class="statement st" style="--i:1">Interior cleaning, so the inside is as ready as the outside.</p>
+      </div>
+    </section>
+
+    <section class="stop flip" id="finish" aria-labelledby="s7">
+      <div class="text">
+        <h2 class="stop-head st" style="--i:0" id="s7"><span class="n">7</span>The finish</h2>
+        <p class="statement st" style="--i:1">The last pass before anyone arrives.</p>
+        <p class="say st" style="--i:2">Property enhancement: the finishing touches before photography, showings or close.</p>
+      </div>
+      <figure class="st" style="--i:2">
+        <div class="ph r43"><img loading="lazy" src="https://i0.wp.com/sandogscrubs.com/wp-content/uploads/2026/08/IMG_2182-1.png?w=1200" width="1200" height="900" alt="A modern multi-level home with rooftop terraces above the coast at sunset"></div>
+        <figcaption>A home above the coast at sunset</figcaption>
+      </figure>
+    </section>
+  </div>
+
+  <section class="agents" id="agents" aria-labelledby="h-agents">
+    <div class="wrap grid">
+      <h2 class="st" style="--i:0" id="h-agents">For listing agents</h2>
+      <div class="lines">
+        <p class="st" style="--i:1">We work unsupervised. You won’t need to be there.</p>
+        <p class="st" style="--i:2">Pre-market listings and occupied estates stay confidential.</p>
+        <p class="st" style="--i:3">When a property has to look exactly right before photography, showings or close, we are the call that ends the search.</p>
+        <a class="btn st" style="--i:4" href="https://sandogscrubs.com/request-an-estimate/">Request an estimate</a>
+      </div>
+    </div>
+  </section>
+
+  <section class="noah" id="noah" aria-labelledby="h-noah">
+    <div class="wrap grid">
+      <figure class="st" style="--i:0">
+        <div class="ph"><img loading="lazy" src="https://i0.wp.com/sandogscrubs.com/wp-content/uploads/2026/08/IMG_6485-1-edited-1024x1024.jpeg?w=600" width="600" height="600" alt="Noah Burroughs, founder of SD Scrubs"></div>
+      </figure>
+      <div>
+        <h2 class="stop-head st" style="--i:1" id="h-noah">Noah Burroughs, founder</h2>
+        <blockquote class="st" style="--i:2">“My name is behind this company, and I take that personally.”</blockquote>
+        <p class="say st" style="--i:3">I built SD Scrubs around a simple belief: when someone trusts us with their home, we have a responsibility to treat that trust with the highest level of care. Great service starts with leadership, setting a standard and doing the right thing whether someone is watching or not.</p>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <img class="badge" loading="lazy" src="../img/badge-ink.webp" width="1005" height="623" alt="SD Scrubs logo: a coastal home with palms and an infinity pool under a sea-blue arc">
+    <div class="cols">
+      <ul>
+        <li>Founded by Noah Burroughs</li>
+        <li>Veteran-founded</li>
+        <li>Formerly San Dog Scrubs</li>
+        <li>Serving San Diego, California</li>
+      </ul>
+      <ul>
+        <li><a href="tel:+18582802990">Call</a></li>
+        <li><a href="mailto:noah@sandogscrubs.com">Email</a></li>
+        <li><a href="https://www.instagram.com/sandogscrubs">Instagram</a></li>
+        <li><a href="https://clienthub.getjobber.com/client_hubs/3226ea29-d6cb-4d45-a3f0-e6f22420c61d/login/new?source=share_login">Client login</a></li>
+        <li><a href="https://sandogscrubs.com/terms-conditions/">Terms</a></li>
+        <li><a href="https://sandogscrubs.com/privacy-policy/">Privacy</a></li>
+      </ul>
+    </div>
+    <p class="legal">© 2026 SD Scrubs</p>
+  </div>
+</footer>
+
+<nav class="dock away" id="dock" aria-label="Quick actions">
+  <a class="btn line" href="tel:+18582802990">Call</a>
+  <a class="btn" href="https://sandogscrubs.com/request-an-estimate/">Request an estimate</a>
+</nav>
+
+<script>
+{
+const root=document.documentElement;
+const still=matchMedia('(prefers-reduced-motion: reduce)').matches;
+const desk=matchMedia('(min-width:1080px)');
+const rail=document.getElementById('rail'),route=document.getElementById('route'),phonebar=document.getElementById('phonebar'),progress=document.getElementById('progress');
+const panel=document.getElementById('panel'),menuBtn=document.getElementById('menuBtn');
+const ids=['curb','facade','roofline','grounds','water','inside','finish'];
+const stops=ids.map(id=>document.getElementById(id));
+const links=[...document.querySelectorAll('[data-s]')];
+const railItems=[...route.querySelectorAll('a')];
+
+/* phone menu: a panel that drops from the top bar */
+const setMenu=open=>{panel.classList.toggle('open',open);menuBtn.setAttribute('aria-expanded',open);menuBtn.textContent=open?'Close':'Menu'};
+menuBtn.addEventListener('click',()=>setMenu(!panel.classList.contains('open')));
+panel.addEventListener('click',e=>{if(e.target.closest('a'))setMenu(false)});
+document.addEventListener('keydown',e=>{if(e.key==='Escape'&&panel.classList.contains('open')){setMenu(false);menuBtn.focus()}});
+document.addEventListener('click',e=>{if(!phonebar.contains(e.target))setMenu(false)});
+
+/* the route: which stop you are at, and how far along the walk */
+let centres=[],last=-2;
+const measure=()=>{
+  const top=route.getBoundingClientRect().top;
+  centres=railItems.map(a=>{const r=a.getBoundingClientRect();return r.top-top+r.height/2});
+};
+const docTop=el=>el.getBoundingClientRect().top+scrollY;
+const walk=()=>{
+  const ref=scrollY+innerHeight*.45;
+  let cur=-1;
+  for(let i=0;i<stops.length;i++)if(docTop(stops[i])<=ref)cur=i;
+  if(cur!==last){
+    last=cur;
+    const id=cur>=0?ids[cur]:null;
+    for(const a of links)a.setAttribute('aria-current',a.dataset.s===id?'true':'false');
+    if(centres.length){const end=centres[centres.length-1]||1;route.style.setProperty('--k',cur>=0?(centres[cur]/end).toFixed(4):0)}
+  }
+  /* phone: one continuous line along the top edge of the bar */
+  const a=docTop(stops[0]),b=docTop(stops[stops.length-1])+stops[stops.length-1].offsetHeight;
+  const p=Math.min(1,Math.max(0,(scrollY+innerHeight*.5-a)/(b-a)));
+  progress.style.setProperty('--p',p.toFixed(4));
+  rail.classList.toggle('scrolled',scrollY>24);
+  phonebar.classList.toggle('scrolled',scrollY>24);
+};
+let ticking=false;
+const onScroll=()=>{if(!ticking){ticking=true;requestAnimationFrame(()=>{ticking=false;walk()})}};
+addEventListener('scroll',onScroll,{passive:true});
+addEventListener('resize',()=>{measure();last=-2;walk()});
+desk.addEventListener?.('change',()=>{measure();last=-2;walk()});
+document.fonts?.ready.then(()=>{measure();last=-2;walk()});
+measure();walk();
+
+/* the actions in the rail and the dock wait until the first screen's own buttons have scrolled away */
+const heroActs=document.getElementById('heroActs'),railAct=document.getElementById('railAct'),dock=document.getElementById('dock');
+if('IntersectionObserver' in window){
+  new IntersectionObserver(es=>{const showing=es[0].isIntersecting;railAct.classList.toggle('away',showing);dock.classList.toggle('away',showing)}).observe(heroActs);
+}
+/* hide the dock while typing */
+addEventListener('focusin',e=>{if(e.target.matches('input:not([type=range]),textarea,select'))dock.classList.add('away')});
+
+/* drag to compare, with one slow sweep the first time it is well in view */
+const cmp=document.getElementById('compare');
+if(cmp){
+  const input=cmp.querySelector('input');
+  const set=v=>{cmp.style.setProperty('--x',v+'%');input.value=Math.round(v);
+    input.setAttribute('aria-valuetext',Math.round(v)<=2?'All after':Math.round(v)>=98?'All before':Math.round(v)+' percent before')};
+  let sweeping=false,raf=0;
+  const halt=()=>{if(sweeping){sweeping=false;cancelAnimationFrame(raf)}};
+  input.addEventListener('input',()=>{halt();set(+input.value)});
+  ['keydown','focus'].forEach(ev=>input.addEventListener(ev,halt));
+  /* pointer and touch: drag anywhere on the photo; vertical swipes still scroll the page */
+  let dragging=false;
+  const at=e=>{const r=cmp.getBoundingClientRect();set(Math.min(100,Math.max(0,(e.clientX-r.left)/r.width*100)))};
+  cmp.addEventListener('pointerdown',e=>{halt();dragging=true;cmp.setPointerCapture?.(e.pointerId);if(e.pointerType==='mouse')at(e)});
+  cmp.addEventListener('pointermove',e=>{if(dragging)at(e)});
+  ['pointerup','pointercancel','lostpointercapture'].forEach(ev=>cmp.addEventListener(ev,()=>{dragging=false}));
+  cmp.addEventListener('touchstart',halt,{passive:true});
+  if(!still&&'IntersectionObserver' in window){
+    const io=new IntersectionObserver(es=>{
+      if(!es[0].isIntersecting)return;io.disconnect();
+      sweeping=true;const t0=performance.now(),dur=3200;
+      const keys=[50,24,76,50];
+      const ease=t=>t<.5?2*t*t:1-Math.pow(-2*t+2,2)/2;
+      const step=now=>{
+        if(!sweeping)return;
+        const t=Math.min(1,(now-t0)/dur),seg=Math.min(2,Math.floor(t*3)),lt=ease(t*3-seg);
+        set(keys[seg]+(keys[seg+1]-keys[seg])*lt);
+        if(t<1)raf=requestAnimationFrame(step);else sweeping=false;
+      };
+      setTimeout(()=>{if(sweeping)raf=requestAnimationFrame(step)},350);
+    },{threshold:.7});
+    io.observe(cmp);
+  }
+}
+
+/* gentle fade-ups as each part of the walk comes into view */
+if(!still&&'IntersectionObserver' in window){
+  const rise=new IntersectionObserver(es=>{for(const e of es)if(e.isIntersecting){e.target.classList.add('shown');rise.unobserve(e.target)}},{rootMargin:'0px 0px -8% 0px'});
+  for(const el of document.querySelectorAll('.stop,.agents,.noah,footer')){el.classList.add('rise');rise.observe(el)}
+}
+root.classList.remove('prerise');
+}
+</script>
+</body>
+</html>
