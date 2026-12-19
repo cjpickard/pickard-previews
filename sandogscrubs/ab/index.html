@@ -124,7 +124,7 @@ ul{list-style:none;margin:0;padding:0}
 .pillbar.up{top:14px}
 /* keep the closed pill centred and grow it to the right only: its left edge is pinned where the closed pill starts */
 .pillbar.pinned{justify-content:flex-start}
-.pillbar.pinned .pill{margin-left:calc(50% - var(--pw) / 2)}
+.pillbar.pinned .pill{margin-left:var(--pl)}
 .pill{pointer-events:auto;display:flex;align-items:center;height:52px;padding:0 6px 0 22px;border-radius:999px;
   background:rgb(15 29 36 / .28);color:var(--on-ink);
   -webkit-backdrop-filter:blur(22px) saturate(170%);backdrop-filter:blur(22px) saturate(170%);
@@ -145,7 +145,7 @@ ul{list-style:none;margin:0;padding:0}
 .pdrawer{display:grid;grid-template-columns:0fr;transition:grid-template-columns .5s var(--ease)}
 .pill.open .pdrawer{grid-template-columns:1fr}
 .pin{overflow:hidden;display:flex;align-items:center;gap:2px;white-space:nowrap;min-width:0}
-.pin a{display:inline-flex;align-items:center;min-height:40px;padding:0 13px;border-radius:999px;font-size:.9375rem;text-decoration:none;opacity:0;translate:-8px 0;
+.pin a{display:inline-flex;align-items:center;min-height:40px;padding:0 12px;border-radius:999px;font-size:.9375rem;text-decoration:none;opacity:0;translate:-8px 0;
   transition:opacity .3s var(--ease),translate .3s var(--ease),background-color .2s var(--ease)}
 .pin a:first-child{margin-left:8px}
 .pill.open .pin a{opacity:1;translate:0 0}
@@ -594,7 +594,9 @@ const pillbar=document.getElementById('top'),pill=document.getElementById('pill'
 const setUp=()=>pillbar.classList.toggle('up',scrollY>24);setUp();addEventListener('scroll',setUp,{passive:true});
 if(hasIO){new IntersectionObserver(([e])=>pillbar.classList.toggle('paper',!e.isIntersecting),{rootMargin:'-70px 0px 0px 0px'}).observe(cover)}
 /* pin the closed pill's left edge so opening grows it to the right only */
-const pinPill=()=>{if(pill.classList.contains('open'))return;pillbar.classList.remove('pinned');pillbar.style.setProperty('--pw',pill.offsetWidth+'px');pillbar.classList.add('pinned')};
+const pin=pill.querySelector('.pin');
+const pinPill=()=>{if(pill.classList.contains('open'))return;pillbar.classList.remove('pinned');const W=document.documentElement.clientWidth,pw=pill.offsetWidth,open=pw+pin.scrollWidth+8;
+  pillbar.style.setProperty('--pl',Math.max(16,Math.min((W-pw)/2,W-24-open))+'px');pillbar.classList.add('pinned')};
 pinPill();addEventListener('resize',pinPill);document.fonts&&document.fonts.ready.then(pinPill);
 /* desktop: open to the right while the pointer is on the pill, close a moment after it leaves; click or keyboard also toggle */
 const wide=matchMedia('(min-width:901px)');
