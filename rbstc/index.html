@@ -95,13 +95,21 @@ h1{font-size:clamp(2.5rem,1.4rem + 3.2vw,4.1rem);letter-spacing:-.02em;line-heig
 
 /* sections */
 section{padding-block:clamp(64px,8vw,104px)}
-.hero{padding-bottom:clamp(56px,7vw,88px)}
+.hero{padding-bottom:clamp(32px,4vw,48px)}
 .band-sky{background:var(--sky)}
 .band-sand{background:var(--sand)}
 h2{font-size:clamp(1.9rem,1.3rem + 2vw,2.75rem);letter-spacing:-.015em}
 .sub{margin-top:14px;font-size:1.125rem;color:var(--ink-2);max-width:52ch}
 h3{font-size:1.1875rem}
 .two{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:48px 72px;align-items:start}
+
+.news{padding-block:0 clamp(56px,7vw,88px)}
+.news .wrap{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:20px 40px;align-items:center;padding:26px 30px;border:1px solid var(--rule);border-radius:var(--r-panel);background:var(--white)}
+.news h2{font-size:1.375rem}
+.news p{margin-top:6px;color:var(--ink-2)}
+.news .actions{margin-top:0;align-items:center}
+.news .quiet{color:var(--ink-2);font-size:.9688rem}
+.board{margin-top:18px;font-size:.9688rem;color:var(--muted)}
 
 /* reserve */
 .app{margin-top:14px;font-size:.9375rem;color:var(--muted)}
@@ -185,6 +193,7 @@ footer{background:var(--sky);padding-block:clamp(64px,8vw,104px) 0}
   .actions .btn{flex:1 1 auto}
   .hero-photo{aspect-ratio:4/3;margin-top:28px}
   .panel{padding:22px 20px}
+  .news .wrap{grid-template-columns:minmax(0,1fr);padding:22px 20px}
   .places{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;gap:14px;margin-inline:calc(var(--gutter) * -1);padding:0 var(--gutter) 6px;scroll-padding-inline:var(--gutter);scrollbar-width:none}
   .places::-webkit-scrollbar{display:none}
   .places li{flex:0 0 72%;scroll-snap-align:start}
@@ -248,6 +257,19 @@ footer{background:var(--sky);padding-block:clamp(64px,8vw,104px) 0}
       </div>
     </div>
     <figure class="hero-photo"><img src="https://static.wixstatic.com/media/92b04f_580d7cc9909d48c5938fcd10b549b5bf~mv2.jpg/v1/fill/w_2400,h_1603,al_c,q_80,enc_auto/pool.jpg" width="2400" height="1603" alt="The club's main pool on a sunny day, seen from the end of the diving board" fetchpriority="high"></figure>
+  </section>
+
+  <section class="news" aria-labelledby="newsHead">
+    <div class="wrap">
+      <div>
+        <h2 id="newsHead">This week at the club</h2>
+        <p>Make all reservations and online payments in the member portal.</p>
+      </div>
+      <div class="actions">
+        <a class="btn" href="https://www.rbstc.com/newsletterarchive">Read this week's newsletter</a>
+        <a class="quiet" href="https://www.rbstc.com/newsletterarchive">Past issues</a>
+      </div>
+    </div>
   </section>
 
   <section id="reserve" class="band-sky">
@@ -330,6 +352,7 @@ footer{background:var(--sky);padding-block:clamp(64px,8vw,104px) 0}
           <p>New to the neighborhood? Lorie Teagno will get you set up.</p>
           <a class="btn primary" href="mailto:rbstcwelcome@gmail.com">Email Lorie</a>
         </div>
+        <p class="board">Board agendas, minutes and budgets are on the <a href="https://www.rbstc.com/members">member resources page</a>.</p>
       </div>
       <ul class="kinds">
         <li><b>Class A</b><span>Unlimited use of the club.</span></li>
@@ -398,7 +421,7 @@ for(const id of new Set(links.map(a=>a.dataset.s))){const el=document.getElement
 
 if(!still&&'IntersectionObserver' in window){
   const rise=new IntersectionObserver(es=>{for(const e of es)if(e.isIntersecting){e.target.classList.add('shown');rise.unobserve(e.target)}},{rootMargin:'0px 0px -6% 0px'});
-  for(const el of document.querySelectorAll('main>section:not(.hero),footer .visit')){el.classList.add('rise');rise.observe(el)}
+  for(const el of document.querySelectorAll('main>section:not(.hero):not(.news),footer .visit')){el.classList.add('rise');rise.observe(el)}
 }
 document.documentElement.classList.remove('prerise');
 
