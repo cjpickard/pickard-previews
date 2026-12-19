@@ -101,8 +101,8 @@ section{padding-block:clamp(64px,8vw,112px)}
 .hero .bleed{margin:0;overflow:hidden;height:clamp(300px,calc(100svh - 392px),760px)}
 .hero .bleed img{width:100%;height:100%;object-fit:cover;object-position:52% 42%;translate:0 var(--hy,0px)}
 /* their name, riding a slow moving wave across the cover photo */
-.ribbon{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;mix-blend-mode:difference;overflow:hidden}
-.ribbon text{font-family:var(--serif);font-weight:300;fill:#fff;letter-spacing:.01em}
+.ribbon{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;overflow:hidden;filter:drop-shadow(0 1px 1px rgb(26 24 21 / .28)) drop-shadow(0 4px 22px rgb(26 24 21 / .38))}
+.ribbon text{font-family:var(--serif);font-weight:300;fill:#fbf9f5;letter-spacing:.01em}
 .hero .more{display:flex;flex-direction:column;align-items:center;gap:16px}
 .hero .intro{padding-block:clamp(28px,3.2vw,40px) clamp(44px,6vw,80px);display:flex;flex-direction:column;align-items:center;gap:16px}
 .hero .intro .actions{margin-top:6px}
@@ -135,8 +135,7 @@ figcaption{margin-top:12px;font-size:.9375rem;color:var(--muted);line-height:1.4
 .stage{position:relative;padding-top:clamp(120px,13vw,170px)}
 .stage img{position:relative;width:min(440px,78%);margin-inline:auto;aspect-ratio:4/5;object-fit:cover;object-position:50% 45%}
 .arc{position:absolute;z-index:2;left:50%;top:0;width:100vw;translate:-50% 0;height:auto;overflow:visible;pointer-events:none}
-.arc text{font-family:var(--serif);font-weight:300;font-size:50px;fill:#fff}
-.arc{mix-blend-mode:difference}
+.arc text{font-family:var(--serif);font-weight:300;font-size:50px;fill:var(--ink);stroke:var(--paper);stroke-width:5px;stroke-linejoin:round;paint-order:stroke}
 #cakes{position:relative;isolation:isolate;background:var(--paper)}
 #cakes .head{margin-bottom:8px}
 .sizes{max-width:760px;margin:clamp(48px,6vw,80px) auto 0}
@@ -275,13 +274,13 @@ html.anim .night.rise:not(.shown) img,html.anim .ev figure.rise:not(.shown) img,
   .hero .bleed{height:clamp(380px,calc(100svh - 330px),820px)}
   .hero .intro{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,.9fr);align-items:end;gap:20px clamp(40px,5vw,88px);text-align:left;padding-block:clamp(30px,2.6vw,40px) clamp(44px,4vw,60px)}
   .hero .more{align-items:flex-start;gap:14px}
-  .hero .more .lede{margin-inline:0;max-width:40ch}
+  .hero .more .lede{margin-inline:0;max-width:40ch;text-wrap:balance}
   .hero .intro .actions{justify-content:flex-start;margin-top:2px}
   .wed{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.04fr);gap:clamp(40px,5vw,96px);align-items:start;padding-left:max(var(--gutter),calc((100% - var(--container)) / 2 + var(--gutter)))}
   .wed-l{max-width:none;margin:0;padding:clamp(12px,2vw,32px) 0 0}
   .night{position:sticky;top:var(--bar-h);margin:0;max-width:none}
   .night img{height:calc(100svh - var(--bar-h));max-height:920px;aspect-ratio:auto}
-  .night figcaption{position:absolute;left:24px;bottom:20px;margin:0;padding:0;color:#fbf9f5;text-shadow:0 1px 10px rgb(0 0 0 / .5)}
+  .night figcaption{position:absolute;left:24px;top:20px;margin:0;padding:0;color:#fbf9f5;text-shadow:0 1px 10px rgb(0 0 0 / .5)}
   .cakes{display:grid;grid-template-columns:minmax(0,.92fr) minmax(0,1.08fr);gap:0 clamp(40px,6vw,110px);align-items:start}
   .cakes .head{grid-column:2;grid-row:1;text-align:left;margin:0;padding-top:clamp(110px,10vw,150px)}
   .cakes .head .lede{margin-inline:0}
@@ -598,7 +597,7 @@ const ribPath=()=>{let d='';for(let x=-lam;x<=W+lam;x+=10){const y=base+amp*Math
 const ribSize=()=>{const r=rib.getBoundingClientRect();W=r.width;H=r.height;if(!W)return;rib.setAttribute('viewBox',`0 0 ${W} ${H}`);
   const desk=wide.matches,fs=desk?Math.min(92,Math.max(56,W*.054)):Math.min(46,Math.max(30,W*.09));
   rt.parentNode.setAttribute('font-size',fs);rm.setAttribute('font-size',fs);rrep=rm.getComputedTextLength()||fs*8;
-  lam=desk?W*.62:W*1.15;amp=H*(desk?.075:.06);base=H*(desk?.66:.7);
+  lam=desk?W*.62:W*1.15;amp=H*(desk?.075:.06);base=H*(desk?.34:.36);
   rt.textContent='lemonbarbakery · '.repeat(Math.ceil((W+2*lam)*1.4/rrep)+2);ribPath()};
 (document.fonts?document.fonts.ready:Promise.resolve()).then(ribSize);ribSize();
 
