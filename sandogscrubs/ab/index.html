@@ -245,11 +245,11 @@ figcaption{margin-top:10px;font-size:.8125rem;color:var(--ink-soft)}
 /* footer, on ink after the close */
 .foot{background:var(--ink);color:var(--on-ink)}
 .foot .base{color:rgb(246 243 238 / .65);border-top-color:var(--on-ink-rule)}
-.foot .mark img{width:180px}
+.foot .ft{grid-template-columns:minmax(0,1fr);padding-top:36px}
+.foot .ft .cols{justify-self:start}
 .foot .ft{border-top-color:var(--on-ink-rule)}
 /* (was: signature footer) */
 .foot{padding-bottom:36px}
-.close + .foot, main:has(.close) + .foot{}
 .ft{border-top:1px solid var(--rule);padding-top:56px;display:grid;grid-template-columns:auto minmax(0,1fr);gap:40px;align-items:start}
 .ft .badge img{width:220px}
 .ft .cols{justify-self:end;display:grid;grid-template-columns:repeat(2,auto);column-gap:64px}
@@ -507,11 +507,8 @@ html.prerise .rv.shown{opacity:1;translate:0 0}
 <footer class="foot">
   <div class="wrap">
     <div class="ft rv">
-      <a class="mark" href="#top" aria-label="SD Scrubs, back to top"><img src="../img/mark.webp" width="180" height="20" loading="lazy" alt="SD Scrubs"></a>
       <div class="cols">
         <ul>
-          <li><a class="tl" href="https://sandogscrubs.com/request-an-estimate/">Request an estimate</a></li>
-          <li><a class="tl" href="tel:+18582802990" aria-label="Call (858) 280-2990">Call</a></li>
           <li><a class="tl" href="mailto:noah@sandogscrubs.com" aria-label="Email noah@sandogscrubs.com">Email</a></li>
           <li><a class="tl" href="https://www.instagram.com/sandogscrubs">Instagram</a></li>
         </ul>
