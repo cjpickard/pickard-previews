@@ -122,6 +122,9 @@ ul{list-style:none;margin:0;padding:0}
 /* the floating glass pill: logo and a Menu tab, centred; on hover it opens to the right to show every link */
 .pillbar{position:fixed;z-index:60;left:0;right:0;top:46px;display:flex;justify-content:center;pointer-events:none;transition:top .45s var(--ease)}
 .pillbar.up{top:14px}
+/* keep the closed pill centred and grow it to the right only: its left edge is pinned where the closed pill starts */
+.pillbar.pinned{justify-content:flex-start}
+.pillbar.pinned .pill{margin-left:calc(50% - var(--pw) / 2)}
 .pill{pointer-events:auto;display:flex;align-items:center;height:52px;padding:0 6px 0 22px;border-radius:999px;
   background:rgb(15 29 36 / .28);color:var(--on-ink);
   -webkit-backdrop-filter:blur(22px) saturate(170%);backdrop-filter:blur(22px) saturate(170%);
@@ -160,6 +163,7 @@ ul{list-style:none;margin:0;padding:0}
   .pill{height:48px;padding-left:18px}
   .pmark img{width:112px}
   .pdrawer{display:none}
+  .pillbar.pinned{justify-content:center}.pillbar.pinned .pill{margin-left:0}
 }
 
 /* hero: the masthead sits over the full-bleed cover in paper white */
@@ -589,6 +593,9 @@ const hasIO='IntersectionObserver' in window;
 const pillbar=document.getElementById('top'),pill=document.getElementById('pill'),ptab=document.getElementById('ptab'),cover=document.getElementById('cover');
 const setUp=()=>pillbar.classList.toggle('up',scrollY>24);setUp();addEventListener('scroll',setUp,{passive:true});
 if(hasIO){new IntersectionObserver(([e])=>pillbar.classList.toggle('paper',!e.isIntersecting),{rootMargin:'-70px 0px 0px 0px'}).observe(cover)}
+/* pin the closed pill's left edge so opening grows it to the right only */
+const pinPill=()=>{if(pill.classList.contains('open'))return;pillbar.classList.remove('pinned');pillbar.style.setProperty('--pw',pill.offsetWidth+'px');pillbar.classList.add('pinned')};
+pinPill();addEventListener('resize',pinPill);document.fonts&&document.fonts.ready.then(pinPill);
 /* desktop: open to the right while the pointer is on the pill, close a moment after it leaves; click or keyboard also toggle */
 const wide=matchMedia('(min-width:901px)');
 let shut=null;
