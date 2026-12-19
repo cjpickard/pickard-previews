@@ -135,8 +135,9 @@ button{font:inherit;color:inherit}
 /* cover: the estate at night, the arc drawing over it once */
 .cover{position:relative;isolation:isolate;overflow:hidden;max-width:2000px;margin-inline:auto;height:calc(100svh - var(--banner-h));min-height:560px}
 .cover>img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 62%;z-index:-3}
-.cover::before{content:"";position:absolute;inset:auto 0 0 0;height:46%;z-index:-2;pointer-events:none;
-  background:linear-gradient(to top,color-mix(in srgb,var(--night) 80%,transparent) 0%,color-mix(in srgb,var(--night) 62%,transparent) 22%,color-mix(in srgb,var(--night) 34%,transparent) 48%,color-mix(in srgb,var(--night) 12%,transparent) 74%,transparent 100%)}
+.cover::before{content:"";position:absolute;inset:0;z-index:-2;pointer-events:none;
+  background:radial-gradient(120% 70% at 0% 100%,color-mix(in srgb,var(--night) 78%,transparent) 0%,color-mix(in srgb,var(--night) 52%,transparent) 38%,transparent 72%),
+  linear-gradient(to top,color-mix(in srgb,var(--night) 70%,transparent) 0%,color-mix(in srgb,var(--night) 30%,transparent) 30%,transparent 55%)}
 .cover::after{content:"";position:absolute;inset:0 0 auto 0;height:150px;z-index:-2;pointer-events:none;
   background:linear-gradient(to bottom,color-mix(in srgb,var(--night) 36%,transparent),color-mix(in srgb,var(--night) 14%,transparent) 55%,transparent)}
 .arc{position:absolute;inset:0;width:100%;height:100%;z-index:-1;pointer-events:none;overflow:visible}
@@ -181,7 +182,7 @@ button{font:inherit;color:inherit}
 /* results */
 .results .inner{max-width:960px}
 .cmp-fig{margin-top:28px}
-.compare{container-type:inline-size;position:relative;aspect-ratio:3/2;border-radius:var(--radius);overflow:hidden;background:var(--well);--p:50;touch-action:pan-y;user-select:none;-webkit-user-select:none}
+.compare{container-type:inline-size;position:relative;aspect-ratio:3/2;max-width:min(100%,calc((100svh - 200px) * 1.5));border-radius:var(--radius);overflow:hidden;background:var(--well);--p:50;touch-action:pan-y;user-select:none;-webkit-user-select:none}
 .compare:has(input:focus-visible){outline:2px solid var(--sea);outline-offset:3px}
 .compare .layer{position:absolute;inset:0;overflow:hidden}
 .compare .layer img{position:absolute;left:0;width:100%;height:206%;max-width:none;object-fit:cover}
@@ -402,7 +403,7 @@ html.prerise main>section:not(.cover),html.prerise footer{opacity:0}
         <figcaption><span>Concrete tile roof, lichen removed</span><span>Drag to compare</span></figcaption>
       </figure>
       <div class="pairs">
-        <figure class="st" style="--i:2"><img loading="lazy" src="https://i0.wp.com/sandogscrubs.com/wp-content/uploads/2026/08/IMG_4735.jpeg?w=800" width="600" height="800" alt="Before and after: a spa and pool deck"><figcaption>Spa and pool deck</figcaption></figure>
+        <figure class="st" style="--i:2"><img loading="lazy" src="https://i0.wp.com/sandogscrubs.com/wp-content/uploads/2026/08/IMG_4735.jpeg?w=800" width="600" height="800" alt="Before and after: a concrete patio washed clean"><figcaption>Concrete patio</figcaption></figure>
         <figure class="st" style="--i:3"><img loading="lazy" src="https://i0.wp.com/sandogscrubs.com/wp-content/uploads/2026/08/A4ECA8FE-096E-4A51-A6DA-EB8045753372.jpeg?w=800" width="600" height="800" alt="Before and after: a stucco planter wall"><figcaption>Stucco planter wall</figcaption></figure>
         <figure class="st" style="--i:4"><img loading="lazy" src="https://i0.wp.com/sandogscrubs.com/wp-content/uploads/2026/08/9F64D859-9FE6-453D-A1E6-E803E2089BA6.jpeg?w=800" width="600" height="800" alt="Before and after: a concrete side yard"><figcaption>Concrete side yard</figcaption></figure>
       </div>
@@ -454,7 +455,6 @@ html.prerise main>section:not(.cover),html.prerise footer{opacity:0}
       <a href="https://sandogscrubs.com/privacy-policy/">Privacy</a>
       <small>© 2026 SD Scrubs</small>
     </div>
-    <div class="bigmark"><img loading="lazy" src="../img/mark.webp" width="1043" height="113" alt="SD Scrubs"></div>
   </div>
 </footer>
 
@@ -481,9 +481,10 @@ btn.addEventListener('click',()=>setMenu(!open));
 index.addEventListener('click',e=>{if(e.target.closest('a'))setMenu(false,false)});
 document.addEventListener('keydown',e=>{if(e.key==='Escape'&&open)setMenu(false)});
 
+/* the strip appears as soon as the page moves, so the corners never sit over the cover's words */
+const setPast=()=>top.classList.toggle('past',scrollY>24);setPast();addEventListener('scroll',setPast,{passive:true});
 if('IntersectionObserver' in window){
-  /* the strip appears once the cover has scrolled away */
-  new IntersectionObserver(([e])=>top.classList.toggle('past',!e.isIntersecting),{rootMargin:`-${bar.offsetHeight}px 0px 0px 0px`}).observe(cover);
+  /* (kept for the corner button below) */
 
   /* phone corner button: away while the cover's button, the close or the footer is on screen */
   const corner=document.querySelector('.corner'),seen=new Set();corner.classList.add('away');
