@@ -92,13 +92,18 @@ section{padding-block:clamp(64px,8vw,112px)}
 @keyframes drop{from{opacity:0;transform:translateY(-6px)}}
 
 /* wavy hand-drawn lines between sections, as on their site */
-.wave{display:block;width:100%;height:34px;overflow:visible}
+.wave{display:block;width:100%;height:clamp(34px,4.6vw,70px);overflow:visible}
 .wave path{fill:none;stroke:var(--ink);stroke-width:1.2;vector-effect:non-scaling-stroke;stroke-linecap:round}
 
 /* first screen: their photo edge to edge, the words under it */
 .hero{padding:0}
-.hero .bleed{margin:0 auto;max-width:1600px;overflow:hidden;height:clamp(300px,calc(100svh - 392px),760px)}
-.hero .bleed img{width:100%;height:100%;object-fit:cover;object-position:52% 42%}
+.cover{position:relative;max-width:1600px;margin:0 auto;isolation:isolate;overflow:hidden}
+.hero .bleed{margin:0;overflow:hidden;height:clamp(300px,calc(100svh - 392px),760px)}
+.hero .bleed img{width:100%;height:100%;object-fit:cover;object-position:52% 42%;translate:0 var(--hy,0px)}
+/* their name, riding a slow moving wave across the cover photo */
+.ribbon{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;mix-blend-mode:difference;overflow:hidden}
+.ribbon text{font-family:var(--serif);font-weight:300;fill:#fff;letter-spacing:.01em}
+.hero .more{display:flex;flex-direction:column;align-items:center;gap:16px}
 .hero .intro{padding-block:clamp(28px,3.2vw,40px) clamp(44px,6vw,80px);display:flex;flex-direction:column;align-items:center;gap:16px}
 .hero .intro .actions{margin-top:6px}
 .hero .intro .lede{max-width:52ch}
@@ -110,7 +115,7 @@ section{padding-block:clamp(64px,8vw,112px)}
 .head .lede{margin-top:18px}
 
 /* weddings: the dance-floor pill beside the three packages */
-.wed{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(28px,5vw,80px);align-items:center}
+.wed-l{max-width:var(--container);margin-inline:auto;padding-inline:var(--gutter);display:grid;gap:clamp(28px,4vw,48px)}
 .pill{margin:0;justify-self:center;width:100%;max-width:560px}
 .pill img{width:100%;aspect-ratio:3/2;object-fit:cover;border-radius:999px}
 figcaption{margin-top:12px;font-size:.9375rem;color:var(--muted);line-height:1.4}
@@ -130,7 +135,9 @@ figcaption{margin-top:12px;font-size:.9375rem;color:var(--muted);line-height:1.4
 .stage{position:relative;padding-top:clamp(120px,13vw,170px)}
 .stage img{position:relative;width:min(440px,78%);margin-inline:auto;aspect-ratio:4/5;object-fit:cover;object-position:50% 45%}
 .arc{position:absolute;z-index:2;left:50%;top:0;width:100vw;translate:-50% 0;height:auto;overflow:visible;pointer-events:none}
-.arc text{font-family:var(--serif);font-weight:300;font-size:50px;fill:var(--ink)}
+.arc text{font-family:var(--serif);font-weight:300;font-size:50px;fill:#fff}
+.arc{mix-blend-mode:difference}
+#cakes{position:relative;isolation:isolate;background:var(--paper)}
 #cakes .head{margin-bottom:8px}
 .sizes{max-width:760px;margin:clamp(48px,6vw,80px) auto 0}
 .sizes .actions{justify-content:center;margin-top:28px}
@@ -175,11 +182,12 @@ html.anim .card.drawn .t10,html.anim .card.drawn .rows li:nth-child(3){transitio
 .acc summary i::after{transform:rotate(90deg)}
 .acc details[open] summary i::after{transform:rotate(0)}
 .acc details p{padding:0 40px 20px 0;color:var(--ink-2);font-size:1.0625rem}
-.acc details[open] p{animation:lift .5s var(--ease)}
+.acc details p{overflow:hidden}
 .ev .actions{margin-top:28px}
 
 /* their chamomile cake, edge to edge */
-.strip{margin:0 auto;max-width:1472px}
+.strip{margin:0 auto;max-width:1472px;overflow:hidden}
+.strip img.px{scale:1.12;translate:0 var(--py,0px)}
 .strip img{width:100%;aspect-ratio:1472/520;object-fit:cover;object-position:50% 30%}
 
 /* Jenay and the reviews */
@@ -242,19 +250,50 @@ footer .fine{margin-top:28px;text-align:center;font-size:.875rem;color:rgb(251 2
 html.prerise main>section:not(.hero),html.prerise main>.strip,html.prerise footer{opacity:0}
 html.anim .wave{clip-path:inset(0 100% 0 0);transition:clip-path 1.8s var(--ease)}
 html.anim .wave.shown{clip-path:inset(0 -2% 0 0)}
+/* photos open as they arrive: the pill opens like an eye, the rest rise from the bottom edge */
+html.anim .pill img{clip-path:inset(0 round 999px);transition:clip-path 1.7s var(--ease) .15s}
+html.anim .pill.rise:not(.shown) img{clip-path:inset(50% 0 50% 0 round 999px)}
+html.anim .night img,html.anim .ev figure img,html.anim .stage img,html.anim .strip img,html.anim .about .mini img{clip-path:inset(0);transition:clip-path 1.6s var(--ease)}
+html.anim .night.rise:not(.shown) img,html.anim .ev figure.rise:not(.shown) img,html.anim .stage img.rise:not(.shown),html.anim .strip.rise:not(.shown) img,html.anim .story.rise:not(.shown) .mini img{clip-path:inset(100% 0 0 0)}
 @media(prefers-reduced-motion:no-preference){
   .hero .bleed img{animation:settle 2.6s var(--ease) both}
-  .hero .intro>*{animation:lift .9s var(--ease) both}
-  .hero .intro>:nth-child(1){animation-delay:.15s}.hero .intro>:nth-child(2){animation-delay:.28s}.hero .intro>:nth-child(3){animation-delay:.4s}.hero .intro>:nth-child(4){animation-delay:.52s}
+  .hero .intro h1,.hero .more>*{animation:lift 1.1s var(--ease) both}
+  .hero .intro h1{animation-delay:.2s}.hero .more>:nth-child(1){animation-delay:.34s}.hero .more>:nth-child(2){animation-delay:.46s}.hero .more>:nth-child(3){animation-delay:.58s}
+  .ribbon{animation:fade 2.4s var(--ease) .5s both}
 }
 @keyframes settle{from{scale:1.06}to{scale:1}}
-@keyframes lift{from{opacity:0;translate:0 12px}}
+@keyframes lift{from{opacity:0;translate:0 14px}}
+@keyframes fade{from{opacity:0}}
 @media(prefers-reduced-motion:reduce){
   html{scroll-behavior:auto}
   .rise{opacity:1;translate:none}
   *,*::before,*::after{animation:none!important;transition:none!important}
 }
 
+/* desktop: use the width. photos bleed to one edge beside the words, as on their site */
+@media(min-width:961px){
+  .hero .bleed{height:clamp(380px,calc(100svh - 330px),820px)}
+  .hero .intro{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,.9fr);align-items:end;gap:20px clamp(40px,5vw,88px);text-align:left;padding-block:clamp(30px,2.6vw,40px) clamp(44px,4vw,60px)}
+  .hero .more{align-items:flex-start;gap:14px}
+  .hero .more .lede{margin-inline:0;max-width:40ch}
+  .hero .intro .actions{justify-content:flex-start;margin-top:2px}
+  .wed{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.04fr);gap:clamp(40px,5vw,96px);align-items:start;padding-left:max(var(--gutter),calc((100% - var(--container)) / 2 + var(--gutter)))}
+  .wed-l{max-width:none;margin:0;padding:clamp(12px,2vw,32px) 0 0}
+  .night{position:sticky;top:var(--bar-h);margin:0;max-width:none}
+  .night img{height:calc(100svh - var(--bar-h));max-height:920px;aspect-ratio:auto}
+  .night figcaption{position:absolute;left:24px;bottom:20px;margin:0;padding:0;color:#fbf9f5;text-shadow:0 1px 10px rgb(0 0 0 / .5)}
+  .cakes{display:grid;grid-template-columns:minmax(0,.92fr) minmax(0,1.08fr);gap:0 clamp(40px,6vw,110px);align-items:start}
+  .cakes .head{grid-column:2;grid-row:1;text-align:left;margin:0;padding-top:clamp(110px,10vw,150px)}
+  .cakes .head .lede{margin-inline:0}
+  .stage{grid-column:1;grid-row:1 / 3;padding-top:40px}
+  .stage img{width:100%;max-width:540px;margin:0;border-radius:6px}
+  .arc{left:0;translate:none;width:100vw;margin-left:calc(-1 * var(--sx,0px))}
+  .sizes{grid-column:2;grid-row:2;margin:32px 0 0;max-width:none}
+  .sizes .actions{justify-content:flex-start}
+  .ev{max-width:none;padding-left:0;padding-right:max(var(--gutter),calc((100% - var(--container)) / 2 + var(--gutter)));grid-template-columns:minmax(0,1.08fr) minmax(0,.92fr)}
+  .ev figure img{aspect-ratio:1/1.02;object-position:50% 60%}
+  .ev figcaption{padding-left:var(--gutter)}
+}
 @media(max-width:960px){
   :root{--bar-h:58px}
   .top nav,.top .btn{display:none}
@@ -267,6 +306,7 @@ html.anim .wave.shown{clip-path:inset(0 -2% 0 0)}
   .hero .bleed{height:clamp(260px,calc(100svh - 470px),460px)}
   .pill{max-width:460px}
   .night{margin-top:56px}
+  .wed-l .pill{order:0}
   .night img{aspect-ratio:1/1}
   .ev figure{max-width:460px}
   .strip img{aspect-ratio:4/3;object-position:50% 25%}
@@ -315,12 +355,17 @@ html.anim .wave.shown{clip-path:inset(0 -2% 0 0)}
 
 <main>
   <section class="hero">
+    <div class="cover">
     <figure class="bleed"><img src="https://images.squarespace-cdn.com/content/v1/5fe5a2644ec40d217261e89e/9054e515-6246-4aa1-b6d0-f6437a1b167a/IMG_9528.jpeg" srcset="https://images.squarespace-cdn.com/content/v1/5fe5a2644ec40d217261e89e/9054e515-6246-4aa1-b6d0-f6437a1b167a/IMG_9528.jpeg?format=750w 750w, https://images.squarespace-cdn.com/content/v1/5fe5a2644ec40d217261e89e/9054e515-6246-4aa1-b6d0-f6437a1b167a/IMG_9528.jpeg?format=1000w 1000w, https://images.squarespace-cdn.com/content/v1/5fe5a2644ec40d217261e89e/9054e515-6246-4aa1-b6d0-f6437a1b167a/IMG_9528.jpeg 1600w" sizes="100vw" width="1600" height="1067" alt="A bride in pearls and a groom in a tuxedo sharing a slice of white cake" fetchpriority="high"></figure>
+    <svg class="ribbon" id="ribbon" aria-hidden="true"><path id="ribPath" fill="none"/><text><textPath id="ribText" href="#ribPath">lemonbarbakery</textPath></text><text id="ribMeasure" visibility="hidden" x="0" y="-200">lemonbarbakery · </text></svg>
+    </div>
     <div class="wrap intro c">
       <h1>Cakes and dessert bars, baked in Temecula</h1>
+      <div class="more">
       <p class="lede">Wedding cakes, birthday cakes and dessert tables for 5 to 150 guests.</p>
       <div class="actions"><a class="btn primary" href="#order">Start an order</a><a class="btn" href="#weddings">Book a tasting</a></div>
       <p class="proofline"><b>5.0</b> from 10 couples' reviews on Zola</p>
+      </div>
     </div>
   </section>
 
@@ -332,7 +377,9 @@ html.anim .wave.shown{clip-path:inset(0 -2% 0 0)}
         <h2>Get hitched with Lemon Bar <span aria-hidden="true">//</span></h2>
         <p class="lede">Every wedding order starts with a free tasting. Pick a cake, add a dessert bar, and we bring it to the venue.</p>
       </div>
-      <div class="wed">
+    </div>
+    <div class="wed">
+      <div class="wed-l">
         <figure class="pill"><img src="https://images.squarespace-cdn.com/content/v1/5fe5a2644ec40d217261e89e/08891636-6989-4427-bae7-1156f88db47a/D52EACF3-A8DF-4A87-B77A-3CC0CEC16634.jpeg" width="903" height="604" alt="Guests dancing at a wedding reception, lit by camera flash" loading="lazy"><figcaption>After the cake, the dance floor.</figcaption></figure>
         <div>
           <ol class="packages">
@@ -347,14 +394,14 @@ html.anim .wave.shown{clip-path:inset(0 -2% 0 0)}
           <div class="actions" style="margin-top:28px"><a class="btn primary" href="#order" data-kind="Wedding">Book a tasting</a></div>
         </div>
       </div>
+      <figure class="night"><img src="https://images.squarespace-cdn.com/content/v1/5fe5a2644ec40d217261e89e/02eddbf8-04d0-40a7-8c18-724e364c8cdb/Screenshot+2023-06-30+at+4.01.51+PM.jpeg" width="1088" height="1054" alt="A laughing couple cutting a two-tier white cake topped with pampas grass, under string lights at night" loading="lazy"><figcaption>Two tiers and pampas, cut under the string lights.</figcaption></figure>
     </div>
-    <figure class="night"><img src="https://images.squarespace-cdn.com/content/v1/5fe5a2644ec40d217261e89e/02eddbf8-04d0-40a7-8c18-724e364c8cdb/Screenshot+2023-06-30+at+4.01.51+PM.jpeg" width="1088" height="1054" alt="A laughing couple cutting a two-tier white cake topped with pampas grass, under string lights at night" loading="lazy"><figcaption>Two tiers and pampas, cut under the string lights.</figcaption></figure>
   </section>
 
   <svg class="wave" viewBox="0 0 1200 40" preserveAspectRatio="none" aria-hidden="true"><path d="M0 14 C180 30 360 8 560 20 S880 34 1040 18 S1160 10 1200 22"/></svg>
 
   <section id="cakes">
-    <div class="wrap">
+    <div class="wrap cakes">
       <div class="head c">
         <h2>The Lemon Bar birthday cake</h2>
         <p class="lede">Three sizes, two house flavors, and your message on top.</p>
@@ -399,7 +446,7 @@ html.anim .wave.shown{clip-path:inset(0 -2% 0 0)}
 
   <section id="events">
     <div class="wrap ev">
-      <figure><img src="https://images.squarespace-cdn.com/content/v1/5fe5a2644ec40d217261e89e/cf761cf7-013a-4b1e-9824-45e389f0b2c4/IMG_1206.jpeg?format=1000w" width="1000" height="1333" alt="A small cake with brushed caramel stripes and a red flower on top, on a carved wooden board in the sun" loading="lazy"><figcaption>A mini cake for a smaller table.</figcaption></figure>
+      <figure><img src="https://images.squarespace-cdn.com/content/v1/5fe5a2644ec40d217261e89e/cf761cf7-013a-4b1e-9824-45e389f0b2c4/IMG_1206.jpeg?format=1500w" width="1500" height="2000" alt="A small cake with brushed caramel stripes and a red flower on top, on a carved wooden board in the sun" loading="lazy"><figcaption>A mini cake for a smaller table.</figcaption></figure>
       <div>
         <h2>Lemon Bar + your next event</h2>
         <p class="lede">Product launches, conferences, quinceañeras, office parties and markets. Tell us the head count.</p>
@@ -413,7 +460,7 @@ html.anim .wave.shown{clip-path:inset(0 -2% 0 0)}
     </div>
   </section>
 
-  <figure class="strip"><img src="https://images.squarespace-cdn.com/content/v1/5fe5a2644ec40d217261e89e/1624509024834-UWW81XHCOHX4BGO7UPRT/IMG_4198.jpg" width="1472" height="828" alt="The top of a white buttercream cake crowned with chamomile flowers" loading="lazy"></figure>
+  <figure class="strip"><img class="px" src="https://images.squarespace-cdn.com/content/v1/5fe5a2644ec40d217261e89e/1624509024834-UWW81XHCOHX4BGO7UPRT/IMG_4198.jpg" width="1472" height="828" alt="The top of a white buttercream cake crowned with chamomile flowers" loading="lazy"></figure>
 
   <section id="jenay" class="wrap">
     <div class="about">
@@ -516,7 +563,7 @@ hook(document.getElementById('orderForm'),'sent');hook(document.getElementById('
 if(!still&&'IntersectionObserver' in window){
   document.documentElement.classList.add('anim');
   const rise=new IntersectionObserver(es=>{for(const e of es)if(e.isIntersecting){e.target.classList.add('shown');rise.unobserve(e.target)}},{rootMargin:'0px 0px -8% 0px'});
-  const blocks=document.querySelectorAll('main>section:not(.hero) .head,main>section:not(.hero) .wed>*,main .night,main .stage,main .sizes,main .ev>*,main>.strip,main .about>*,main .order>*,main .squeeze .in,footer .fcard');
+  const blocks=document.querySelectorAll('main>section:not(.hero) .head,main .wed-l>*,main .night,main .stage img,main .sizes,main .ev>*,main>.strip,main .about>*,main .order>*,main .squeeze .in,footer .fcard');
   blocks.forEach(el=>{el.classList.add('rise');rise.observe(el)});
   document.querySelectorAll('.wave').forEach(el=>rise.observe(el));
   for(const s of document.querySelectorAll('main>section:not(.hero),main>.strip,footer'))s.style.opacity=1;
@@ -541,6 +588,56 @@ if(tp&&!still){
     if(rep&&seen&&!hover&&t-touched>4000){off=(off+dt*.022)%rep;tp.setAttribute('startOffset',(-off).toFixed(2))}
     requestAnimationFrame(tick)};
   requestAnimationFrame(t=>{last=t;tick(t)});
+}
+
+/* cover: lemonbarbakery riding a slow wave across the photo */
+const rib=document.getElementById('ribbon'),rp=document.getElementById('ribPath'),rt=document.getElementById('ribText'),rm=document.getElementById('ribMeasure');
+const wide=matchMedia('(min-width:961px)');
+let W=0,H=0,lam=1,amp=0,base=0,rrep=0,phase=0,roff=0;
+const ribPath=()=>{let d='';for(let x=-lam;x<=W+lam;x+=10){const y=base+amp*Math.sin(x/lam*Math.PI*2+phase)+amp*.28*Math.sin(x/lam*Math.PI*4.3-phase*1.6);d+=(d?'L':'M')+x.toFixed(1)+' '+y.toFixed(1)}rp.setAttribute('d',d)};
+const ribSize=()=>{const r=rib.getBoundingClientRect();W=r.width;H=r.height;if(!W)return;rib.setAttribute('viewBox',`0 0 ${W} ${H}`);
+  const desk=wide.matches,fs=desk?Math.min(92,Math.max(56,W*.054)):Math.min(46,Math.max(30,W*.09));
+  rt.parentNode.setAttribute('font-size',fs);rm.setAttribute('font-size',fs);rrep=rm.getComputedTextLength()||fs*8;
+  lam=desk?W*.62:W*1.15;amp=H*(desk?.075:.06);base=H*(desk?.66:.7);
+  rt.textContent='lemonbarbakery · '.repeat(Math.ceil((W+2*lam)*1.4/rrep)+2);ribPath()};
+(document.fonts?document.fonts.ready:Promise.resolve()).then(ribSize);ribSize();
+
+/* the birthday words: an arch on phones, a rising sweep across the photo on wider screens */
+const arcPath=document.getElementById('arcPath');
+const arcSet=()=>{arcPath.setAttribute('d',wide.matches?'M -100 330 C 250 60 700 20 1300 -10':'M -80 340 C 260 0 940 0 1280 340');stage.style.setProperty('--sx',(stage.getBoundingClientRect().left+scrollX)+'px')};
+arcSet();
+addEventListener('resize',()=>{ribSize();arcSet();waves()});
+
+/* the wavy lines between sections roll gently as the page scrolls, like theirs */
+const wv=[...document.querySelectorAll('.wave path')];
+const waves=()=>{const sy=scrollY;wv.forEach((p,i)=>{const ph=sy*.0026+i*1.7;let d='';for(let x=0;x<=1200;x+=12){const y=20+11*Math.sin(x/1200*Math.PI*2*1.15+ph)+5*Math.sin(x/1200*Math.PI*2*2.6-ph*.8+i);d+=(d?'L':'M')+x+' '+y.toFixed(2)}p.setAttribute('d',d)})};
+waves();
+
+/* slow parallax on the cover and the chamomile strip */
+const heroImg=document.querySelector('.hero .bleed img'),strip=document.querySelector('.strip');
+let ticking=false;
+const onFrame=()=>{ticking=false;if(still)return;const vh=innerHeight;
+  if(scrollY<vh*1.2)heroImg.style.setProperty('--hy',(scrollY*.14).toFixed(1)+'px');
+  const r=strip.getBoundingClientRect();if(r.bottom>0&&r.top<vh){const t=(r.top+r.height/2-vh/2)/vh;strip.style.setProperty('--py',(t*-48).toFixed(1)+'px')}
+  waves()};
+if(!still)addEventListener('scroll',()=>{if(!ticking){ticking=true;requestAnimationFrame(onFrame)}},{passive:true});
+onFrame();
+
+if(!still){
+  let seenHero=true,lt=0;
+  new IntersectionObserver(es=>{seenHero=es[0].isIntersecting}).observe(rib);
+  const rtick=t=>{const dt=Math.min(t-lt,60);lt=t;
+    if(seenHero&&rrep){phase+=dt*.00042;roff=(roff+dt*.034)%rrep;ribPath();rt.setAttribute('startOffset',(-roff).toFixed(2))}
+    requestAnimationFrame(rtick)};
+  requestAnimationFrame(t=>{lt=t;rtick(t)});
+}
+
+/* the guest-count list opens and closes smoothly */
+for(const d of document.querySelectorAll('.acc details')){
+  const sm=d.querySelector('summary'),bd=d.querySelector('p');
+  sm.addEventListener('click',e=>{if(still)return;e.preventDefault();
+    if(!d.open){d.open=true;const h=bd.offsetHeight;bd.animate([{height:'0px',opacity:0},{height:h+'px',opacity:1}],{duration:520,easing:'cubic-bezier(.2,.8,.2,1)'})}
+    else{const h=bd.offsetHeight;d.classList.add('closing');const a=bd.animate([{height:h+'px',opacity:1},{height:'0px',opacity:0}],{duration:380,easing:'cubic-bezier(.4,0,.2,1)'});a.onfinish=()=>{d.open=false;d.classList.remove('closing')}}});
 }
 
 const dock=document.querySelector('.dock'),vv=window.visualViewport;
