@@ -216,6 +216,29 @@ figcaption{margin-top:10px;font-size:.8125rem;color:var(--ink-soft)}
 .pair{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:24px;max-width:720px;margin-top:clamp(40px,5vw,64px)}
 .pair img{width:100%;aspect-ratio:3/4;object-fit:cover;border-radius:var(--r)}
 
+
+/* agents: the promise set as the section's statement */
+.statement{margin-bottom:clamp(48px,6vw,84px)}
+.eyebrow{display:flex;align-items:center;gap:14px;font-size:1rem;font-weight:500;color:var(--ink-soft);margin-bottom:clamp(18px,2vw,26px)}
+.eyebrow::before{content:"";width:44px;height:2px;background:var(--sea-l)}
+.statement h2{font-size:clamp(2.9rem,1.4rem + 4.6vw,5.6rem);line-height:.98;letter-spacing:-.025em;max-width:15ch}
+
+/* before and after: the roof and the two pairs as one row of even height */
+.rhead{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:end;gap:12px 32px;margin-bottom:clamp(32px,4vw,48px)}
+.rhead p{color:var(--ink-soft);font-size:1rem}
+.proof{display:grid;grid-template-columns:2.9fr 1.5fr 1.5fr;gap:16px;align-items:start}
+.proof .compare{aspect-ratio:1.45}
+.ph{position:relative;overflow:hidden;border-radius:var(--r)}
+.ph img{width:100%;aspect-ratio:3/4;object-fit:cover}
+.ph .tag{position:absolute;left:12px;top:14px;padding:5px 12px;border-radius:999px;color:var(--on-ink);font-size:.8125rem;pointer-events:none}
+@media (max-width:900px){
+  .proof{grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+  .proof .roof{grid-column:1/-1;margin-bottom:12px}
+  .proof .compare{aspect-ratio:4/3}
+  .ph .tag{left:8px;top:8px;font-size:.75rem;padding:4px 9px}
+  .rhead{flex-direction:column;align-items:start}
+}
+
 /* Noah: his portrait on the left, his letter on night with a thin sea-blue edge */
 .founder{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);background:var(--night);color:var(--on-ink)}
 .founder figure{position:relative;min-height:600px;background:var(--night-2)}
@@ -412,9 +435,9 @@ html.prerise .rv.shown{opacity:1;translate:0 0}
 
 <section class="page" id="agents" aria-labelledby="h-agents">
   <div class="wrap">
-    <div class="spread" style="margin-bottom:clamp(36px,4vw,56px)">
-      <h2 class="rv" id="h-agents">For listing agents</h2>
-      <p class="rv" style="--i:1;color:var(--ink-soft);max-width:44ch">The call before photography, showings or close.</p>
+    <div class="statement">
+      <p class="eyebrow rv">For listing agents</p>
+      <h2 class="rv" id="h-agents" style="--i:1">The call before photography, showings or close.</h2>
     </div>
     <div class="cols">
       <article class="rv" style="--i:1"><h3>You don’t need to be there</h3><p>Our crew has earned unsupervised access to some of San Diego’s finest private homes.</p></article>
@@ -430,10 +453,13 @@ html.prerise .rv.shown{opacity:1;translate:0 0}
   </div>
 </section>
   <section class="page band" id="results" aria-labelledby="h-results">
-    <div class="wrap"><div class="spread">
-      <div class="side rv"><h2 id="h-results">Before and after</h2></div>
-      <div>
-        <figure class="rv" style="--i:1">
+    <div class="wrap">
+      <div class="rhead">
+        <h2 class="rv" id="h-results">Before and after</h2>
+        <p class="rv" style="--i:1">From Noah’s own jobs around San Diego.</p>
+      </div>
+      <div class="proof">
+        <figure class="roof rv" style="--i:1">
           <div class="compare" id="compare">
             <div class="layer before"><img src="https://i0.wp.com/sandogscrubs.com/wp-content/uploads/2026/08/AC4871D0-BDB3-426F-99C1-FE83FF10350C.jpeg?w=1200" width="1200" height="1650" loading="lazy" alt="A concrete tile roof before cleaning, covered in yellow lichen"></div>
             <div class="layer after"><img src="https://i0.wp.com/sandogscrubs.com/wp-content/uploads/2026/08/AC4871D0-BDB3-426F-99C1-FE83FF10350C.jpeg?w=1200" width="1200" height="1650" loading="lazy" alt="The same roof after cleaning, clean grey tile"></div>
@@ -444,18 +470,16 @@ html.prerise .rv.shown{opacity:1;translate:0 0}
           </div>
           <figcaption class="cmp-cap"><span>Concrete tile roof, lichen removed</span><span>Drag to compare</span></figcaption>
         </figure>
-        <div class="pair">
-          <figure class="rv" style="--i:2">
-            <img src="https://i0.wp.com/sandogscrubs.com/wp-content/uploads/2026/08/IMG_4735.jpeg?w=900" width="900" height="1200" loading="lazy" alt="A concrete patio, before and after pressure washing">
-            <figcaption>Concrete patio</figcaption>
-          </figure>
-          <figure class="rv" style="--i:3">
-            <img src="https://i0.wp.com/sandogscrubs.com/wp-content/uploads/2026/08/A4ECA8FE-096E-4A51-A6DA-EB8045753372.jpeg?w=900" width="900" height="1200" loading="lazy" alt="A stucco planter wall, before and after cleaning">
-            <figcaption>Stucco planter wall</figcaption>
-          </figure>
-        </div>
+        <figure class="ptile rv" style="--i:2">
+          <div class="ph"><img src="https://i0.wp.com/sandogscrubs.com/wp-content/uploads/2026/08/IMG_4735.jpeg?w=900" width="900" height="1200" loading="lazy" alt="A concrete patio, before and after pressure washing"><span class="tag glass" aria-hidden="true">Before and after</span></div>
+          <figcaption>Concrete patio</figcaption>
+        </figure>
+        <figure class="ptile rv" style="--i:3">
+          <div class="ph"><img src="https://i0.wp.com/sandogscrubs.com/wp-content/uploads/2026/08/A4ECA8FE-096E-4A51-A6DA-EB8045753372.jpeg?w=900" width="900" height="1200" loading="lazy" alt="A stucco planter wall, before and after cleaning"><span class="tag glass" aria-hidden="true">Before and after</span></div>
+          <figcaption>Stucco planter wall</figcaption>
+        </figure>
       </div>
-    </div></div>
+    </div>
   </section>
 
 <section class="founder" id="noah" data-tone="dark" aria-labelledby="h-noah">
