@@ -154,7 +154,7 @@ figure{margin:0} ul{list-style:none;margin:0;padding:0}
 .cover .lede{color:rgb(246 243 238 / .88)}
 .trusted{position:relative;isolation:isolate;margin:0 auto clamp(18px,2.4vw,28px);width:calc(100% - 2 * var(--gutter));max-width:calc(var(--maxw) + 40px);border-radius:16px;padding:14px 18px 12px;overflow:hidden}
 /* the glass sits on its own layer so the logos can screen their black grounds into it */
-.trusted::before{content:"";position:absolute;inset:0;z-index:-1;border-radius:inherit;background:rgb(11 23 29 / .42);-webkit-backdrop-filter:blur(20px) saturate(160%);backdrop-filter:blur(20px) saturate(160%);border:1px solid rgb(255 255 255 / .18);box-shadow:inset 0 1px 0 rgb(255 255 255 / .16)}
+.trusted::before{content:"";position:absolute;inset:0;z-index:-1;border-radius:inherit;background:rgb(2 4 5 / .8);-webkit-backdrop-filter:blur(20px) saturate(160%);backdrop-filter:blur(20px) saturate(160%);border:1px solid rgb(255 255 255 / .18);box-shadow:inset 0 1px 0 rgb(255 255 255 / .16)}
 @supports not ((backdrop-filter:blur(1px)) or (-webkit-backdrop-filter:blur(1px))){.trusted::before{background:rgb(11 23 29 / .86)}}
 .trusted p{text-align:center;font-size:.8125rem;color:var(--on-ink-soft);margin:0 0 8px}
 .logos-mask{overflow:hidden;mix-blend-mode:screen}
