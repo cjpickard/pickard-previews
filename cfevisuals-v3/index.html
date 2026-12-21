@@ -252,14 +252,14 @@ html.prerise .day,html.prerise .ask,html.prerise .credits{opacity:0}
   .slate .ctl{margin-top:-4px}
   .top .in{gap:16px}
   .top .stamp{display:none}
-  .path{margin-inline:calc(var(--gutter) * -.5)}
+  /* phone: the same five columns as desktop, so every kind sits under its stop on the arc and none is off screen */
+  .path svg.arc{height:64px}
   .path .rider,.path .rider .sun{width:26px;height:26px}
   .path .rider{margin:-13px 0 0 -13px}
-  .kinds{display:flex;gap:6px;overflow-x:auto;scroll-snap-type:x mandatory;scroll-padding-inline:var(--gutter);scrollbar-width:none;margin:14px calc(var(--gutter) * -1) 0;padding:0 var(--gutter)}
-  .kinds::-webkit-scrollbar{display:none}
-  .kinds button{flex:none;scroll-snap-align:start;min-height:44px;padding:0 14px;border:1px solid var(--rule-strong);font-size:.9375rem}
-  .kinds button span{display:none}
-  .kinds button[aria-selected=true]{background:var(--sun);border-color:var(--sun);color:var(--sun-ink)}
+  .path .dot{width:9px;height:9px;margin:-4.5px 0 0 -4.5px}
+  .kinds{margin-top:4px}
+  .kinds button{min-height:58px;padding:8px 0 6px;font-size:.8125rem;line-height:1.15;font-stretch:100%;letter-spacing:-.01em}
+  .kinds button span{font-size:.6875rem;margin-top:3px}
   .films .t{font-size:1rem}
   .two{grid-template-columns:minmax(0,1fr)}
   .ask .bg::after{background:linear-gradient(180deg,rgb(7 8 10 / .9) 0%,rgb(7 8 10 / .6) 34%,rgb(7 8 10 / .35) 100%)}
