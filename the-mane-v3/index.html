@@ -216,11 +216,11 @@ dialog::backdrop{background:rgb(0 0 0 / .55)}
   .menu-btn i{display:grid;gap:5px;width:20px}
   .menu-btn i::before,.menu-btn i::after{content:"";height:1.5px;background:var(--ink)}
   .hero{padding-block:6px 24px}
-  .frame{height:clamp(240px,40svh,340px);outline-offset:4px}
+  .frame{height:clamp(220px,36svh,320px);outline-offset:4px}
   .frame img{object-position:46% 64%}
   .hero .cap span:last-child{display:none}
   .hero-row{grid-template-columns:1fr;gap:18px;margin-top:18px}
-  .hero h1{font-size:clamp(1.75rem,8.2vw,2.2rem)}
+  .hero h1{font-size:clamp(1.6rem,7.3vw,2rem)}
   .hero .acts{flex-direction:column;align-items:stretch;gap:14px}
   .hero .acts .btn{width:100%;min-height:54px}
   .hero .acts .quiet{align-self:flex-start}
@@ -255,7 +255,9 @@ dialog::backdrop{background:rgb(0 0 0 / .55)}
   .foot{padding-top:56px}
   .foot .grid{grid-template-columns:1fr;gap:34px}
   .bigname{padding-top:44px}
-  .foot .fine{margin-top:28px;padding-bottom:calc(96px + env(safe-area-inset-bottom))}
+  .foot{padding-bottom:calc(92px + env(safe-area-inset-bottom))}
+  .foot .fine{margin-top:28px}
+  .bigname{translate:none}
   .dock{display:block;position:fixed;left:0;right:0;bottom:0;z-index:40;padding:10px var(--gutter) calc(10px + env(safe-area-inset-bottom));background:rgb(19 19 18 / .82);-webkit-backdrop-filter:blur(16px) saturate(1.2);backdrop-filter:blur(16px) saturate(1.2);border-top:1px solid var(--rule);transition:translate .35s var(--ease)}
   .dock .btn{width:100%;min-height:52px}
   .dock.away{translate:0 110%}
