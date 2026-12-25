@@ -91,7 +91,7 @@ figcaption,.cap{font-size:.875rem;color:var(--muted);margin-top:10px;text-wrap:b
 .mark b{font:600 1.35rem/1 var(--font-display);font-stretch:125%;letter-spacing:.2em;margin-right:-.2em;text-transform:uppercase;transition:font-size .35s var(--ease)}
 .mark small{font:500 .5625rem/1 var(--font-display);font-stretch:112%;letter-spacing:.22em;margin:6px -.22em 0 0;text-transform:uppercase;color:var(--ink-2);transition:opacity .25s,max-height .3s var(--ease);max-height:20px;overflow:hidden}
 .top.scrolled .in{height:var(--bar-s)}
-.top.scrolled .mark{padding:9px 16px 8px}
+.top.scrolled .mark{padding:13px 16px 7px}
 .top.scrolled .mark b{font-size:1.1rem}
 .top.scrolled .mark small{opacity:0;max-height:0;margin-top:0}
 .menu-btn{display:none}
@@ -103,7 +103,7 @@ figcaption,.cap{font-size:.875rem;color:var(--muted);margin-top:10px;text-wrap:b
 .moving .frame img{animation:settle 2.2s var(--ease) both}
 @keyframes settle{from{transform:scale(1.06);opacity:.2}}
 .hero .cap{display:flex;justify-content:space-between;gap:20px;margin-top:16px}
-.hero-row{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,4fr) auto;gap:40px;align-items:end;margin-top:22px}
+.hero-row{display:grid;grid-template-columns:minmax(0,6fr) minmax(0,4fr) auto;gap:36px;align-items:end;margin-top:22px}
 .hero h1{font-size:clamp(1.8rem,.9rem + 1.6vw,2.7rem)}
 .hero .lede{color:var(--ink-2);max-width:34ch}
 .hero .acts{display:flex;flex-wrap:wrap;align-items:center;gap:12px 22px;margin-top:20px}
@@ -177,10 +177,10 @@ figcaption,.cap{font-size:.875rem;color:var(--muted);margin-top:10px;text-wrap:b
 .foot{background:var(--paper-3);padding-top:80px;overflow:hidden}
 .foot .grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:40px}
 .foot h2{font-size:.9375rem;font-stretch:118%;letter-spacing:.05em;color:var(--tan)}
-.foot p{color:var(--ink-2);margin-top:12px;max-width:30ch}
+.foot .grid p{color:var(--ink-2);margin-top:12px;max-width:30ch}
 .foot .links{display:flex;flex-direction:column;align-items:flex-start;gap:10px;margin-top:12px}
 .foot .btn{margin-top:18px}
-.bigname{font:700 clamp(5rem,1rem + 15.4vw,15rem)/.78 var(--font-display);font-stretch:125%;letter-spacing:.04em;margin-right:-.04em;text-transform:uppercase;color:var(--tan);text-align:center;white-space:nowrap;margin-top:72px;translate:0 14%;user-select:none}
+.bigname{font:700 clamp(3.2rem,12.2vw,12.5rem)/.78 var(--font-display);font-stretch:125%;letter-spacing:.02em;margin:0 -.02em 0 0;text-transform:uppercase;color:var(--tan);text-align:center;white-space:nowrap;padding-top:64px;translate:0 14%;user-select:none}
 .foot .fine{text-align:center;font-size:.8125rem;color:var(--muted);margin-top:40px}
 
 /* phone parts, off on desktop */
@@ -254,7 +254,7 @@ dialog::backdrop{background:rgb(0 0 0 / .55)}
   .about{gap:24px}
   .foot{padding-top:56px}
   .foot .grid{grid-template-columns:1fr;gap:34px}
-  .bigname{margin-top:48px}
+  .bigname{padding-top:44px}
   .foot .fine{margin-top:28px;padding-bottom:calc(96px + env(safe-area-inset-bottom))}
   .dock{display:block;position:fixed;left:0;right:0;bottom:0;z-index:40;padding:10px var(--gutter) calc(10px + env(safe-area-inset-bottom));background:rgb(19 19 18 / .82);-webkit-backdrop-filter:blur(16px) saturate(1.2);backdrop-filter:blur(16px) saturate(1.2);border-top:1px solid var(--rule);transition:translate .35s var(--ease)}
   .dock .btn{width:100%;min-height:52px}
@@ -406,7 +406,7 @@ dialog::backdrop{background:rgb(0 0 0 / .55)}
         <figure><div class="ph"><img src="https://images.squarespace-cdn.com/content/v1/5fa9a8c06807267cfaa67a73/1767326556204-GI4VGMN6RAWMJ80P039U/image-asset.jpeg?format=1000w" width="750" height="1125" alt="A smiling bride with a soft blonde updo and veil by a tall window" loading="lazy" style="object-position:50% 30%"></div><figcaption>Bridal updo</figcaption></figure>
         <figure class="w2"><div class="ph"><img src="https://images.squarespace-cdn.com/content/v1/5fa9a8c06807267cfaa67a73/291d18a9-3fb6-4c0a-9387-927a95b21cd5/Kennedy-46_websize.jpeg?format=1000w" width="1000" height="667" alt="A bride and groom dancing in front of the Sample Gates in Bloomington" loading="lazy"></div><figcaption>Wedding day at the Sample Gates</figcaption></figure>
         <figure><div class="ph"><img src="https://images.squarespace-cdn.com/content/v1/5fa9a8c06807267cfaa67a73/bfb2382d-8c42-4344-a957-14b1e67a5a77/IMG_3548.jpeg?format=1000w" width="750" height="750" alt="A couple kissing in a green field, the bride's blonde hair in soft half-up waves" loading="lazy" style="object-position:50% 40%"></div><figcaption>Half-up waves</figcaption></figure>
-        <figure class="w4"><div class="ph"><img src="https://images.squarespace-cdn.com/content/v1/5fa9a8c06807267cfaa67a73/7a4d4a6d-c3d9-4709-a4ba-10f91a8d5647/ALoft+Wedding+Day-0129.jpeg?format=1500w" width="1500" height="1000" alt="A groom lifting his bride on a rainy brick street downtown" loading="lazy"></div><figcaption>A rainy afternoon downtown</figcaption></figure>
+        <figure class="w4"><div class="ph"><img src="https://images.squarespace-cdn.com/content/v1/5fa9a8c06807267cfaa67a73/7a4d4a6d-c3d9-4709-a4ba-10f91a8d5647/ALoft+Wedding+Day-0129.jpeg?format=1500w" width="1500" height="1000" alt="A groom lifting his bride on a rainy brick street in downtown Indianapolis, the Soldiers and Sailors Monument behind them" loading="lazy"></div><figcaption>A rainy wedding day in Indianapolis</figcaption></figure>
       </div>
     </div>
   </section>
