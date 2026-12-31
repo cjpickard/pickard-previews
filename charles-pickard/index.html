@@ -176,7 +176,16 @@ section[id]{scroll-margin-top:0} #watch{scroll-margin-top:calc(-22svh - 70px)}
 .invite h2{grid-column:1/7;font-size:clamp(3rem,1.1rem + 5.4vw,6.25rem);letter-spacing:-.045em;line-height:.94}
 .invite .how{grid-column:7/13;padding-top:.6em}
 .invite .ask{font-family:var(--serif);font-size:clamp(1.375rem,1.15rem + .7vw,1.75rem);line-height:1.36;max-width:22em;font-weight:500}
-.ask-form{display:grid;grid-template-columns:1fr 1fr;gap:22px clamp(20px,2.4vw,36px)} .ask-form .ask,.ask-form .wide{grid-column:1/-1} .ask-form .ask{margin-bottom:2px}
+.bar{display:grid;grid-template-columns:repeat(4,1fr);gap:6px} .bar i{height:5px;border-radius:3px;background:linear-gradient(var(--ink),var(--ink)) 0/0 100% no-repeat rgb(16 22 28/.2);transition:background-size .6s var(--ease)} .bar i.on{background-size:100% 100%}
+.count{margin:22px 0 4px;font-size:.9375rem;font-weight:500;font-variant-numeric:tabular-nums}
+.step h3{font-size:clamp(1.75rem,1.2rem + 1.6vw,2.625rem);font-weight:600;letter-spacing:-.035em;line-height:1.06;outline:0;text-wrap:balance}
+.tiles{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:24px}
+.tiles button{min-height:clamp(84px,7.4vw,112px);padding:14px 18px;display:flex;align-items:flex-end;text-align:left;font-size:1.1875rem;font-weight:600;letter-spacing:-.02em;line-height:1.15;color:var(--ink);background:rgb(255 255 255/.3);border:1px solid rgb(16 22 28/.3);border-radius:4px;cursor:pointer;transition:background-color .2s,color .2s,border-color .2s}
+@media (hover:hover){.tiles button:hover{background:rgb(255 255 255/.58);border-color:var(--ink)}}
+.tiles button[aria-pressed=true]{background:var(--ink);border-color:var(--ink);color:var(--day)}
+.recap{margin-top:12px;font-family:var(--serif);font-size:1.25rem;font-weight:500;line-height:1.4}
+.fields{display:grid;grid-template-columns:1fr 1fr;gap:22px clamp(20px,2.4vw,36px);margin-top:24px}
+.back{min-height:44px;margin-top:10px;padding:0;border:0;background:none;font-weight:500;text-decoration:underline;text-underline-offset:.18em;text-decoration-thickness:from-font;cursor:pointer} .step[hidden],.back[hidden]{display:none}
 .f{display:flex;flex-direction:column} .f label{font-size:.9375rem;font-weight:500}
 .f input,.f textarea{width:100%;min-height:44px;padding:6px 0 8px;border:0;border-bottom:1.5px solid var(--sky-rule);border-radius:0;background:none;font-size:1.1875rem;font-weight:500;letter-spacing:-.01em;-webkit-appearance:none;appearance:none;resize:none;overflow:hidden;transition:border-color .25s,box-shadow .25s}
 .f input:hover,.f textarea:hover{border-color:var(--ink)}
@@ -185,7 +194,7 @@ section[id]{scroll-margin-top:0} #watch{scroll-margin-top:calc(-22svh - 70px)}
 .f .err{color:#5a0a0a;font-size:.9375rem;font-weight:500} .f .err:not(:empty){margin-top:6px} .f [aria-invalid=true]{border-color:#5a0a0a;box-shadow:0 1.5px 0 #5a0a0a}
 .ask-form[hidden]{display:none}
 .hp{position:absolute;left:-9999px;width:1px;height:1px;overflow:hidden}
-.send{display:flex;align-items:center;flex-wrap:wrap;gap:10px 22px;margin-top:6px} .send .btn[disabled]{opacity:.65;cursor:default} .status{flex:1 1 15em;font-weight:500;max-width:30em;line-height:1.4} .status:empty{display:none}
+.send{display:flex;align-items:center;flex-wrap:wrap;gap:10px 22px;margin-top:28px} .send .btn[disabled]{opacity:.65;cursor:default} .status{flex:1 1 15em;font-weight:500;max-width:30em;line-height:1.4} .status:empty{display:none}
 .sent{outline:0} .sent .big{font-size:clamp(1.75rem,1.2rem + 1.6vw,2.625rem);font-weight:600;letter-spacing:-.035em;line-height:1.06;margin:22px 0 12px;text-wrap:balance}
 .dawn{display:block;height:46px;width:132px;overflow:hidden;border-bottom:1.5px solid var(--ink)} .dawn i{display:block;width:84px;height:84px;margin-inline:auto;border-radius:50%;background:var(--sun)}
 .anim .dawn i{animation:dawn 1.8s var(--ease) .15s both} @keyframes dawn{from{translate:0 50px}}
@@ -213,7 +222,7 @@ html.prerise .st{opacity:0}
   .ch{padding-top:8.5svh} .ch .say{font-size:clamp(2.25rem,11vw,3.4rem)}
   .pinned .road{bottom:calc(var(--bot) + 84px)} .road .way{height:40px} .road .lit svg{height:40px} .road li{font-size:.875rem;padding-right:12px}
   .why .tx{grid-column:1/-1;grid-row:auto} .why .p1{grid-column:1/12;grid-row:auto;margin:40px 0 0 calc(-1 * var(--edge))} .why .p1 img{border-radius:0 4px 4px 0} .why .p2{grid-column:7/13;grid-row:auto;margin-top:-8vw;position:relative}
-  .invite h2,.invite .how{grid-column:1/-1} .invite .how{margin-top:20px} .invite .send .btn{width:100%} .ask-form{grid-template-columns:1fr;gap:18px}
+  .invite h2,.invite .how{grid-column:1/-1} .invite .how{margin-top:20px} .invite .send .btn{width:100%} .fields{grid-template-columns:1fr;gap:18px} .tiles button{font-size:1.0625rem;padding:12px 14px}
   .invite{min-height:0;background:linear-gradient(var(--day),var(--sky) 50vw,var(--sky-2) 82%);padding-top:72px} .invite .land{height:92vw} .invite .land img{top:-40vw} .invite .g{padding-bottom:34vw}
   footer p{width:100%} footer{margin-top:0;padding-bottom:calc(var(--bot) + 84px)}
   .dock{position:fixed;z-index:40;left:12px;right:12px;bottom:var(--bot);display:grid;grid-template-columns:1fr 1fr 1.15fr;align-items:center;padding:6px;border-radius:8px;background:rgb(11 10 12 / .7);-webkit-backdrop-filter:blur(18px) saturate(140%);backdrop-filter:blur(18px) saturate(140%);translate:0 var(--dock-y,0px);transition:opacity .3s,translate .45s var(--ease),visibility 0s}
@@ -295,16 +304,25 @@ html.prerise .st{opacity:0}
     <h2 class="st">Let’s open the Bible together</h2>
     <div class="how st" style="--i:1">
       <form class="ask-form" id="ask" novalidate>
-        <p class="ask">Tell me about your event and the people you’re gathering.</p>
-        <div class="f"><label for="f-name">Your name</label><input id="f-name" name="name" autocomplete="name" maxlength="120" required aria-describedby="e-name"><span class="err" id="e-name" aria-live="polite"></span></div>
-        <div class="f"><label for="f-email">Email</label><input id="f-email" name="email" type="email" inputmode="email" autocomplete="email" maxlength="160" required aria-describedby="e-email"><span class="err" id="e-email" aria-live="polite"></span></div>
-        <div class="f"><label for="f-group">Church or camp</label><input id="f-group" name="group" autocomplete="organization" maxlength="160" required aria-describedby="e-group"><span class="err" id="e-group" aria-live="polite"></span></div>
-        <div class="f"><label for="f-place">City</label><input id="f-place" name="place" autocomplete="address-level2" maxlength="160"></div>
-        <div class="f"><label for="f-date">Date or dates</label><input id="f-date" name="date" autocomplete="off" maxlength="120"></div>
-        <div class="f"><label for="f-who">Who will be there</label><input id="f-who" name="who" autocomplete="off" maxlength="200"></div>
-        <div class="f wide"><label for="f-note">Anything else I should know</label><textarea id="f-note" name="note" rows="1" maxlength="3000"></textarea></div>
-        <div class="hp" aria-hidden="true"><label for="f-site">Leave this empty</label><input id="f-site" name="website" tabindex="-1" autocomplete="off"></div>
-        <div class="wide send"><button class="btn ink" type="submit">Send invitation</button><p class="status" id="askStatus" role="status"></p></div>
+        <div class="bar" aria-hidden="true"><i></i><i></i><i></i><i></i></div>
+        <p class="count" id="askCount">Question 1 of 4</p>
+        <div class="stage-q">
+          <div class="step first" role="group" aria-label="What are you planning?"><h3 tabindex="-1">What are you planning?</h3><div class="tiles"><button type="button" data-k="kind" aria-pressed="false">Camp or retreat</button><button type="button" data-k="kind" aria-pressed="false">Church service</button><button type="button" data-k="kind" aria-pressed="false">Youth or college night</button><button type="button" data-k="kind" aria-pressed="false">Something else</button></div></div>
+          <div class="step" role="group" aria-label="When is it?" hidden><h3 tabindex="-1">When is it?</h3><div class="tiles"><button type="button" data-k="date" aria-pressed="false">In the next 3 months</button><button type="button" data-k="date" aria-pressed="false">3 to 6 months away</button><button type="button" data-k="date" aria-pressed="false">Later than that</button><button type="button" data-k="date" aria-pressed="false">No date yet</button></div></div>
+          <div class="step" role="group" aria-label="Who are you gathering?" hidden><h3 tabindex="-1">Who are you gathering?</h3><div class="tiles"><button type="button" data-k="who" aria-pressed="false">Middle or high schoolers</button><button type="button" data-k="who" aria-pressed="false">College students</button><button type="button" data-k="who" aria-pressed="false">Adults</button><button type="button" data-k="who" aria-pressed="false">All ages</button></div></div>
+          <div class="step" role="group" aria-label="Where should I reply?" hidden><h3 tabindex="-1">Where should I reply?</h3>
+            <p class="recap" id="recap"></p>
+            <div class="fields">
+              <div class="f"><label for="f-name">Your name</label><input id="f-name" name="name" autocomplete="name" maxlength="120" required aria-describedby="e-name"><span class="err" id="e-name" aria-live="polite"></span></div>
+              <div class="f"><label for="f-email">Email</label><input id="f-email" name="email" type="email" inputmode="email" autocomplete="email" maxlength="160" required aria-describedby="e-email"><span class="err" id="e-email" aria-live="polite"></span></div>
+              <div class="f"><label for="f-group">Church or camp</label><input id="f-group" name="group" autocomplete="organization" maxlength="160" required aria-describedby="e-group"><span class="err" id="e-group" aria-live="polite"></span></div>
+              <div class="f"><label for="f-note">Date, city or anything else (optional)</label><textarea id="f-note" name="note" rows="1" maxlength="3000"></textarea></div>
+            </div>
+            <div class="hp" aria-hidden="true"><label for="f-site">Leave this empty</label><input id="f-site" name="website" tabindex="-1" autocomplete="off"></div>
+            <div class="send"><button class="btn ink" type="submit">Send invitation</button><p class="status" id="askStatus" role="status"></p></div>
+          </div>
+        </div>
+        <button type="button" class="back" id="askBack" hidden>Back</button>
       </form>
       <div class="sent" id="sent" tabindex="-1" hidden><span class="dawn" aria-hidden="true"><i></i></span><p class="big"></p><p class="ask"></p></div>
       <p class="addr"><a href="mailto:charliep@collegeave.church">charliep@collegeave.church</a></p>
@@ -385,20 +403,35 @@ for(const box of $$('.clip'))box.querySelector('button').addEventListener('click
    While it is empty, the form opens the visitor's own email with their answers filled in. */
 {
   const FORM_URL='',TO='charliep@collegeave.church';
-  const form=$('#ask'),btn=form.querySelector('button'),status=$('#askStatus'),sent=$('#sent'),note=$('#f-note'),born=Date.now();
+  const form=$('#ask'),btn=form.querySelector('[type=submit]'),status=$('#askStatus'),sent=$('#sent'),note=$('#f-note'),born=Date.now();
   const fit=()=>{note.style.height='auto';note.style.height=note.scrollHeight+2+'px'};note.addEventListener('input',fit);
   const need={name:'Please add your name.',email:'Please add an email I can reply to.',group:'Please add your church or camp.'};
   const mark=(el,msg)=>{const e=$('#e-'+el.name);if(!e)return;e.textContent=msg;msg?el.setAttribute('aria-invalid','true'):el.removeAttribute('aria-invalid')};
   const test=el=>{const v=el.value.trim();if(el.required&&!v)return need[el.name];if(el.name==='email'&&!/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(v))return 'That email looks incomplete.';return ''};
   const fields=[...form.querySelectorAll('.f input,.f textarea')];
   for(const el of fields)el.addEventListener('input',()=>{if(el.getAttribute('aria-invalid'))mark(el,test(el))});
-  const letter=v=>'mailto:'+TO+'?subject='+encodeURIComponent('Speaking invitation from '+v.group)+'&body='+encodeURIComponent(['Name: '+v.name,'Email: '+v.email,'Church or camp: '+v.group,'City: '+v.place,'Date: '+v.date,'Who will be there: '+v.who,'',v.note].join('\n'));
+  /* one question at a time: a tap answers it and brings in the next */
+  const steps=[...form.querySelectorAll('.step')],bars=[...form.querySelectorAll('.bar i')],stage=form.querySelector('.stage-q'),back=$('#askBack'),picks={};
+  const still=matchMedia('(prefers-reduced-motion:reduce)');let at=0,busy=false;
+  const paint=()=>{bars.forEach((b,i)=>b.classList.toggle('on',i<=at));$('#askCount').textContent='Question '+(at+1)+' of '+steps.length;back.hidden=!at;
+    $('#recap').textContent=[picks.kind,picks.date,picks.who].filter(Boolean).map((t,i)=>i?t[0].toLowerCase()+t.slice(1):t).join(', ')+'.'};
+  const go=async(to,wait)=>{
+    if(busy||!steps[to])return;busy=true;const dir=to>at?1:-1,old=steps[at],next=steps[to],move=!still.matches&&old.animate;
+    if(wait)await new Promise(y=>setTimeout(y,wait));
+    if(move)await old.animate([{opacity:1,translate:'0'},{opacity:0,translate:-48*dir+'px'}],{duration:190,easing:'ease-in'}).finished;
+    const h=stage.offsetHeight;old.hidden=true;next.hidden=false;at=to;paint();
+    if(move){stage.animate([{height:h+'px'},{height:stage.offsetHeight+'px'}],{duration:420,easing:'cubic-bezier(.2,.7,.2,1)'});next.animate([{opacity:0,translate:48*dir+'px'},{opacity:1,translate:'0'}],{duration:420,easing:'cubic-bezier(.2,.7,.2,1)'})}
+    next.querySelector('h3').focus({preventScroll:true});busy=false};
+  form.addEventListener('click',e=>{const b=e.target.closest('.tiles button');if(!b||busy)return;
+    for(const o of b.parentNode.children)o.setAttribute('aria-pressed',o===b);picks[b.dataset.k]=b.textContent;go(at+1,still.matches?0:220)});
+  back.addEventListener('click',()=>go(at-1));paint();
+  const letter=v=>'mailto:'+TO+'?subject='+encodeURIComponent('Speaking invitation from '+v.group)+'&body='+encodeURIComponent(['Name: '+v.name,'Email: '+v.email,'Church or camp: '+v.group,'Planning: '+v.kind,'When: '+v.date,'Who will be there: '+v.who,'',v.note].join('\n'));
   const thanks=v=>{form.hidden=true;sent.hidden=false;sent.querySelector('.big').textContent='Thank you, '+v.name.split(/\s+/)[0]+'.';sent.querySelector('.ask').textContent='Your invitation is in my inbox. My reply will come to '+v.email+'.';sent.focus({preventScroll:true})};
   form.addEventListener('submit',async e=>{
     e.preventDefault();let bad=null;
     for(const el of fields){const m=test(el);mark(el,m);if(m&&!bad)bad=el}
     if(bad){bad.focus();return}
-    const v=Object.fromEntries([...new FormData(form)].map(([a,b])=>[a,String(b).trim()]));
+    const v={...picks,...Object.fromEntries([...new FormData(form)].map(([a,b])=>[a,String(b).trim()]))};
     if(!FORM_URL){status.textContent='Opening your email with these details filled in.';location.href=letter(v);return}
     btn.disabled=true;btn.textContent='Sending';status.textContent='';
     try{
