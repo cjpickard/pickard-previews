@@ -13,7 +13,7 @@
 <meta property="og:image" content="https://cjpickard.github.io/pickard-previews/charles-pickard/og.jpg">
 <meta property="og:type" content="website">
 <meta name="twitter:card" content="summary_large_image">
-<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' fill='%230b0a0c'/%3E%3Cpath d='M16 5v22M9 12h14' stroke='%23f0bd5a' stroke-width='3'/%3E%3C/svg%3E">
+<link rel="icon" type="image/png" sizes="32x32" href="icon-32.png"><link rel="icon" type="image/png" sizes="192x192" href="icon-192.png"><link rel="apple-touch-icon" href="icon-180.png">
 <link rel="preconnect" href="https://api.fontshare.com"><link rel="preconnect" href="https://cdn.fontshare.com" crossorigin>
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://api.fontshare.com/v2/css?f[]=switzer@400,500,600,700&display=swap" rel="stylesheet">
@@ -36,7 +36,7 @@
   --night:#0b0a0c; --night-2:#17151a; --bone:#f4f1ec; --bone-2:rgb(244 241 236 / .74); --night-rule:rgb(244 241 236 / .2);
   --sun:#f0bd5a; --sun-2:#f7cf7d; --sun-ink:#1c1408;
   --day:#eef2f4; --ink:#10161c; --ink-2:#3b4650; --day-rule:rgb(16 22 28 / .22);
-  --sky:#779bb3; --sky-rule:rgb(16 22 28 / .55);
+  --sky:#779bb3; --sky-2:#94adb9; --sky-rule:rgb(16 22 28 / .55);
   --glass-night:rgb(11 10 12 / .58); --glass-day:rgb(238 242 244 / .8);
   --display:"Switzer",system-ui,-apple-system,"Segoe UI",sans-serif;
   --serif:"Crimson Pro",Georgia,"Times New Roman",serif;
@@ -169,16 +169,16 @@ section[id]{scroll-margin-top:0} #watch{scroll-margin-top:calc(-22svh - 70px)}
 .why .p2{grid-column:10/13;grid-row:2;align-self:end;margin-top:48px}
 
 /* 5. invite: the section is the sky of his own photo */
-.invite{position:relative;isolation:isolate;display:flex;flex-direction:column;min-height:98vw;background:linear-gradient(var(--day),var(--sky) 20vw);color:var(--ink);padding-top:clamp(110px,13vw,230px)}
-.invite .land{position:absolute;inset:auto 0 0;z-index:-1;height:min(100%,98vw)}
-.invite .land img{width:100%;height:100%;object-fit:cover;object-position:50% 0;-webkit-mask:linear-gradient(transparent,#000 22vw);mask:linear-gradient(transparent,#000 22vw)}
+.invite{position:relative;isolation:isolate;display:flex;flex-direction:column;min-height:62vw;background:linear-gradient(var(--day),var(--sky-2) 14vw);color:var(--ink);padding-top:clamp(72px,8.4vw,150px)}
+.invite .land{position:absolute;inset:auto 0 0;z-index:-1;height:62vw;overflow:hidden;-webkit-mask:linear-gradient(transparent,#000 14vw);mask:linear-gradient(transparent,#000 14vw)}
+.invite .land img{position:absolute;left:0;top:-30vw;width:100%;height:auto;max-width:none}
 .invite .g{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));column-gap:clamp(20px,2.4vw,36px)}
 .invite h2{grid-column:1/7;font-size:clamp(3rem,1.4rem + 6.4vw,7rem);letter-spacing:-.045em;line-height:.94}
 .invite .how{grid-column:7/13;padding-top:.6em}
 .invite .ask{font-family:var(--serif);font-size:clamp(1.375rem,1.15rem + .7vw,1.75rem);line-height:1.36;max-width:22em;font-weight:500}
 .invite .how .btn{margin-top:26px} .invite .addr{margin-top:14px;font-weight:500;font-size:1.0625rem} .invite .addr a{display:inline-flex;min-height:44px;align-items:center}
-footer{margin-top:auto;padding-block:22px;display:flex;align-items:center;gap:8px 28px;flex-wrap:wrap;color:var(--bone);background:linear-gradient(transparent,rgb(11 10 12 / .74))}
-footer p{margin-right:auto;font-weight:600;letter-spacing:-.02em;font-size:1.125rem} footer a{min-height:44px;display:inline-flex;align-items:center;font-weight:500}
+footer{margin-top:auto;padding-block:clamp(56px,7vw,110px) clamp(20px,2vw,32px);display:flex;align-items:flex-end;gap:4px clamp(24px,2.6vw,44px);flex-wrap:wrap;color:var(--bone);background:linear-gradient(transparent,rgb(11 10 12 / .5) 55%,rgb(11 10 12 / .82))}
+footer p{margin-right:auto;font-weight:700;letter-spacing:-.04em;line-height:1;font-size:clamp(2.25rem,1.3rem + 2.6vw,4rem)} footer a{min-height:44px;display:inline-flex;align-items:flex-end;font-weight:700;letter-spacing:-.02em;line-height:1.15;font-size:clamp(1.25rem,1.05rem + .7vw,1.75rem)}
 
 /* reveal */
 .rise .st{opacity:0;translate:0 22px;transition:opacity .8s var(--ease),translate 1s var(--ease);transition-delay:calc(var(--i,0) * 90ms)}
@@ -201,7 +201,8 @@ html.prerise .st{opacity:0}
   .pinned .road{bottom:calc(var(--bot) + 84px)} .road .way{height:40px} .road .lit svg{height:40px} .road li{font-size:.875rem;padding-right:12px}
   .why .tx{grid-column:1/-1;grid-row:auto} .why .p1{grid-column:1/12;grid-row:auto;margin:40px 0 0 calc(-1 * var(--edge))} .why .p1 img{border-radius:0 4px 4px 0} .why .p2{grid-column:7/13;grid-row:auto;margin-top:-8vw;position:relative}
   .invite h2,.invite .how{grid-column:1/-1} .invite .how{margin-top:20px} .invite .btn{width:100%}
-  .invite{background:linear-gradient(var(--day),var(--sky) 62vw);padding-top:88px} .invite .land{height:136vw} .invite .g{padding-bottom:104vw} footer{padding-bottom:calc(var(--bot) + 84px)}
+  .invite{min-height:0;background:linear-gradient(var(--day),var(--sky) 50vw,var(--sky-2) 82%);padding-top:72px} .invite .land{height:92vw} .invite .land img{top:-40vw} .invite .g{padding-bottom:34vw}
+  footer p{width:100%} footer{margin-top:0;padding-bottom:calc(var(--bot) + 84px)}
   .dock{position:fixed;z-index:40;left:12px;right:12px;bottom:var(--bot);display:grid;grid-template-columns:1fr 1fr 1.15fr;align-items:center;padding:6px;border-radius:8px;background:rgb(11 10 12 / .7);-webkit-backdrop-filter:blur(18px) saturate(140%);backdrop-filter:blur(18px) saturate(140%);translate:0 var(--dock-y,0px);transition:opacity .3s,translate .45s var(--ease),visibility 0s}
   .dock a{min-height:48px;display:grid;place-items:center;font-size:.9375rem;font-weight:500;text-decoration:none;border-radius:4px} .dock a[aria-current=true]{box-shadow:inset 0 -2px 0 var(--sun)} .dock a.f{background:var(--sun);color:var(--sun-ink);font-weight:600;box-shadow:none}
   .dock.away{opacity:0;visibility:hidden;translate:0 calc(100% + 24px)}
@@ -247,8 +248,10 @@ html.prerise .st{opacity:0}
     <h3 class="st">Full sermons on YouTube</h3>
     <ul>
       <li class="st" style="--i:1"><a href="https://www.youtube.com/watch?v=uOs-AJoDtbo" target="_blank" rel="noopener"><span class="t">How do I respond to the truth?</span><span class="p">3 John</span><span class="d">41 min</span></a></li>
-      <li class="st" style="--i:2"><a href="https://www.youtube.com/watch?v=JmKFGTx1GNQ" target="_blank" rel="noopener"><span class="t">Comparison: what am I?</span><span class="p">The Pharisee and the tax collector</span><span class="d">30 min</span></a></li>
-      <li class="st" style="--i:3"><a href="https://www.youtube.com/watch?v=GWwE8_P_q14" target="_blank" rel="noopener"><span class="t">Spiritual thirst</span><span class="p">Psalm 42</span><span class="d">15 min</span></a></li>
+      <li class="st" style="--i:2"><a href="https://www.youtube.com/watch?v=o2mEI0mUv_Y" target="_blank" rel="noopener"><span class="t">The claims of Jesus</span><span class="p">Crazy or true</span><span class="d">28 min</span></a></li>
+      <li class="st" style="--i:3"><a href="https://www.youtube.com/watch?v=VijpxPzIYgc" target="_blank" rel="noopener"><span class="t">Is Jesus worth obeying?</span><span class="p">The rich young ruler</span><span class="d">23 min</span></a></li>
+      <li class="st" style="--i:4"><a href="https://www.youtube.com/watch?v=GWwE8_P_q14" target="_blank" rel="noopener"><span class="t">Spiritual thirst</span><span class="p">Psalm 42</span><span class="d">15 min</span></a></li>
+      <li class="st" style="--i:5"><a href="https://www.youtube.com/watch?v=JmKFGTx1GNQ" target="_blank" rel="noopener"><span class="t">Comparison: what am I?</span><span class="p">The Pharisee and the tax collector</span><span class="d">30 min</span></a></li>
     </ul>
   </div>
 </section>
