@@ -311,7 +311,6 @@ html.prerise .st{opacity:0}
         <div class="stage-q">
           <div class="step" data-step="kind" data-label="Planning" role="group" aria-label="What are you planning?"><h3 tabindex="-1">What are you planning?</h3><div class="tiles"><button type="button" data-path="camp" aria-pressed="false">Camp or retreat</button><button type="button" data-path="service" aria-pressed="false">Church service</button><button type="button" data-path="night" aria-pressed="false">Youth or young adult night</button><button type="button" data-path="other" aria-pressed="false">Something else</button></div></div>
           <div class="step" data-step="camp-who" data-label="Who" role="group" aria-label="Who is the camp for?" hidden><h3 tabindex="-1">Who is the camp for?</h3><div class="tiles"><button type="button" aria-pressed="false">Middle school</button><button type="button" aria-pressed="false">High school</button><button type="button" aria-pressed="false">Young adults</button><button type="button" aria-pressed="false">All ages</button></div></div>
-          <div class="step" data-step="camp-talks" data-label="Sessions" role="group" aria-label="How many sessions?" hidden><h3 tabindex="-1">How many sessions?</h3><div class="tiles"><button type="button" aria-pressed="false">One</button><button type="button" aria-pressed="false">Two to four</button><button type="button" aria-pressed="false">Five or more</button><button type="button" aria-pressed="false">Not sure yet</button></div></div>
           <div class="step" data-step="service" data-label="Preaching" role="group" aria-label="What should be preached?" hidden><h3 tabindex="-1">What should be preached?</h3><div class="tiles three"><button type="button" aria-pressed="false">A passage we choose</button><button type="button" aria-pressed="false">A series we’re in</button><button type="button" aria-pressed="false">You choose the passage</button></div></div>
           <div class="step" data-step="night-who" data-label="Who" role="group" aria-label="Who is the night for?" hidden><h3 tabindex="-1">Who is the night for?</h3><div class="tiles three"><button type="button" aria-pressed="false">Middle school</button><button type="button" aria-pressed="false">High school</button><button type="button" aria-pressed="false">Young adults</button></div></div>
           <div class="step" data-step="other" data-label="About it" role="group" aria-label="Tell me about it" hidden><h3 tabindex="-1">Tell me about it</h3>
@@ -413,7 +412,7 @@ for(const box of $$('.clip'))box.querySelector('button').addEventListener('click
    Each first choice has its own path: PATHS lists the questions it asks, by their data-step. */
 {
   const FORM_URL='',TO='charliep@collegeave.church';
-  const PATHS={camp:['kind','camp-who','camp-talks','reply'],service:['kind','service','reply'],night:['kind','night-who','reply'],other:['kind','other','reply']};
+  const PATHS={camp:['kind','camp-who','reply'],service:['kind','service','reply'],night:['kind','night-who','reply'],other:['kind','other','reply']};
   const GROUP={camp:'Church or camp',service:'Church',night:'Church or ministry',other:'Church or group'};
   const form=$('#ask'),btn=form.querySelector('[type=submit]'),status=$('#askStatus'),sent=$('#sent'),stage=form.querySelector('.stage-q'),back=$('#askBack'),prog=$('#askProg'),about=$('#f-about');
   const still=matchMedia('(prefers-reduced-motion:reduce)'),stepOf=id=>form.querySelector('[data-step="'+id+'"]'),picks={};
@@ -432,7 +431,7 @@ for(const box of $$('.clip'))box.querySelector('button').addEventListener('click
     void prog.offsetWidth;[...prog.children].forEach((b,i)=>b.classList.toggle('on',i<=at));
     $('#askCount').textContent='Question '+(at+1)+(at?' of '+n:'');back.hidden=!at;
     $('#groupLabel').textContent=GROUP[kind]||'Church or camp';$('#noteRow').hidden=$('#recap').hidden=kind==='other';
-    $('#recap').textContent=[picks.kind,...answers().map(([l,t])=>(l==='Sessions'?t+(t==='One'?' session':t==='Not sure yet'?' how many sessions':' sessions'):t)).map(t=>t[0].toLowerCase()+t.slice(1))].join(', ')+'.'};
+    $('#recap').textContent=[picks.kind,...answers().map(a=>a[1]).map(t=>t[0].toLowerCase()+t.slice(1))].join(', ')+'.'};
   /* keep the top of the new step in view, below the header */
   const see=el=>{const y=el.getBoundingClientRect().top;if(y<66||y>innerHeight*.6)scrollBy(0,y-96)};
   const go=async(to,wait)=>{
