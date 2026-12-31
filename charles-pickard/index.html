@@ -439,7 +439,7 @@ for(const box of $$('.clip'))box.querySelector('button').addEventListener('click
     if(wait)await new Promise(y=>setTimeout(y,wait));
     if(move)await old.animate([{opacity:1,translate:'0'},{opacity:0,translate:-48*dir+'px'}],{duration:190,easing:'ease-in'}).finished;
     const h=stage.offsetHeight;old.hidden=true;next.hidden=false;at=to;paint();
-    if(move){stage.animate([{height:h+'px'},{height:stage.offsetHeight+'px'}],{duration:420,easing:'cubic-bezier(.2,.7,.2,1)'});next.animate([{opacity:0,translate:48*dir+'px'},{opacity:1,translate:'0'}],{duration:420,easing:'cubic-bezier(.2,.7,.2,1)'})}
+    if(move){if(h>stage.offsetHeight)stage.animate([{height:h+'px'},{height:stage.offsetHeight+'px'}],{duration:420,easing:'cubic-bezier(.2,.7,.2,1)'});next.animate([{opacity:0,translate:48*dir+'px'},{opacity:1,translate:'0'}],{duration:420,easing:'cubic-bezier(.2,.7,.2,1)'})}
     next.querySelector('h3').focus({preventScroll:true});busy=false};
   form.addEventListener('click',e=>{const b=e.target.closest('.tiles button');if(!b||busy)return;
     for(const o of b.parentNode.children)o.setAttribute('aria-pressed',o===b);
