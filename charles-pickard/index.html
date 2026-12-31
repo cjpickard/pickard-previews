@@ -176,7 +176,7 @@ section[id]{scroll-margin-top:0} #watch{scroll-margin-top:calc(-22svh - 70px)}
 .invite h2{grid-column:1/7;font-size:clamp(3rem,1.1rem + 5.4vw,6.25rem);letter-spacing:-.045em;line-height:.94}
 .invite .how{grid-column:7/13;padding-top:.6em}
 .invite .ask{font-family:var(--serif);font-size:clamp(1.375rem,1.15rem + .7vw,1.75rem);line-height:1.36;max-width:22em;font-weight:500}
-.bar{display:grid;grid-template-columns:repeat(4,1fr);gap:6px} .bar i{height:5px;border-radius:3px;background:linear-gradient(var(--ink),var(--ink)) 0/0 100% no-repeat rgb(16 22 28/.2);transition:background-size .6s var(--ease)} .bar i.on{background-size:100% 100%}
+.prog{display:grid;grid-template-columns:repeat(4,1fr);gap:6px} .prog i{height:5px;border-radius:3px;background:linear-gradient(var(--ink),var(--ink)) 0/0 100% no-repeat rgb(16 22 28/.2);transition:background-size .6s var(--ease)} .prog i.on{background-size:100% 100%}
 .count{margin:22px 0 4px;font-size:.9375rem;font-weight:500;font-variant-numeric:tabular-nums}
 .step h3{font-size:clamp(1.75rem,1.2rem + 1.6vw,2.625rem);font-weight:600;letter-spacing:-.035em;line-height:1.06;outline:0;text-wrap:balance}
 .tiles{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:24px}
@@ -304,7 +304,7 @@ html.prerise .st{opacity:0}
     <h2 class="st">Let’s open the Bible together</h2>
     <div class="how st" style="--i:1">
       <form class="ask-form" id="ask" novalidate>
-        <div class="bar" aria-hidden="true"><i></i><i></i><i></i><i></i></div>
+        <div class="prog" aria-hidden="true"><i></i><i></i><i></i><i></i></div>
         <p class="count" id="askCount">Question 1 of 4</p>
         <div class="stage-q">
           <div class="step first" role="group" aria-label="What are you planning?"><h3 tabindex="-1">What are you planning?</h3><div class="tiles"><button type="button" data-k="kind" aria-pressed="false">Camp or retreat</button><button type="button" data-k="kind" aria-pressed="false">Church service</button><button type="button" data-k="kind" aria-pressed="false">Youth or college night</button><button type="button" data-k="kind" aria-pressed="false">Something else</button></div></div>
@@ -411,7 +411,7 @@ for(const box of $$('.clip'))box.querySelector('button').addEventListener('click
   const fields=[...form.querySelectorAll('.f input,.f textarea')];
   for(const el of fields)el.addEventListener('input',()=>{if(el.getAttribute('aria-invalid'))mark(el,test(el))});
   /* one question at a time: a tap answers it and brings in the next */
-  const steps=[...form.querySelectorAll('.step')],bars=[...form.querySelectorAll('.bar i')],stage=form.querySelector('.stage-q'),back=$('#askBack'),picks={};
+  const steps=[...form.querySelectorAll('.step')],bars=[...form.querySelectorAll('.prog i')],stage=form.querySelector('.stage-q'),back=$('#askBack'),picks={};
   const still=matchMedia('(prefers-reduced-motion:reduce)');let at=0,busy=false;
   const paint=()=>{bars.forEach((b,i)=>b.classList.toggle('on',i<=at));$('#askCount').textContent='Question '+(at+1)+' of '+steps.length;back.hidden=!at;
     $('#recap').textContent=[picks.kind,picks.date,picks.who].filter(Boolean).map((t,i)=>i?t[0].toLowerCase()+t.slice(1):t).join(', ')+'.'};
