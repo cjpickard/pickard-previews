@@ -395,7 +395,7 @@ for(const box of $$('.clip'))box.querySelector('button').addEventListener('click
   const thanks=v=>{form.hidden=true;sent.hidden=false;sent.querySelector('.big').textContent='Thank you, '+v.name.split(/\s+/)[0]+'.';sent.querySelector('.ask').textContent='Your invitation is in my inbox. My reply will come to '+v.email+'.';sent.focus({preventScroll:true})};
   form.addEventListener('submit',async e=>{
     e.preventDefault();let bad=null;
-    for(const el of fields){const m=test2(el);if(m&&!bad)bad=el}
+    for(const el of fields){const m=test(el);mark(el,m);if(m&&!bad)bad=el}
     if(bad){bad.focus();return}
     const v=Object.fromEntries([...new FormData(form)].map(([a,b])=>[a,String(b).trim()]));
     if(!FORM_URL){status.textContent='Opening your email with these details filled in.';location.href=letter(v);return}
@@ -409,7 +409,6 @@ for(const box of $$('.clip'))box.querySelector('button').addEventListener('click
     }
     btn.disabled=false;btn.textContent='Send invitation';
   });
-  function test2(el){const m=test(el);mark(el,m);return m}
 }
 
 /* silent reel: plays while it is on screen, and stays paused once paused */

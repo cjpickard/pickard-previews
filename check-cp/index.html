@@ -1,0 +1,425 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Charles Pickard | Speaker for camps and churches</title>
+<meta name="description" content="Charles Pickard is a pastoral resident at College Ave Church in San Diego. Watch a sermon, or send an invitation for your church or camp.">
+<!-- PREVIEW ONLY: remove noindex and the banner when the site goes live. -->
+<meta name="robots" content="noindex">
+<meta name="theme-color" content="#0b0a0c">
+<meta property="og:title" content="Charles Pickard">
+<meta property="og:description" content="From the frat house to the pulpit. Watch a sermon, or send an invitation for your church or camp.">
+<meta property="og:image" content="https://cjpickard.github.io/pickard-previews/charles-pickard/og.jpg">
+<meta property="og:type" content="website">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="shortcut icon" type="image/png" href="sunrise-tab-192.png?v=1"><link rel="icon" type="image/png" sizes="32x32" href="sunrise-tab-32.png?v=1"><link rel="icon" type="image/png" sizes="192x192" href="sunrise-tab-192.png?v=1"><link rel="apple-touch-icon" href="sunrise-tab-180.png?v=1">
+<link rel="preconnect" href="https://api.fontshare.com"><link rel="preconnect" href="https://cdn.fontshare.com" crossorigin>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://api.fontshare.com/v2/css?f[]=switzer@400,500,600,700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Crimson+Pro:wght@400;500&display=swap" rel="stylesheet">
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"Person","name":"Charles Pickard","jobTitle":"Pastoral resident","worksFor":{"@type":"Church","name":"College Ave Church","address":{"@type":"PostalAddress","addressLocality":"San Diego","addressRegion":"CA","addressCountry":"US"}},"sameAs":["https://www.instagram.com/charles.j.pickard/","https://www.youtube.com/@charles.pickard"]}
+</script>
+<script>
+(function(){
+  if('scrollRestoration' in history) history.scrollRestoration='manual';
+  if(location.hash) history.replaceState(null,'',location.pathname+location.search);
+  addEventListener('load',function(){scrollTo(0,0)});
+  if('IntersectionObserver' in window && !matchMedia('(prefers-reduced-motion: reduce)').matches) document.documentElement.classList.add('anim','prerise');
+})();
+</script>
+<style>
+/* Charles Pickard. Idea: from the frat house to the pulpit, told as night turning to day. The page opens in a dark room under the cross and ends in full daylight. */
+/* Rules adapted from Hallmark (MIT) and unslop by Damir Sokolovsky (CC BY 4.0). */
+:root{
+  --night:#0b0a0c; --night-2:#17151a; --bone:#f4f1ec; --bone-2:rgb(244 241 236 / .74); --night-rule:rgb(244 241 236 / .2);
+  --sun:#f0bd5a; --sun-2:#f7cf7d; --sun-ink:#1c1408;
+  --day:#eef2f4; --ink:#10161c; --ink-2:#3b4650; --day-rule:rgb(16 22 28 / .22);
+  --sky:#779bb3; --sky-2:#94adb9; --sky-rule:rgb(16 22 28 / .55);
+  --glass-night:rgb(11 10 12 / .58); --glass-day:rgb(238 242 244 / .8);
+  --display:"Switzer",system-ui,-apple-system,"Segoe UI",sans-serif;
+  --serif:"Crimson Pro",Georgia,"Times New Roman",serif;
+  --gutter:clamp(20px,3.4vw,56px); --max:1560px; --edge:max(var(--gutter),calc((100vw - var(--max)) / 2 + var(--gutter)));
+  --banner:29px; --bar:60px; --bot:max(10px,env(safe-area-inset-bottom));
+  --ease:cubic-bezier(.2,.8,.2,1);
+  /* the stage photo: 1 --u is one pixel of the original 4672 x 7008 photo */
+  --u:max(calc(100vw / 3600),calc(100svh / 2250)); --ax:48.4vw; --ay:66.7svh; --name:min(calc(520 * var(--u)),13vw); --base:4300;
+}
+*,*::before,*::after{box-sizing:border-box}
+html{overflow-x:clip;scroll-behavior:smooth;-webkit-text-size-adjust:100%;background:var(--night)}
+body{margin:0;overflow-x:clip;background:var(--night);color:var(--bone);font:400 17px/1.5 var(--display);-webkit-font-smoothing:antialiased;-moz-osx-font-smoothing:grayscale}
+img,video{display:block;max-width:100%}
+h1,h2,h3,p,figure,ul,ol,dl,dd{margin:0;padding:0} ol,ul{list-style:none}
+h1,h2,h3{font-weight:600;letter-spacing:-.032em;line-height:1;text-wrap:balance}
+h2{font-size:clamp(2.25rem,1.2rem + 3.6vw,4.25rem)}
+p{text-wrap:pretty} figcaption{text-wrap:balance}
+a{color:inherit;text-underline-offset:.18em;text-decoration-thickness:from-font}
+button,input,textarea{font:inherit;color:inherit}
+:focus-visible{outline:2px solid currentColor;outline-offset:4px}
+section[id]{scroll-margin-top:0} #watch{scroll-margin-top:calc(-22svh - 70px)}
+.skip{position:fixed;left:12px;top:-60px;z-index:60;background:var(--bone);color:var(--ink);padding:12px 16px}
+.skip:focus{top:12px}
+.banner{height:var(--banner);display:grid;place-items:center;background:var(--night-2);color:var(--bone-2);font-size:.8125rem;position:relative;z-index:5}
+
+.btn{display:inline-flex;align-items:center;justify-content:center;min-height:54px;padding:0 26px;border:0;border-radius:4px;background:var(--sun);color:var(--sun-ink);font-weight:600;letter-spacing:-.01em;text-decoration:none;white-space:nowrap;cursor:pointer;transition:background-color .25s var(--ease),scale .15s var(--ease)}
+.btn:hover{background:var(--sun-2)} .btn:active{scale:.98}
+.btn.ink{background:var(--ink);color:var(--day)} .btn.ink:hover{background:#26323d}
+.quiet{display:inline-flex;align-items:center;min-height:44px;font-weight:500;text-decoration:underline;text-decoration-color:rgb(244 241 236 / .45);transition:text-decoration-color .25s}
+.quiet:hover{text-decoration-color:currentColor}
+
+/* bar: absent on the first screen, arrives once it is needed */
+.bar{position:fixed;z-index:40;inset:0 0 auto;height:var(--bar);padding-inline:var(--edge);display:flex;align-items:center;gap:clamp(16px,2.4vw,36px);background:var(--glass-night);-webkit-backdrop-filter:blur(18px) saturate(140%);backdrop-filter:blur(18px) saturate(140%);translate:0 -102%;visibility:hidden;transition:translate .5s var(--ease),visibility 0s .5s,background-color .4s,color .4s}
+.bar.on{translate:0;visibility:visible;transition:translate .5s var(--ease),visibility 0s,background-color .4s,color .4s}
+.bar.day{background:var(--glass-day);color:var(--ink)}
+.bar .who{font-weight:600;letter-spacing:-.02em;font-size:1.125rem;text-decoration:none;margin-right:auto;min-height:44px;display:flex;align-items:center}
+.bar a.l{font-size:.9375rem;font-weight:500;text-decoration:none;min-height:44px;display:flex;align-items:center;border-block:2px solid transparent}
+.bar a.l:hover,.bar a.l[aria-current=true]{border-bottom-color:currentColor}
+.bar .btn{min-height:44px;padding:0 18px;font-size:.9375rem} .bar.day .btn{background:var(--ink);color:var(--day)}
+.dock{display:none}
+
+/* 1. the room */
+.hero{position:relative;height:calc(100svh - var(--banner));isolation:isolate}
+.room{position:absolute;inset:0 0 -22svh;overflow:clip;-webkit-mask:linear-gradient(#000 78%,transparent);mask:linear-gradient(#000 78%,transparent)}
+.pan{position:absolute;inset:0;will-change:transform}
+.pan img{position:absolute;max-width:none}
+.pan .photo{left:calc(var(--ax) - 2519 * var(--u));top:calc(var(--ay) - 4400 * var(--u));width:calc(4672 * var(--u));height:calc(6608 * var(--u))}
+.pan .cut{left:calc(var(--ax) - 919 * var(--u));top:calc(var(--ay) - 850 * var(--u));width:calc(2300 * var(--u));height:calc(750 * var(--u))}
+.shade{position:absolute;inset:0;background:linear-gradient(180deg,rgb(11 10 12 / .62) 0,rgb(11 10 12 / .5) 34%,transparent 52%)}
+.shade.low{background:linear-gradient(180deg,transparent 50%,rgb(11 10 12 / .8) 74%,rgb(11 10 12 / .86))}
+.name{position:absolute;inset:0;font-weight:700;font-size:var(--name);letter-spacing:-.045em;line-height:1;white-space:nowrap;color:var(--bone)}
+.name span{position:absolute;top:calc(var(--ay) - (4800 - var(--base)) * var(--u) - .86em)}
+.name .a{right:calc(100% - var(--ax) + .13em)} .name .b{left:calc(var(--ax) + .31em)}
+.hero .copy{position:absolute;z-index:3;inset:auto var(--edge) clamp(24px,4.4svh,48px);display:flex;align-items:flex-end;justify-content:space-between;gap:32px}
+.hero .line{font-size:clamp(1.75rem,1rem + 2vw,2.875rem);font-weight:600;line-height:1.04;letter-spacing:-.035em;text-wrap:balance}
+.hero .lead{margin-top:10px;font-size:clamp(1.0625rem,.95rem + .35vw,1.25rem);color:var(--bone-2);line-height:1.4;max-width:none}
+.hero .acts{display:flex;align-items:center;gap:26px;flex:none}
+.anim .pan{transform:translateY(calc(2700 * var(--u)))}
+.anim .dark{opacity:.72}
+.dark{position:absolute;inset:0;background:var(--night);opacity:0}
+.anim .name{opacity:0}
+.anim.go .pan{animation:tilt 2.7s cubic-bezier(.62,.02,.12,1) both}
+.anim.go .dark{animation:lights 2.7s ease-out both}
+.anim.go .name{animation:arrive 1.1s 1.55s ease-out both}
+.anim .hero .copy>*{animation:lift .9s var(--ease) .1s both}
+@keyframes tilt{to{transform:none}} @keyframes lights{to{opacity:0}} @keyframes arrive{to{opacity:1}} @keyframes lift{from{opacity:0;translate:0 14px}}
+
+.wrap{padding-inline:var(--edge)}
+.cap{font-size:.9375rem;color:var(--bone-2);line-height:1.45}
+
+/* 2. watch */
+.watch{padding-block:calc(22svh + 18px) clamp(80px,11vw,168px);position:relative}
+.watch>.cap{max-width:40ch}
+.watch .g{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));column-gap:clamp(20px,2.4vw,36px);margin-top:clamp(56px,6.4vw,100px)}
+.watch .reel{grid-column:1/7;grid-row:1/3;position:relative} .reel video{width:100%;height:auto;aspect-ratio:4/5;object-fit:cover;border-radius:4px;background:var(--night-2)}
+.watch h2{grid-column:7/13;font-size:clamp(3rem,1.4rem + 6.4vw,7rem);letter-spacing:-.045em;line-height:.92;margin-top:-.08em}
+.watch .talk{grid-column:7/13;align-self:end}
+.clip{position:relative;aspect-ratio:16/9;background:var(--night-2);overflow:hidden;border-radius:4px}
+.clip video,.clip button img{width:100%;height:100%;object-fit:cover}
+.clip button{position:absolute;inset:0;width:100%;padding:0;border:0;background:none;cursor:pointer}
+.clip button img{transition:scale 1.2s var(--ease)} .clip button:hover img{scale:1.025}
+.clip .go,.reel button{position:absolute;left:clamp(12px,1.4vw,20px);bottom:clamp(12px,1.4vw,20px);height:46px;padding:0 18px 0 15px;display:flex;align-items:center;gap:10px;border-radius:4px;background:rgb(11 10 12 / .56);-webkit-backdrop-filter:blur(14px);backdrop-filter:blur(14px);font-weight:600;font-size:.9375rem;border:0;color:var(--bone);cursor:pointer}
+.clip .go svg{width:12px;height:14px;fill:var(--sun)}
+.clip button:focus-visible{outline-offset:-6px;outline-width:3px}
+.talk figcaption{margin-top:14px;color:var(--bone-2);line-height:1.4} .talk figcaption b{display:block;color:var(--bone);font-weight:600}
+.full{margin-top:clamp(64px,8vw,120px)}
+.full h3{font-size:clamp(1.375rem,1.1rem + .9vw,1.875rem);margin-bottom:20px}
+.full a{display:grid;grid-template-columns:minmax(0,1.86fr) minmax(0,1fr) auto;gap:4px clamp(20px,2.4vw,36px);align-items:baseline;padding-block:22px;border-top:1px solid var(--night-rule);text-decoration:none;transition:border-color .3s}
+.full li:last-child a{border-bottom:1px solid var(--night-rule)}
+.full .t{font-size:clamp(1.375rem,1rem + 1.7vw,2.5rem);font-weight:600;letter-spacing:-.03em;line-height:1.08;transition:translate .5s var(--ease),color .3s}
+.full .p{color:var(--bone-2);white-space:nowrap;font-variant-numeric:tabular-nums lining-nums} .full .d{color:var(--bone-2);font-variant-numeric:tabular-nums;text-align:right}
+.full a:hover .t,.full a:focus-visible .t{translate:12px 0;color:var(--sun)}
+
+/* 3. story: three film photos, the light coming up, and the road he drew through it. Stacked by default, pinned when scripts and motion allow. */
+.story{position:relative}
+.stage{position:relative}
+.ch{position:relative;min-height:100svh;display:flex;align-items:flex-start;padding:calc(var(--bar) + 8svh) var(--edge) 48px;overflow:hidden;isolation:isolate}
+.ch picture{position:absolute;inset:0;z-index:-2} .ch picture img{width:100%;height:100%;object-fit:cover;object-position:var(--pos,50% 50%)}
+.ch::before{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(180deg,rgb(11 10 12 / var(--s,.5)) 0,rgb(11 10 12 / calc(var(--s,.5) * .72)) 42%,transparent 74%)}
+.ch.first::after{content:"";position:absolute;inset:0 0 auto;height:44svh;z-index:-1;background:linear-gradient(var(--night),transparent)}
+.ch.last::after{content:"";position:absolute;inset:auto 0 0;height:30svh;z-index:-1;background:linear-gradient(transparent,var(--day))}
+.ch .say{font-size:clamp(2.375rem,1.1rem + 5vw,6rem);font-weight:600;letter-spacing:-.04em;line-height:.99;max-width:var(--w,14ch);text-wrap:balance;color:var(--bone)}
+.ch h3{font-size:1.125rem;letter-spacing:-.01em;margin-bottom:18px} .ch .ref{margin-top:clamp(18px,2vw,28px);font-size:clamp(1.0625rem,.95rem + .35vw,1.25rem);font-weight:500;max-width:30ch;line-height:1.35}
+.road{display:none}
+.story>h2{padding:0 var(--edge) 48px}
+.pinned .story{height:390svh}
+.pinned .story>h2{position:absolute;width:1px;height:1px;padding:0;overflow:hidden;clip-path:inset(50%)}
+.pinned .ch h3{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+.pinned .stage{position:sticky;top:0;height:100svh;overflow:clip}
+.pinned .ch{position:absolute;inset:0;min-height:0;opacity:var(--o,0);visibility:var(--v,hidden)}
+.pinned .ch picture img{scale:calc(1.08 - .08 * var(--k,0))}
+.pinned .ch .words{opacity:var(--t,0);translate:0 calc((1 - var(--t,0)) * var(--dir,1) * 26px)}
+.pinned .road{display:block;position:absolute;z-index:4;left:var(--edge);right:0;bottom:clamp(26px,5svh,52px);color:var(--bone);transition:color .5s}
+.road.day{color:var(--ink)}
+.road strong{display:block;font-size:clamp(1.375rem,1.1rem + .9vw,1.875rem);font-weight:600;letter-spacing:-.03em;margin-bottom:6px}
+.road .way{position:relative;height:56px}
+.road svg{position:absolute;inset:0;width:100%;height:100%;fill:none;stroke:currentColor;stroke-width:2;opacity:.42;overflow:visible} .road path{vector-effect:non-scaling-stroke}
+.road .lit svg{stroke:var(--sun);stroke-width:4;opacity:1;stroke-linecap:round} .road.day .lit svg{stroke:var(--ink)}
+.road .lit{position:absolute;inset:-8px 0;padding-block:8px;clip-path:inset(0 calc(100% - var(--go,0) * 1%) 0 0)} .road .lit svg{inset:8px 0;height:56px}
+.road ol{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));margin-top:8px} .road li{font-size:1rem;font-weight:500;padding-right:16px;line-height:1.3;opacity:.86;transition:opacity .4s} .road li.on{opacity:1;font-weight:600}
+.road i{position:absolute;width:13px;height:13px;margin:-6.5px 0 0 -1px;border-radius:50%;background:currentColor;opacity:.6;transition:background-color .4s,opacity .4s,scale .5s var(--ease)} .road i.on{background:var(--sun);opacity:1;scale:1.35} .road.day i.on{background:var(--ink)}
+
+/* 4. why */
+.why{background:var(--day);color:var(--ink);padding-block:clamp(56px,7vw,110px) clamp(72px,9vw,140px)}
+.why .g{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));column-gap:clamp(20px,2.4vw,36px)}
+.why img{width:100%;height:auto;border-radius:4px}
+.why .p1{grid-column:1/7;grid-row:1/3}
+.why .tx{grid-column:7/13;grid-row:1} .why h2{font-size:clamp(2.75rem,1.4rem + 5vw,5.75rem);letter-spacing:-.045em;line-height:.95}
+.why .tx p{font-family:var(--serif);font-size:clamp(1.375rem,1.15rem + .7vw,1.75rem);line-height:1.36;margin-top:clamp(20px,2.2vw,32px);max-width:24em}
+.why .p2{grid-column:10/13;grid-row:2;align-self:end;margin-top:48px}
+
+/* 5. invite: the section is the sky of his own photo */
+.invite{position:relative;isolation:isolate;display:flex;flex-direction:column;min-height:62vw;background:linear-gradient(var(--day),var(--sky-2) 14vw);color:var(--ink);padding-top:clamp(72px,8.4vw,150px)}
+.invite .land{position:absolute;inset:auto 0 0;z-index:-1;height:62vw;overflow:hidden;-webkit-mask:linear-gradient(transparent,#000 14vw);mask:linear-gradient(transparent,#000 14vw)}
+.invite .land img{position:absolute;left:0;top:-30vw;width:100%;height:auto;max-width:none}
+.invite .g{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));column-gap:clamp(20px,2.4vw,36px)}
+.invite h2{grid-column:1/7;font-size:clamp(3rem,1.1rem + 5.4vw,6.25rem);letter-spacing:-.045em;line-height:.94}
+.invite .how{grid-column:7/13;padding-top:.6em}
+.invite .ask{font-family:var(--serif);font-size:clamp(1.375rem,1.15rem + .7vw,1.75rem);line-height:1.36;max-width:22em;font-weight:500}
+.ask-form{display:grid;grid-template-columns:1fr 1fr;gap:22px clamp(20px,2.4vw,36px)} .ask-form .ask,.ask-form .wide{grid-column:1/-1} .ask-form .ask{margin-bottom:2px}
+.f{display:flex;flex-direction:column} .f label{font-size:.9375rem;font-weight:500}
+.f input,.f textarea{width:100%;min-height:44px;padding:6px 0 8px;border:0;border-bottom:1.5px solid var(--sky-rule);border-radius:0;background:none;font-size:1.1875rem;font-weight:500;letter-spacing:-.01em;-webkit-appearance:none;appearance:none;resize:none;overflow:hidden;transition:border-color .25s,box-shadow .25s}
+.f input:hover,.f textarea:hover{border-color:var(--ink)}
+.f input:focus,.f textarea:focus{outline:0;border-color:var(--ink);box-shadow:0 1.5px 0 var(--ink)}
+.f input:-webkit-autofill{-webkit-text-fill-color:var(--ink);transition:background-color 99999s}
+.f .err{color:#6f1010;font-size:.9375rem;font-weight:500} .f .err:not(:empty){margin-top:6px} .f [aria-invalid=true]{border-color:#6f1010;box-shadow:0 1.5px 0 #6f1010}
+.hp{position:absolute;left:-9999px;width:1px;height:1px;overflow:hidden}
+.send{display:flex;align-items:center;flex-wrap:wrap;gap:10px 22px;margin-top:6px} .send .btn[disabled]{opacity:.65;cursor:default} .status{font-weight:500;max-width:30em} .status:empty{display:none}
+.sent{outline:0} .sent .big{font-size:clamp(1.75rem,1.2rem + 1.6vw,2.625rem);font-weight:600;letter-spacing:-.035em;line-height:1.06;margin:22px 0 12px;text-wrap:balance}
+.dawn{display:block;height:46px;width:132px;overflow:hidden;border-bottom:1.5px solid var(--ink)} .dawn i{display:block;width:84px;height:84px;margin-inline:auto;border-radius:50%;background:var(--sun)}
+.anim .dawn i{animation:dawn 1.8s var(--ease) .15s both} @keyframes dawn{from{translate:0 50px}}
+.invite .addr{margin-top:14px;font-weight:500;font-size:1.0625rem} .invite .addr a{display:inline-flex;min-height:44px;align-items:center}
+footer{margin-top:auto;padding-block:clamp(56px,7vw,110px) clamp(20px,2vw,32px);display:flex;align-items:flex-end;gap:4px clamp(24px,2.6vw,44px);flex-wrap:wrap;color:var(--bone);background:linear-gradient(transparent,rgb(11 10 12 / .5) 55%,rgb(11 10 12 / .82))}
+footer p{margin-right:auto;font-weight:700;letter-spacing:-.04em;line-height:1;font-size:clamp(2.25rem,1.3rem + 2.6vw,4rem)} footer a{min-height:44px;display:inline-flex;align-items:flex-end;font-weight:700;letter-spacing:-.02em;line-height:1.15;font-size:clamp(1.25rem,1.05rem + .7vw,1.75rem)}
+
+/* reveal */
+.rise .st{opacity:0;translate:0 22px;transition:opacity .8s var(--ease),translate 1s var(--ease);transition-delay:calc(var(--i,0) * 90ms)}
+.rise.shown .st{opacity:1;translate:0}
+html.prerise .st{opacity:0}
+
+@media(max-width:860px){
+  :root{--u:max(calc(100vw / 1340),calc(100svh / 2900));--ax:50vw;--ay:60svh;--name:25.9vw;--base:4130;--bar:0px}
+  html{scroll-padding-top:0}
+  .bar{display:none}
+  .name .a{right:auto;left:calc(var(--gutter) - .05em);margin-top:-.84em} .name .b{left:calc(var(--gutter) - .05em)}
+  .shade{background:linear-gradient(180deg,rgb(11 10 12 / .6) 0,rgb(11 10 12 / .42) 34%,transparent 46%)}
+  .shade.low{background:linear-gradient(180deg,transparent 46%,rgb(11 10 12 / .84) 66%,rgb(11 10 12 / .9))}
+  .hero .copy{display:grid;gap:18px;inset-block-end:18px}
+  .hero .line{font-size:2rem;max-width:12em} .hero .lead{font-size:1.0625rem}
+  .hero .acts{display:grid;gap:4px} .hero .acts .btn{width:100%} .hero .acts .quiet{justify-self:center}
+  .watch .g{row-gap:0} .watch h2{grid-column:1/-1;grid-row:1;margin-bottom:28px} .watch .reel{grid-column:1/-1;grid-row:2;margin-inline:calc(-1 * var(--edge))} .reel video{border-radius:0} .watch .talk{grid-column:1/-1;margin-top:36px}
+  .full a{grid-template-columns:minmax(0,1fr) auto;padding-block:18px} .full .t{grid-column:1/-1}
+  .ch{padding-top:8.5svh} .ch .say{font-size:clamp(2.25rem,11vw,3.4rem)}
+  .pinned .road{bottom:calc(var(--bot) + 84px)} .road .way{height:40px} .road .lit svg{height:40px} .road li{font-size:.875rem;padding-right:12px}
+  .why .tx{grid-column:1/-1;grid-row:auto} .why .p1{grid-column:1/12;grid-row:auto;margin:40px 0 0 calc(-1 * var(--edge))} .why .p1 img{border-radius:0 4px 4px 0} .why .p2{grid-column:7/13;grid-row:auto;margin-top:-8vw;position:relative}
+  .invite h2,.invite .how{grid-column:1/-1} .invite .how{margin-top:20px} .invite .send .btn{width:100%} .ask-form{grid-template-columns:1fr;gap:18px}
+  .invite{min-height:0;background:linear-gradient(var(--day),var(--sky) 50vw,var(--sky-2) 82%);padding-top:72px} .invite .land{height:92vw} .invite .land img{top:-40vw} .invite .g{padding-bottom:34vw}
+  footer p{width:100%} footer{margin-top:0;padding-bottom:calc(var(--bot) + 84px)}
+  .dock{position:fixed;z-index:40;left:12px;right:12px;bottom:var(--bot);display:grid;grid-template-columns:1fr 1fr 1.15fr;align-items:center;padding:6px;border-radius:8px;background:rgb(11 10 12 / .7);-webkit-backdrop-filter:blur(18px) saturate(140%);backdrop-filter:blur(18px) saturate(140%);translate:0 var(--dock-y,0px);transition:opacity .3s,translate .45s var(--ease),visibility 0s}
+  .dock a{min-height:48px;display:grid;place-items:center;font-size:.9375rem;font-weight:500;text-decoration:none;border-radius:4px} .dock a[aria-current=true]{box-shadow:inset 0 -2px 0 var(--sun)} .dock a.f{background:var(--sun);color:var(--sun-ink);font-weight:600;box-shadow:none}
+  .dock.away{opacity:0;visibility:hidden;translate:0 calc(100% + 24px)}
+}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<a class="skip" href="#watch">Skip to sermons</a>
+<div class="banner">Preview by Pickard Sites · not yet live</div>
+<header class="bar" id="bar">
+  <a class="who" href="#top">Charles Pickard</a>
+  <a class="l" href="#watch" data-s="watch">Watch</a>
+  <a class="l" href="#story" data-s="story">Story</a>
+  <a class="btn" href="#invite">Send an invitation</a>
+</header>
+
+<main id="top">
+<section class="hero" id="hero">
+  <div class="room">
+    <div class="pan"><img class="photo" id="photo" src="stage-2400.webp" srcset="stage-1400.webp 1400w, stage-2400.webp 2400w, stage-3400.webp 3400w" sizes="(max-width:860px) 200vw, 130vw" width="4672" height="6608" alt="Charles Pickard teaching with an open Bible at College Ave Church, Dr. Chris Hilken seated beside him and the congregation in front" fetchpriority="high"></div>
+    <div class="shade"></div>
+    <h1 class="name"><span class="a">Charles</span> <span class="b">Pickard</span></h1>
+    <div class="pan" aria-hidden="true"><img class="cut" src="cut-1700.webp" srcset="cut-900.webp 900w, cut-1700.webp 1700w" sizes="(max-width:860px) 110vw, 64vw" width="1700" height="554" alt=""></div>
+    <div class="shade low"></div>
+    <div class="dark"></div>
+  </div>
+  <div class="copy">
+    <div><p class="line">From the frat house to the pulpit</p><p class="lead">Preaching the transformative power of knowing Christ, at camps and churches.</p></div>
+    <div class="acts"><a class="quiet" href="#watch">Watch a sermon</a><a class="btn" id="heroBtn" href="#invite">Send an invitation</a></div>
+  </div>
+</section>
+
+<section class="watch wrap" id="watch">
+  <p class="cap">Teaching with Dr. Chris Hilken at College Ave Church, San Diego. December 27, 2026.</p>
+  <div class="g">
+    <h2 class="st" style="--i:1">Preaching the Bible</h2>
+    <div class="reel st"><video id="reel" src="reel.mp4" poster="reel.webp" width="1080" height="1350" muted loop playsinline preload="none" aria-label="Silent reel of Charles preaching in four different rooms"></video><button class="go" type="button" id="reelBtn">Play</button></div>
+    <figure class="talk st" style="--i:2"><div class="clip" data-src="understanding.mp4"><button type="button" aria-label="Play a clip with sound, 23 seconds"><img src="understanding.webp" width="1280" height="720" alt="Charles explaining with both hands beside the lectern" loading="lazy"><span class="go"><svg viewBox="0 0 12 14" aria-hidden="true"><path d="M0 0l12 7-12 7z"/></svg>Play with sound</span></button></div>
+      <figcaption><b>Understanding</b>Why obedience can’t wait for complete understanding. 23 seconds.</figcaption></figure>
+  </div>
+  <div class="full">
+    <h3 class="st">Full sermons on YouTube</h3>
+    <ul>
+      <li class="st" style="--i:1"><a href="https://www.youtube.com/watch?v=uOs-AJoDtbo" target="_blank" rel="noopener"><span class="t">How do I respond to the truth?</span><span class="p">3 John</span><span class="d">41 min</span></a></li>
+      <li class="st" style="--i:2"><a href="https://www.youtube.com/watch?v=o2mEI0mUv_Y" target="_blank" rel="noopener"><span class="t">The claims of Jesus</span><span class="p">John 8:12-30</span><span class="d">28 min</span></a></li>
+      <li class="st" style="--i:3"><a href="https://www.youtube.com/watch?v=VijpxPzIYgc" target="_blank" rel="noopener"><span class="t">Is Jesus worth obeying?</span><span class="p">Mark 10:17-31</span><span class="d">23 min</span></a></li>
+      <li class="st" style="--i:4"><a href="https://www.youtube.com/watch?v=GWwE8_P_q14" target="_blank" rel="noopener"><span class="t">Spiritual thirst</span><span class="p">Psalm 42</span><span class="d">15 min</span></a></li>
+      <li class="st" style="--i:5"><a href="https://www.youtube.com/watch?v=JmKFGTx1GNQ" target="_blank" rel="noopener"><span class="t">Comparison: what am I?</span><span class="p">Luke 18:9-14</span><span class="d">30 min</span></a></li>
+    </ul>
+  </div>
+</section>
+
+<section class="story" id="story">
+  <h2>Just down the road</h2>
+  <div class="stage">
+    <article class="ch first" style="--pos:50% 34%;--s:.42;--w:15ch"><picture><source media="(max-width:860px)" srcset="sun-p.webp"><img src="sun.webp" width="2073" height="3128" alt="The sun low behind a single plant on a dark hillside" loading="lazy"></picture><div class="words"><h3>A fraternity house at SDSU</h3><p class="say">I gave my life to Jesus right in the middle of the fraternity scene.</p></div></article>
+    <article class="ch" style="--pos:50% 60%;--s:.4;--w:14ch"><picture><source media="(max-width:860px)" srcset="rays-p.webp"><img src="rays.webp" width="2400" height="1591" alt="Sun rays breaking through clouds over the ocean" loading="lazy"></picture><div class="words"><h3>Just months later</h3><p class="say">I stumbled into my first opportunities to preach.</p></div></article>
+    <article class="ch last" style="--pos:50% 0%;--s:.24;--w:21ch"><picture><source media="(max-width:860px)" srcset="cloud-p.webp"><img src="cloud.webp" width="2400" height="1592" alt="A bright white cloud in a clear blue sky" loading="lazy"></picture><div class="words"><h3>College Ave Church</h3><p class="say">Now I help teach at the church down the street from my old house.</p><p class="ref">As a pastoral resident, learning under Dr.&nbsp;Chris Hilken.</p></div></article>
+    <div class="road" id="road" aria-hidden="true"><strong>Just down the road</strong>
+      <div class="way"><svg viewBox="0 0 1200 56" preserveAspectRatio="none"><path d="M0 44C140 44 230 10 400 16S640 50 800 36 1080 8 1200 14"/></svg><div class="lit"><svg viewBox="0 0 1200 56" preserveAspectRatio="none"><path d="M0 44C140 44 230 10 400 16S640 50 800 36 1080 8 1200 14"/></svg></div><i style="left:0;top:78.6%"></i><i style="left:33.33%;top:28.6%"></i><i style="left:66.66%;top:64.3%"></i></div>
+      <ol><li>A fraternity house at SDSU</li><li>Just months later</li><li>College Ave Church</li></ol></div>
+  </div>
+</section>
+
+<section class="why" id="why">
+  <div class="wrap g">
+    <div class="tx st"><h2>Knowing Christ changes everything</h2><p>I’d love to help your students, campers or congregation see it.</p></div>
+    <figure class="p1 st" style="--i:1"><img src="portrait-large.webp?v=2" width="1317" height="1976" alt="Charles smiling in a dark T-shirt" loading="lazy"></figure>
+    <figure class="p2 st" style="--i:2"><img src="bible.webp" width="1300" height="1950" alt="Charles looking up from an open Bible in his hands" loading="lazy"></figure>
+  </div>
+</section>
+
+<section class="invite" id="invite">
+  <picture class="land" aria-hidden="true"><source media="(max-width:860px)" srcset="train-p.webp"><img src="train.webp" width="1800" height="2716" alt="" loading="lazy"></picture>
+  <div class="wrap g">
+    <h2 class="st">Let’s open the Bible together</h2>
+    <div class="how st" style="--i:1">
+      <form class="ask-form" id="ask" novalidate>
+        <p class="ask">Tell me about your event and the people you’re gathering.</p>
+        <div class="f"><label for="f-name">Your name</label><input id="f-name" name="name" autocomplete="name" maxlength="120" required aria-describedby="e-name"><span class="err" id="e-name" aria-live="polite"></span></div>
+        <div class="f"><label for="f-email">Email</label><input id="f-email" name="email" type="email" inputmode="email" autocomplete="email" maxlength="160" required aria-describedby="e-email"><span class="err" id="e-email" aria-live="polite"></span></div>
+        <div class="f"><label for="f-group">Church or camp</label><input id="f-group" name="group" autocomplete="organization" maxlength="160" required aria-describedby="e-group"><span class="err" id="e-group" aria-live="polite"></span></div>
+        <div class="f"><label for="f-place">City</label><input id="f-place" name="place" autocomplete="address-level2" maxlength="160"></div>
+        <div class="f"><label for="f-date">Date or dates</label><input id="f-date" name="date" autocomplete="off" maxlength="120"></div>
+        <div class="f"><label for="f-who">Who will be there</label><input id="f-who" name="who" autocomplete="off" maxlength="200"></div>
+        <div class="f wide"><label for="f-note">Anything else I should know</label><textarea id="f-note" name="note" rows="1" maxlength="3000"></textarea></div>
+        <div class="hp" aria-hidden="true"><label for="f-site">Leave this empty</label><input id="f-site" name="website" tabindex="-1" autocomplete="off"></div>
+        <div class="wide send"><button class="btn ink" type="submit">Send invitation</button><p class="status" id="askStatus" role="status"></p></div>
+      </form>
+      <div class="sent" id="sent" tabindex="-1" hidden><span class="dawn" aria-hidden="true"><i></i></span><p class="big"></p><p class="ask"></p></div>
+      <p class="addr"><a href="mailto:charliep@collegeave.church">charliep@collegeave.church</a></p>
+    </div>
+  </div>
+  <footer class="wrap"><p>Charles Pickard</p><a href="https://www.instagram.com/charles.j.pickard/" target="_blank" rel="noopener">Instagram</a><a href="https://www.youtube.com/@charles.pickard" target="_blank" rel="noopener">YouTube</a></footer>
+</section>
+</main>
+
+<nav class="dock away" id="dock" aria-label="Sections">
+  <a href="#watch" data-s="watch">Watch</a><a href="#story" data-s="story">Story</a><a class="f" href="#invite">Invite</a>
+</nav>
+
+<script>
+{
+const root=document.documentElement,$=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
+const still=matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+/* the camera tilts down from the cross once the photo is ready */
+if(root.classList.contains('anim')){
+  const go=()=>root.classList.add('go'),im=$('#photo');
+  (im.decode?im.decode():Promise.resolve()).then(()=>requestAnimationFrame(go),go);setTimeout(go,2500);
+}
+
+/* bar and phone bar arrive when the first screen's own button leaves */
+const bar=$('#bar'),dock=$('#dock'),vv=window.visualViewport,days=['#why','#invite'].map(s=>$(s));
+const typing=()=>{const a=document.activeElement;return !!(a&&a.matches('input,textarea'))};
+const chrome=()=>{
+  const past=$('#heroBtn').getBoundingClientRect().bottom<0;
+  bar.classList.toggle('on',past);
+  bar.classList.toggle('day',days.some(d=>{const r=d.getBoundingClientRect();return r.top<40&&r.bottom>40}));
+  let y=0;if(vv&&vv.scale<1.02){const g=Math.round(innerHeight-vv.height-vv.offsetTop);if(Math.abs(g)>2&&Math.abs(g)<innerHeight/2)y=-g}
+  dock.style.setProperty('--dock-y',y+'px');dock.classList.toggle('away',!past||typing());
+};
+
+/* story: pinned, one photo brightening into the next while the road is drawn */
+const sec=$('#story'),chs=$$('.ch'),road=$('#road'),stops=[...road.querySelectorAll('i')],names=[...road.querySelectorAll('li')],c=(v,a=0,b=1)=>Math.min(b,Math.max(a,v));
+if(!still)root.classList.add('pinned');
+const light=()=>{
+  if(still)return;
+  const r=sec.getBoundingClientRect();if(r.bottom<-200||r.top>innerHeight+200)return;
+  const p=c(-r.top/(r.height-innerHeight))*3.1-.1,last=chs.length-1;
+  chs.forEach((el,i)=>{
+    const o=i?c((p-i+.24)/.36):1,gone=i<last?c((p-i-.76)/.5):0;
+    const inn=i?c((p-i-.02)/.2):1,out=i<last?1-c((p-i-.66)/.2):1;
+    el.style.setProperty('--o',o);el.style.setProperty('--v',o>0&&gone<1?'visible':'hidden');
+    el.style.setProperty('--t',Math.min(inn,out));el.style.setProperty('--dir',inn<1?1:-1);el.style.setProperty('--k',c(p-i+.2,0,1.2)/1.2);
+    stops[i].classList.toggle('on',p>=i-.02);names[i].classList.toggle('on',p>=i-.02&&(i===last||p<i+.98));
+  });
+  road.style.setProperty('--go',c(p/3*100,1.2,100));road.classList.toggle('day',p>last-.06);
+};
+let tick=false;const frame=()=>{tick=false;chrome();light()};
+const ask=()=>{if(!tick){tick=true;requestAnimationFrame(frame)}};
+addEventListener('scroll',ask,{passive:true});addEventListener('resize',ask);addEventListener('focusin',ask);addEventListener('focusout',()=>setTimeout(ask,250));
+if(vv){vv.addEventListener('resize',ask);vv.addEventListener('scroll',ask)}
+frame();
+
+/* current section */
+const links=$$('[data-s]'),spy=new IntersectionObserver(es=>{for(const e of es)if(e.isIntersecting)for(const a of links)a.setAttribute('aria-current',a.dataset.s===e.target.id)},{rootMargin:'-45% 0px -50% 0px'});
+for(const id of ['watch','story','invite'])spy.observe(document.getElementById(id));
+
+/* parts fade up as each comes into view */
+if(!still){
+  const io=new IntersectionObserver(es=>{for(const e of es)if(e.isIntersecting){e.target.classList.add('shown');io.unobserve(e.target)}},{rootMargin:'0px 0px -8% 0px'});
+  for(const el of new Set($$('.st').map(s=>s.parentElement))){el.classList.add('rise');io.observe(el)}
+}
+root.classList.remove('prerise');
+
+/* clips: nothing loads until it is asked for; one plays at a time */
+for(const box of $$('.clip'))box.querySelector('button').addEventListener('click',()=>{
+  const v=document.createElement('video'),im=box.querySelector('img');
+  v.src=box.dataset.src;v.poster=im.src;v.controls=true;v.playsInline=true;v.setAttribute('aria-label',im.alt);
+  v.addEventListener('play',()=>{for(const o of $$('.clip video'))if(o!==v)o.pause()});
+  box.replaceChildren(v);v.play().catch(()=>{});v.focus();
+});
+
+/* the inquiry form. FORM_URL is the web address of the script that emails each inquiry and keeps it in a sheet.
+   While it is empty, the form opens the visitor's own email with their answers filled in. */
+{
+  const fetch=()=>new Promise((y,n)=>setTimeout(()=>location.search.includes('fail')?n():y({json:()=>({ok:true})}),600));const FORM_URL='x',TO='charliep@collegeave.church';
+  const form=$('#ask'),btn=form.querySelector('button'),status=$('#askStatus'),sent=$('#sent'),note=$('#f-note'),born=Date.now();
+  const fit=()=>{note.style.height='auto';note.style.height=note.scrollHeight+2+'px'};note.addEventListener('input',fit);
+  const need={name:'Please add your name.',email:'Please add an email I can reply to.',group:'Please add your church or camp.'};
+  const mark=(el,msg)=>{const e=$('#e-'+el.name);if(!e)return;e.textContent=msg;msg?el.setAttribute('aria-invalid','true'):el.removeAttribute('aria-invalid')};
+  const test=el=>{const v=el.value.trim();if(el.required&&!v)return need[el.name];if(el.name==='email'&&!/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(v))return 'That email looks incomplete.';return ''};
+  const fields=[...form.querySelectorAll('.f input,.f textarea')];
+  for(const el of fields)el.addEventListener('input',()=>{if(el.getAttribute('aria-invalid'))mark(el,test(el))});
+  const letter=v=>'mailto:'+TO+'?subject='+encodeURIComponent('Speaking invitation from '+v.group)+'&body='+encodeURIComponent(['Name: '+v.name,'Email: '+v.email,'Church or camp: '+v.group,'City: '+v.place,'Date: '+v.date,'Who will be there: '+v.who,'',v.note].join('\n'));
+  const thanks=v=>{form.hidden=true;sent.hidden=false;sent.querySelector('.big').textContent='Thank you, '+v.name.split(/\s+/)[0]+'.';sent.querySelector('.ask').textContent='Your invitation is in my inbox. My reply will come to '+v.email+'.';sent.focus({preventScroll:true})};
+  form.addEventListener('submit',async e=>{
+    e.preventDefault();let bad=null;
+    for(const el of fields){const m=test(el);mark(el,m);if(m&&!bad)bad=el}
+    if(bad){bad.focus();return}
+    const v=Object.fromEntries([...new FormData(form)].map(([a,b])=>[a,String(b).trim()]));
+    if(!FORM_URL){status.textContent='Opening your email with these details filled in.';location.href=letter(v);return}
+    btn.disabled=true;btn.textContent='Sending';status.textContent='';
+    try{
+      const res=await fetch(FORM_URL,{method:'POST',body:new URLSearchParams({...v,seconds:Math.round((Date.now()-born)/1000)})}),j=await res.json();
+      if(!j.ok)throw 0;thanks(v);
+    }catch(_){
+      const a=document.createElement('a');a.href=letter(v);a.textContent='send it by email';
+      status.replaceChildren('That didn’t go through. Your answers are still here, so try again or ',a,'.');
+    }
+    btn.disabled=false;btn.textContent='Send invitation';
+  });
+}
+
+/* silent reel: plays while it is on screen, and stays paused once paused */
+{
+  const v=$('#reel'),b=$('#reelBtn');let held=still;
+  const say=()=>{b.textContent=v.paused?'Play':'Pause'};
+  b.addEventListener('click',()=>{held=!v.paused;v.paused?v.play().catch(()=>{}):v.pause()});
+  v.addEventListener('play',say);v.addEventListener('pause',say);
+  new IntersectionObserver(es=>{es[0].isIntersecting?(held||v.play().catch(()=>{})):v.pause()},{threshold:.35}).observe(v);
+}
+}
+</script>
+</body>
+</html>
