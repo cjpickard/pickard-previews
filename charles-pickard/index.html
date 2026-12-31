@@ -176,13 +176,15 @@ section[id]{scroll-margin-top:0} #watch{scroll-margin-top:calc(-22svh - 70px)}
 .invite h2{grid-column:1/7;font-size:clamp(3rem,1.1rem + 5.4vw,6.25rem);letter-spacing:-.045em;line-height:.94}
 .invite .how{grid-column:7/13;padding-top:.6em}
 .invite .ask{font-family:var(--serif);font-size:clamp(1.375rem,1.15rem + .7vw,1.75rem);line-height:1.36;max-width:22em;font-weight:500}
-.prog{display:grid;grid-template-columns:repeat(4,1fr);gap:6px} .prog i{height:5px;border-radius:3px;background:linear-gradient(var(--ink),var(--ink)) 0/0 100% no-repeat rgb(16 22 28/.2);transition:background-size .6s var(--ease)} .prog i.on{background-size:100% 100%}
+.prog{display:flex;gap:6px} .prog i{flex:1} .prog i{height:5px;border-radius:3px;background:linear-gradient(var(--ink),var(--ink)) 0/0 100% no-repeat rgb(16 22 28/.2);transition:background-size .6s var(--ease)} .prog i.on{background-size:100% 100%}
 .count{margin:22px 0 4px;font-size:.9375rem;font-weight:500;font-variant-numeric:tabular-nums}
 .step h3{font-size:clamp(1.75rem,1.2rem + 1.6vw,2.625rem);font-weight:600;letter-spacing:-.035em;line-height:1.06;outline:0;text-wrap:balance}
 .tiles{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:24px}
 .tiles button{min-height:clamp(84px,7.4vw,112px);padding:14px 18px;display:flex;align-items:flex-end;text-align:left;font-size:1.1875rem;font-weight:600;letter-spacing:-.02em;line-height:1.15;color:var(--ink);background:rgb(255 255 255/.3);border:1px solid rgb(16 22 28/.3);border-radius:4px;cursor:pointer;transition:background-color .2s,color .2s,border-color .2s}
 @media (hover:hover){.tiles button:hover{background:rgb(255 255 255/.58);border-color:var(--ink)}}
 .tiles button[aria-pressed=true]{background:var(--ink);border-color:var(--ink);color:var(--day)}
+.tiles.three{grid-template-columns:repeat(3,1fr)}
+.fields .wide,.fields.one{grid-column:1/-1} .fields.one{grid-template-columns:1fr} .f[hidden],.recap[hidden]{display:none}
 .recap{margin-top:12px;font-family:var(--serif);font-size:1.25rem;font-weight:500;line-height:1.4}
 .fields{display:grid;grid-template-columns:1fr 1fr;gap:22px clamp(20px,2.4vw,36px);margin-top:24px}
 .back{min-height:44px;margin-top:10px;padding:0;border:0;background:none;font-weight:500;text-decoration:underline;text-underline-offset:.18em;text-decoration-thickness:from-font;cursor:pointer} .step[hidden],.back[hidden]{display:none}
@@ -222,7 +224,7 @@ html.prerise .st{opacity:0}
   .ch{padding-top:8.5svh} .ch .say{font-size:clamp(2.25rem,11vw,3.4rem)}
   .pinned .road{bottom:calc(var(--bot) + 84px)} .road .way{height:40px} .road .lit svg{height:40px} .road li{font-size:.875rem;padding-right:12px}
   .why .tx{grid-column:1/-1;grid-row:auto} .why .p1{grid-column:1/12;grid-row:auto;margin:40px 0 0 calc(-1 * var(--edge))} .why .p1 img{border-radius:0 4px 4px 0} .why .p2{grid-column:7/13;grid-row:auto;margin-top:-8vw;position:relative}
-  .invite h2,.invite .how{grid-column:1/-1} .invite .how{margin-top:20px} .invite .send .btn{width:100%} .fields{grid-template-columns:1fr;gap:18px} .tiles button{font-size:1.0625rem;padding:12px 14px}
+  .invite h2,.invite .how{grid-column:1/-1} .invite .how{margin-top:20px} .invite .send .btn{width:100%} .fields,.tiles.three{grid-template-columns:1fr} .fields{gap:18px} .tiles.three button{min-height:64px;align-items:center} .tiles button{font-size:1.0625rem;padding:12px 14px}
   .invite{min-height:0;background:linear-gradient(var(--day),var(--sky) 50vw,var(--sky-2) 82%);padding-top:72px} .invite .land{height:92vw} .invite .land img{top:-40vw} .invite .g{padding-bottom:34vw}
   footer p{width:100%} footer{margin-top:0;padding-bottom:calc(var(--bot) + 84px)}
   .dock{position:fixed;z-index:40;left:12px;right:12px;bottom:var(--bot);display:grid;grid-template-columns:1fr 1fr 1.15fr;align-items:center;padding:6px;border-radius:8px;background:rgb(11 10 12 / .7);-webkit-backdrop-filter:blur(18px) saturate(140%);backdrop-filter:blur(18px) saturate(140%);translate:0 var(--dock-y,0px);transition:opacity .3s,translate .45s var(--ease),visibility 0s}
@@ -304,19 +306,26 @@ html.prerise .st{opacity:0}
     <h2 class="st">Let’s open the Bible together</h2>
     <div class="how st" style="--i:1">
       <form class="ask-form" id="ask" novalidate>
-        <div class="prog" aria-hidden="true"><i></i><i></i><i></i><i></i></div>
-        <p class="count" id="askCount">Question 1 of 4</p>
+        <div class="prog" id="askProg" aria-hidden="true"></div>
+        <p class="count" id="askCount">Question 1</p>
         <div class="stage-q">
-          <div class="step first" role="group" aria-label="What are you planning?"><h3 tabindex="-1">What are you planning?</h3><div class="tiles"><button type="button" data-k="kind" aria-pressed="false">Camp or retreat</button><button type="button" data-k="kind" aria-pressed="false">Church service</button><button type="button" data-k="kind" aria-pressed="false">Youth or young adult night</button><button type="button" data-k="kind" aria-pressed="false">Something else</button></div></div>
-          <div class="step" role="group" aria-label="When is it?" hidden><h3 tabindex="-1">When is it?</h3><div class="tiles"><button type="button" data-k="date" aria-pressed="false">In the next 3 months</button><button type="button" data-k="date" aria-pressed="false">3 to 6 months away</button><button type="button" data-k="date" aria-pressed="false">Later than that</button><button type="button" data-k="date" aria-pressed="false">No date yet</button></div></div>
-          <div class="step" role="group" aria-label="Who are you gathering?" hidden><h3 tabindex="-1">Who are you gathering?</h3><div class="tiles"><button type="button" data-k="who" aria-pressed="false">Middle or high schoolers</button><button type="button" data-k="who" aria-pressed="false">Young adults</button><button type="button" data-k="who" aria-pressed="false">Adults</button><button type="button" data-k="who" aria-pressed="false">All ages</button></div></div>
-          <div class="step" role="group" aria-label="Where should I reply?" hidden><h3 tabindex="-1">Where should I reply?</h3>
+          <div class="step" data-step="kind" data-label="Planning" role="group" aria-label="What are you planning?"><h3 tabindex="-1">What are you planning?</h3><div class="tiles"><button type="button" data-path="camp" aria-pressed="false">Camp or retreat</button><button type="button" data-path="service" aria-pressed="false">Church service</button><button type="button" data-path="night" aria-pressed="false">Youth or young adult night</button><button type="button" data-path="other" aria-pressed="false">Something else</button></div></div>
+          <div class="step" data-step="camp-who" data-label="Who" role="group" aria-label="Who is the camp for?" hidden><h3 tabindex="-1">Who is the camp for?</h3><div class="tiles"><button type="button" aria-pressed="false">Middle school</button><button type="button" aria-pressed="false">High school</button><button type="button" aria-pressed="false">Young adults</button><button type="button" aria-pressed="false">All ages</button></div></div>
+          <div class="step" data-step="camp-talks" data-label="Sessions" role="group" aria-label="How many sessions?" hidden><h3 tabindex="-1">How many sessions?</h3><div class="tiles"><button type="button" aria-pressed="false">One</button><button type="button" aria-pressed="false">Two to four</button><button type="button" aria-pressed="false">Five or more</button><button type="button" aria-pressed="false">Not sure yet</button></div></div>
+          <div class="step" data-step="service" data-label="Preaching" role="group" aria-label="What should be preached?" hidden><h3 tabindex="-1">What should be preached?</h3><div class="tiles three"><button type="button" aria-pressed="false">A passage we choose</button><button type="button" aria-pressed="false">A series we’re in</button><button type="button" aria-pressed="false">You choose the passage</button></div></div>
+          <div class="step" data-step="night-who" data-label="Who" role="group" aria-label="Who is the night for?" hidden><h3 tabindex="-1">Who is the night for?</h3><div class="tiles three"><button type="button" aria-pressed="false">Middle school</button><button type="button" aria-pressed="false">High school</button><button type="button" aria-pressed="false">Young adults</button></div></div>
+          <div class="step" data-step="other" data-label="About it" role="group" aria-label="Tell me about it" hidden><h3 tabindex="-1">Tell me about it</h3>
+            <div class="fields one"><div class="f"><label for="f-about">What it is, and who will be there</label><textarea id="f-about" name="about" rows="1" maxlength="2000" required aria-describedby="e-about"></textarea><span class="err" id="e-about" aria-live="polite"></span></div></div>
+            <div class="send"><button class="btn ink" type="button" id="askNext">Continue</button></div>
+          </div>
+          <div class="step" data-step="reply" role="group" aria-label="Where should I reply?" hidden><h3 tabindex="-1">Where should I reply?</h3>
             <p class="recap" id="recap"></p>
             <div class="fields">
               <div class="f"><label for="f-name">Your name</label><input id="f-name" name="name" autocomplete="name" maxlength="120" required aria-describedby="e-name"><span class="err" id="e-name" aria-live="polite"></span></div>
               <div class="f"><label for="f-email">Email</label><input id="f-email" name="email" type="email" inputmode="email" autocomplete="email" maxlength="160" required aria-describedby="e-email"><span class="err" id="e-email" aria-live="polite"></span></div>
-              <div class="f"><label for="f-group">Church or camp</label><input id="f-group" name="group" autocomplete="organization" maxlength="160" required aria-describedby="e-group"><span class="err" id="e-group" aria-live="polite"></span></div>
-              <div class="f"><label for="f-note">Date, city or anything else (optional)</label><textarea id="f-note" name="note" rows="1" maxlength="3000"></textarea></div>
+              <div class="f"><label for="f-group"><span id="groupLabel">Church or camp</span></label><input id="f-group" name="group" autocomplete="organization" maxlength="160" required aria-describedby="e-group"><span class="err" id="e-group" aria-live="polite"></span></div>
+              <div class="f"><label for="f-date">Date (optional)</label><input id="f-date" name="date" autocomplete="off" maxlength="120"></div>
+              <div class="f wide" id="noteRow"><label for="f-note">Anything else (optional)</label><textarea id="f-note" name="note" rows="1" maxlength="3000"></textarea></div>
             </div>
             <div class="hp" aria-hidden="true"><label for="f-site">Leave this empty</label><input id="f-site" name="website" tabindex="-1" autocomplete="off"></div>
             <div class="send"><button class="btn ink" type="submit">Send invitation</button><p class="status" id="askStatus" role="status"></p></div>
@@ -400,48 +409,62 @@ for(const box of $$('.clip'))box.querySelector('button').addEventListener('click
 });
 
 /* the inquiry form. FORM_URL is the web address of the script that emails each inquiry and keeps it in a sheet.
-   While it is empty, the form opens the visitor's own email with their answers filled in. */
+   While it is empty, the form opens the visitor's own email with their answers filled in.
+   Each first choice has its own path: PATHS lists the questions it asks, by their data-step. */
 {
   const FORM_URL='',TO='charliep@collegeave.church';
-  const form=$('#ask'),btn=form.querySelector('[type=submit]'),status=$('#askStatus'),sent=$('#sent'),note=$('#f-note'),born=Date.now();
-  const fit=()=>{note.style.height='auto';note.style.height=note.scrollHeight+2+'px'};note.addEventListener('input',fit);
-  const need={name:'Please add your name.',email:'Please add an email I can reply to.',group:'Please add your church or camp.'};
+  const PATHS={camp:['kind','camp-who','camp-talks','reply'],service:['kind','service','reply'],night:['kind','night-who','reply'],other:['kind','other','reply']};
+  const GROUP={camp:'Church or camp',service:'Church',night:'Church or ministry',other:'Church or group'};
+  const form=$('#ask'),btn=form.querySelector('[type=submit]'),status=$('#askStatus'),sent=$('#sent'),stage=form.querySelector('.stage-q'),back=$('#askBack'),prog=$('#askProg'),about=$('#f-about');
+  const still=matchMedia('(prefers-reduced-motion:reduce)'),stepOf=id=>form.querySelector('[data-step="'+id+'"]'),picks={};
+  let kind='',at=0,busy=false;const path=()=>PATHS[kind]||['kind','','reply'];
+
+  for(const t of form.querySelectorAll('textarea'))t.addEventListener('input',()=>{t.style.height='auto';t.style.height=t.scrollHeight+2+'px'});
+  const need={name:'Please add your name.',email:'Please add an email I can reply to.',group:'Please add who is inviting.',about:'Please add a few words about it.'};
   const mark=(el,msg)=>{const e=$('#e-'+el.name);if(!e)return;e.textContent=msg;msg?el.setAttribute('aria-invalid','true'):el.removeAttribute('aria-invalid')};
   const test=el=>{const v=el.value.trim();if(el.required&&!v)return need[el.name];if(el.name==='email'&&!/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(v))return 'That email looks incomplete.';return ''};
-  const fields=[...form.querySelectorAll('.f input,.f textarea')];
-  for(const el of fields)el.addEventListener('input',()=>{if(el.getAttribute('aria-invalid'))mark(el,test(el))});
-  /* one question at a time: a tap answers it and brings in the next */
-  const steps=[...form.querySelectorAll('.step')],bars=[...form.querySelectorAll('.prog i')],stage=form.querySelector('.stage-q'),back=$('#askBack'),picks={};
-  const still=matchMedia('(prefers-reduced-motion:reduce)');let at=0,busy=false;
-  const paint=()=>{bars.forEach((b,i)=>b.classList.toggle('on',i<=at));$('#askCount').textContent='Question '+(at+1)+' of '+steps.length;back.hidden=!at;
-    $('#recap').textContent=[picks.kind,picks.date,picks.who].filter(Boolean).map((t,i)=>i?t[0].toLowerCase()+t.slice(1):t).join(', ')+'.'};
+  for(const el of form.querySelectorAll('.f input,.f textarea'))el.addEventListener('input',()=>{if(el.getAttribute('aria-invalid'))mark(el,test(el))});
+
+  /* only the answers on the path they took */
+  const answers=()=>path().slice(1,-1).filter(id=>picks[id]).map(id=>[stepOf(id).dataset.label,picks[id]]);
+  const paint=()=>{
+    const n=path().length;while(prog.children.length<n)prog.append(document.createElement('i'));while(prog.children.length>n)prog.lastChild.remove();
+    void prog.offsetWidth;[...prog.children].forEach((b,i)=>b.classList.toggle('on',i<=at));
+    $('#askCount').textContent='Question '+(at+1)+(at?' of '+n:'');back.hidden=!at;
+    $('#groupLabel').textContent=GROUP[kind]||'Church or camp';$('#noteRow').hidden=$('#recap').hidden=kind==='other';
+    $('#recap').textContent=[picks.kind,...answers().map(([l,t])=>(l==='Sessions'?t+(t==='One'?' session':t==='Not sure yet'?' how many sessions':' sessions'):t)).map(t=>t[0].toLowerCase()+t.slice(1))].join(', ')+'.'};
   const go=async(to,wait)=>{
-    if(busy||!steps[to])return;busy=true;const dir=to>at?1:-1,old=steps[at],next=steps[to],move=!still.matches&&old.animate;
+    if(busy||to<0||to>=path().length)return;busy=true;
+    const dir=to>at?1:-1,old=stepOf(path()[at]),next=stepOf(path()[to]),move=!still.matches&&old.animate;
     if(wait)await new Promise(y=>setTimeout(y,wait));
     if(move)await old.animate([{opacity:1,translate:'0'},{opacity:0,translate:-48*dir+'px'}],{duration:190,easing:'ease-in'}).finished;
     const h=stage.offsetHeight;old.hidden=true;next.hidden=false;at=to;paint();
     if(move){stage.animate([{height:h+'px'},{height:stage.offsetHeight+'px'}],{duration:420,easing:'cubic-bezier(.2,.7,.2,1)'});next.animate([{opacity:0,translate:48*dir+'px'},{opacity:1,translate:'0'}],{duration:420,easing:'cubic-bezier(.2,.7,.2,1)'})}
     next.querySelector('h3').focus({preventScroll:true});busy=false};
   form.addEventListener('click',e=>{const b=e.target.closest('.tiles button');if(!b||busy)return;
-    for(const o of b.parentNode.children)o.setAttribute('aria-pressed',o===b);picks[b.dataset.k]=b.textContent;go(at+1,still.matches?0:220)});
+    for(const o of b.parentNode.children)o.setAttribute('aria-pressed',o===b);
+    picks[b.closest('.step').dataset.step]=b.textContent;if(b.dataset.path)kind=b.dataset.path;go(at+1,still.matches?0:220)});
+  $('#askNext').addEventListener('click',()=>{const m=test(about);mark(about,m);if(m){about.focus();return}picks.other=about.value.trim();go(at+1)});
   back.addEventListener('click',()=>go(at-1));paint();
-  const letter=v=>'mailto:'+TO+'?subject='+encodeURIComponent('Speaking invitation from '+v.group)+'&body='+encodeURIComponent(['Name: '+v.name,'Email: '+v.email,'Church or camp: '+v.group,'Planning: '+v.kind,'When: '+v.date,'Who will be there: '+v.who,'',v.note].join('\n'));
+
+  const letter=v=>'mailto:'+TO+'?subject='+encodeURIComponent('Speaking invitation from '+v.group)+'&body='+encodeURIComponent(['Name: '+v.name,'Email: '+v.email,'From: '+v.group,'Planning: '+v.kind,v.answers,'Date: '+(v.date||'not given'),'',v.note].join('\n'));
   const thanks=v=>{form.hidden=true;sent.hidden=false;sent.querySelector('.big').textContent='Thank you, '+v.name.split(/\s+/)[0]+'.';sent.querySelector('.ask').textContent='Your invitation is in my inbox. My reply will come to '+v.email+'.';sent.focus({preventScroll:true})};
   form.addEventListener('submit',async e=>{
-    e.preventDefault();let bad=null;
-    for(const el of fields){const m=test(el);mark(el,m);if(m&&!bad)bad=el}
+    e.preventDefault();if(path()[at]!=='reply')return;let bad=null;
+    for(const el of stepOf('reply').querySelectorAll('.f input,.f textarea')){const m=test(el);mark(el,m);if(m&&!bad)bad=el}
     if(bad){bad.focus();return}
-    const v={...picks,...Object.fromEntries([...new FormData(form)].map(([a,b])=>[a,String(b).trim()]))};
+    const v=Object.fromEntries([...new FormData(form)].map(([a,b])=>[a,String(b).trim()]));delete v.about;
+    if(kind==='other')v.note='';v.kind=picks.kind;v.answers=answers().map(a=>a.join(': ')).join('\n');
     if(!FORM_URL){status.textContent='Opening your email with these details filled in.';location.href=letter(v);return}
-    btn.disabled=true;btn.textContent='Sending';status.textContent='';
+    btn.disabled=back.disabled=true;btn.textContent='Sending';status.textContent='';
     try{
-      const res=await fetch(FORM_URL,{method:'POST',body:new URLSearchParams({...v,seconds:Math.round((Date.now()-born)/1000)})}),j=await res.json();
+      const res=await fetch(FORM_URL,{method:'POST',body:new URLSearchParams(v)}),j=await res.json();
       if(!j.ok)throw 0;thanks(v);
     }catch(_){
       const a=document.createElement('a');a.href=letter(v);a.textContent='send it by email';
       status.replaceChildren('That didn’t go through. Your answers are still here, so try again or ',a,'.');
     }
-    btn.disabled=false;btn.textContent='Send invitation';
+    btn.disabled=back.disabled=false;btn.textContent='Send invitation';
   });
 }
 
