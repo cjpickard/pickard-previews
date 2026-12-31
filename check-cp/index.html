@@ -194,7 +194,7 @@ section[id]{scroll-margin-top:0} #watch{scroll-margin-top:calc(-22svh - 70px)}
 .f input:focus,.f textarea:focus{outline:0;border-color:var(--ink);box-shadow:0 1.5px 0 var(--ink)}
 .f input:-webkit-autofill{-webkit-text-fill-color:var(--ink);transition:background-color 99999s}
 .f .err{color:#5a0a0a;font-size:.9375rem;font-weight:500} .f .err:not(:empty){margin-top:6px} .f [aria-invalid=true]{border-color:#5a0a0a;box-shadow:0 1.5px 0 #5a0a0a}
-.ask-form[hidden]{display:none}
+.ask-form[hidden]{display:none} #invite{overflow-anchor:none}
 .hp{position:absolute;left:-9999px;width:1px;height:1px;overflow:hidden}
 .send{display:flex;align-items:center;flex-wrap:wrap;gap:10px 22px;margin-top:28px} .send .btn[disabled]{opacity:.65;cursor:default} .status{flex:1 1 15em;font-weight:500;max-width:30em;line-height:1.4} .status:empty{display:none}
 .sent{outline:0} .sent .big{font-size:clamp(1.75rem,1.2rem + 1.6vw,2.625rem);font-weight:600;letter-spacing:-.035em;line-height:1.06;margin:22px 0 12px;text-wrap:balance}
@@ -433,6 +433,8 @@ for(const box of $$('.clip'))box.querySelector('button').addEventListener('click
     $('#askCount').textContent='Question '+(at+1)+(at?' of '+n:'');back.hidden=!at;
     $('#groupLabel').textContent=GROUP[kind]||'Church or camp';$('#noteRow').hidden=$('#recap').hidden=kind==='other';
     $('#recap').textContent=[picks.kind,...answers().map(([l,t])=>(l==='Sessions'?t+(t==='One'?' session':t==='Not sure yet'?' how many sessions':' sessions'):t)).map(t=>t[0].toLowerCase()+t.slice(1))].join(', ')+'.'};
+  /* keep the top of the new step in view, below the header */
+  const see=el=>{const y=el.getBoundingClientRect().top;if(y<66||y>innerHeight*.6)scrollBy(0,y-96)};
   const go=async(to,wait)=>{
     if(busy||to<0||to>=path().length)return;busy=true;
     const dir=to>at?1:-1,old=stepOf(path()[at]),next=stepOf(path()[to]),move=!still.matches&&old.animate;
@@ -440,7 +442,7 @@ for(const box of $$('.clip'))box.querySelector('button').addEventListener('click
     if(move)await old.animate([{opacity:1,translate:'0'},{opacity:0,translate:-48*dir+'px'}],{duration:190,easing:'ease-in'}).finished;
     const h=stage.offsetHeight;old.hidden=true;next.hidden=false;at=to;paint();
     if(move){if(h>stage.offsetHeight)stage.animate([{height:h+'px'},{height:stage.offsetHeight+'px'}],{duration:420,easing:'cubic-bezier(.2,.7,.2,1)'});next.animate([{opacity:0,translate:48*dir+'px'},{opacity:1,translate:'0'}],{duration:420,easing:'cubic-bezier(.2,.7,.2,1)'})}
-    next.querySelector('h3').focus({preventScroll:true});busy=false};
+    next.querySelector('h3').focus({preventScroll:true});see(prog);busy=false};
   form.addEventListener('click',e=>{const b=e.target.closest('.tiles button');if(!b||busy)return;
     for(const o of b.parentNode.children)o.setAttribute('aria-pressed',o===b);
     picks[b.closest('.step').dataset.step]=b.textContent;if(b.dataset.path)kind=b.dataset.path;go(at+1,still.matches?0:220)});
@@ -448,7 +450,7 @@ for(const box of $$('.clip'))box.querySelector('button').addEventListener('click
   back.addEventListener('click',()=>go(at-1));paint();
 
   const letter=v=>'mailto:'+TO+'?subject='+encodeURIComponent('Speaking invitation from '+v.group)+'&body='+encodeURIComponent(['Name: '+v.name,'Email: '+v.email,'From: '+v.group,'Planning: '+v.kind,v.answers,'Date: '+(v.date||'not given'),'',v.note].join('\n'));
-  const thanks=v=>{form.hidden=true;sent.hidden=false;sent.querySelector('.big').textContent='Thank you, '+v.name.split(/\s+/)[0]+'.';sent.querySelector('.ask').textContent='Your invitation is in my inbox. My reply will come to '+v.email+'.';sent.focus({preventScroll:true})};
+  const thanks=v=>{form.hidden=true;sent.hidden=false;sent.querySelector('.big').textContent='Thank you, '+v.name.split(/\s+/)[0]+'.';sent.querySelector('.ask').textContent='Your invitation is in my inbox. My reply will come to '+v.email+'.';sent.focus({preventScroll:true});see(sent)};
   form.addEventListener('submit',async e=>{
     e.preventDefault();if(path()[at]!=='reply')return;let bad=null;
     for(const el of stepOf('reply').querySelectorAll('.f input,.f textarea')){const m=test(el);mark(el,m);if(m&&!bad)bad=el}
