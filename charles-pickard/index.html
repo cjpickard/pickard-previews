@@ -40,11 +40,11 @@
   --glass-night:rgb(11 10 12 / .58); --glass-day:rgb(238 242 244 / .8);
   --display:"Switzer",system-ui,-apple-system,"Segoe UI",sans-serif;
   --serif:"Crimson Pro",Georgia,"Times New Roman",serif;
-  --gutter:clamp(20px,3.4vw,56px); --max:1360px; --edge:max(var(--gutter),calc((100vw - var(--max)) / 2 + var(--gutter)));
+  --gutter:clamp(20px,3.4vw,56px); --max:1560px; --edge:max(var(--gutter),calc((100vw - var(--max)) / 2 + var(--gutter)));
   --banner:29px; --bar:60px; --bot:max(10px,env(safe-area-inset-bottom));
   --ease:cubic-bezier(.2,.8,.2,1);
   /* the stage photo: 1 --u is one pixel of the original 4672 x 7008 photo */
-  --u:max(calc(100vw / 3600),calc(100svh / 2250)); --ax:47vw; --ay:66.7svh; --name:min(calc(520 * var(--u)),13.1vw); --base:4300;
+  --u:max(calc(100vw / 3600),calc(100svh / 2250)); --ax:48.4vw; --ay:66.7svh; --name:min(calc(520 * var(--u)),13vw); --base:4300;
 }
 *,*::before,*::after{box-sizing:border-box}
 html{overflow-x:clip;scroll-behavior:smooth;-webkit-text-size-adjust:100%;background:var(--night)}
@@ -89,10 +89,10 @@ section[id]{scroll-margin-top:0}
 .shade.low{background:linear-gradient(180deg,transparent 50%,rgb(11 10 12 / .8) 74%,rgb(11 10 12 / .86))}
 .name{position:absolute;inset:0;font-weight:700;font-size:var(--name);letter-spacing:-.045em;line-height:1;white-space:nowrap;color:var(--bone)}
 .name span{position:absolute;top:calc(var(--ay) - (4800 - var(--base)) * var(--u) - .86em)}
-.name .a{right:calc(100% - var(--ax) + .13em)} .name .b{left:calc(var(--ax) + .2em)}
+.name .a{right:calc(100% - var(--ax) + .13em)} .name .b{left:calc(var(--ax) + .31em)}
 .hero .copy{position:absolute;z-index:3;inset:auto var(--edge) clamp(24px,4.4svh,48px);display:flex;align-items:flex-end;justify-content:space-between;gap:32px}
 .hero .line{font-size:clamp(1.75rem,1rem + 2vw,2.875rem);font-weight:600;line-height:1.04;letter-spacing:-.035em;text-wrap:balance}
-.hero .lead{margin-top:10px;font-size:clamp(1.0625rem,.95rem + .35vw,1.25rem);color:var(--bone-2);line-height:1.4;max-width:46ch}
+.hero .lead{margin-top:10px;font-size:clamp(1.0625rem,.95rem + .35vw,1.25rem);color:var(--bone-2);line-height:1.4;max-width:none}
 .hero .acts{display:flex;align-items:center;gap:26px;flex:none}
 .anim .pan{transform:translateY(calc(2700 * var(--u)))}
 .anim .dark{opacity:.72}
@@ -110,7 +110,7 @@ section[id]{scroll-margin-top:0}
 /* 2. watch */
 .watch{padding-block:calc(22svh + 18px) clamp(80px,11vw,168px);position:relative}
 .watch>.cap{max-width:40ch}
-.watch .g{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));column-gap:clamp(20px,2.4vw,36px);margin-top:clamp(72px,9vw,136px)}
+.watch .g{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));column-gap:clamp(20px,2.4vw,36px);margin-top:clamp(56px,6.4vw,100px)}
 .watch .reel{grid-column:1/7;grid-row:1/3;position:relative} .reel video{width:100%;height:auto;aspect-ratio:4/5;object-fit:cover;border-radius:4px;background:var(--night-2)}
 .watch h2{grid-column:7/13;font-size:clamp(3rem,1.4rem + 6.4vw,7rem);letter-spacing:-.045em;line-height:.92;margin-top:-.08em}
 .watch .talk{grid-column:7/13;align-self:end}
@@ -156,7 +156,7 @@ section[id]{scroll-margin-top:0}
 .road svg{position:absolute;inset:0;width:100%;height:100%;fill:none;stroke:currentColor;stroke-width:2;opacity:.42;overflow:visible} .road path{vector-effect:non-scaling-stroke}
 .road .lit svg{stroke:var(--sun);stroke-width:4;opacity:1;stroke-linecap:round} .road.day .lit svg{stroke:var(--ink)}
 .road .lit{position:absolute;inset:-8px 0;padding-block:8px;clip-path:inset(0 calc(100% - var(--go,0) * 1%) 0 0)} .road .lit svg{inset:8px 0;height:56px}
-.road ol{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));margin-top:8px} .road li{font-size:1rem;font-weight:500;padding-right:16px;line-height:1.3;opacity:.72;transition:opacity .4s} .road li.on{opacity:1;font-weight:600}
+.road ol{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));margin-top:8px} .road li{font-size:1rem;font-weight:500;padding-right:16px;line-height:1.3;opacity:.86;transition:opacity .4s} .road li.on{opacity:1;font-weight:600}
 .road i{position:absolute;width:13px;height:13px;margin:-6.5px 0 0 -1px;border-radius:50%;background:currentColor;opacity:.6;transition:background-color .4s,opacity .4s,scale .5s var(--ease)} .road i.on{background:var(--sun);opacity:1;scale:1.35} .road.day i.on{background:var(--ink)}
 
 /* 4. why */
@@ -169,15 +169,15 @@ section[id]{scroll-margin-top:0}
 .why .p2{grid-column:10/13;grid-row:2;align-self:end;margin-top:48px}
 
 /* 5. invite: the section is the sky of his own photo */
-.invite{position:relative;isolation:isolate;background:linear-gradient(var(--day),var(--sky) 26vh);color:var(--ink);padding-top:clamp(110px,14vw,210px)}
-.invite .land{position:absolute;inset:auto 0 0;z-index:-1;height:min(100%,150vw)}
-.invite .land img{width:100%;height:100%;object-fit:cover;object-position:50% 100%;-webkit-mask:linear-gradient(transparent,#000 46%);mask:linear-gradient(transparent,#000 46%)}
+.invite{position:relative;isolation:isolate;display:flex;flex-direction:column;min-height:98vw;background:linear-gradient(var(--day),var(--sky) 20vw);color:var(--ink);padding-top:clamp(110px,13vw,230px)}
+.invite .land{position:absolute;inset:auto 0 0;z-index:-1;height:min(100%,98vw)}
+.invite .land img{width:100%;height:100%;object-fit:cover;object-position:50% 0;-webkit-mask:linear-gradient(transparent,#000 22vw);mask:linear-gradient(transparent,#000 22vw)}
 .invite .g{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));column-gap:clamp(20px,2.4vw,36px)}
 .invite h2{grid-column:1/7;font-size:clamp(3rem,1.4rem + 6.4vw,7rem);letter-spacing:-.045em;line-height:.94}
 .invite .how{grid-column:7/13;padding-top:.6em}
 .invite .ask{font-family:var(--serif);font-size:clamp(1.375rem,1.15rem + .7vw,1.75rem);line-height:1.36;max-width:22em;font-weight:500}
 .invite .how .btn{margin-top:26px} .invite .addr{margin-top:14px;font-weight:500;font-size:1.0625rem} .invite .addr a{display:inline-flex;min-height:44px;align-items:center}
-footer{margin-top:clamp(320px,46vw,760px);padding-block:22px;display:flex;align-items:center;gap:8px 28px;flex-wrap:wrap;color:var(--bone);background:linear-gradient(transparent,rgb(11 10 12 / .74))}
+footer{margin-top:auto;padding-block:22px;display:flex;align-items:center;gap:8px 28px;flex-wrap:wrap;color:var(--bone);background:linear-gradient(transparent,rgb(11 10 12 / .74))}
 footer p{margin-right:auto;font-weight:600;letter-spacing:-.02em;font-size:1.125rem} footer a{min-height:44px;display:inline-flex;align-items:center;font-weight:500}
 
 /* reveal */
@@ -201,7 +201,7 @@ html.prerise .st{opacity:0}
   .pinned .road{bottom:calc(var(--bot) + 84px)} .road .way{height:40px} .road .lit svg{height:40px} .road li{font-size:.875rem;padding-right:12px}
   .why .tx{grid-column:1/-1;grid-row:auto} .why .p1{grid-column:1/12;grid-row:auto;margin:40px 0 0 calc(-1 * var(--edge))} .why .p1 img{border-radius:0 4px 4px 0} .why .p2{grid-column:7/13;grid-row:auto;margin-top:-22vw;position:relative}
   .invite h2,.invite .how{grid-column:1/-1} .invite .how{margin-top:20px} .invite .btn{width:100%}
-  .invite .land{height:150vw} footer{margin-top:92vw;padding-bottom:calc(var(--bot) + 84px)}
+  .invite .land{height:136vw} .invite .g{padding-bottom:104vw} footer{padding-bottom:calc(var(--bot) + 84px)}
   .dock{position:fixed;z-index:40;left:12px;right:12px;bottom:var(--bot);display:grid;grid-template-columns:1fr 1fr 1.15fr;align-items:center;padding:6px;border-radius:8px;background:rgb(11 10 12 / .7);-webkit-backdrop-filter:blur(18px) saturate(140%);backdrop-filter:blur(18px) saturate(140%);translate:0 var(--dock-y,0px);transition:opacity .3s,translate .45s var(--ease),visibility 0s}
   .dock a{min-height:48px;display:grid;place-items:center;font-size:.9375rem;font-weight:500;text-decoration:none;border-radius:4px} .dock a[aria-current=true]{box-shadow:inset 0 -2px 0 var(--sun)} .dock a.f{background:var(--sun);color:var(--sun-ink);font-weight:600;box-shadow:none}
   .dock.away{opacity:0;visibility:hidden;translate:0 calc(100% + 24px)}
@@ -257,8 +257,8 @@ html.prerise .st{opacity:0}
   <h2>Just down the road</h2>
   <div class="stage">
     <article class="ch first" style="--pos:50% 34%;--s:.42;--w:15ch"><picture><source media="(max-width:860px)" srcset="sun-p.webp"><img src="sun.webp" width="2073" height="3128" alt="The sun low behind a single plant on a dark hillside" loading="lazy"></picture><div class="words"><h3>A fraternity house at SDSU</h3><p class="say">I gave my life to Jesus right in the middle of the fraternity scene.</p></div></article>
-    <article class="ch" style="--pos:50% 60%;--s:.56;--w:14ch"><picture><source media="(max-width:860px)" srcset="rays-p.webp"><img src="rays.webp" width="2400" height="1591" alt="Sun rays breaking through clouds over the ocean" loading="lazy"></picture><div class="words"><h3>Just months later</h3><p class="say">I stumbled into my first opportunities to preach.</p></div></article>
-    <article class="ch last" style="--pos:50% 40%;--s:.22;--w:16ch"><picture><source media="(max-width:860px)" srcset="cloud-p.webp"><img src="cloud.webp" width="2400" height="1592" alt="A bright white cloud in a clear blue sky" loading="lazy"></picture><div class="words"><h3>College Ave Church</h3><p class="say">Now I help teach at the church down the street from my old house.</p><p class="ref">As a pastoral resident, learning under Dr.&nbsp;Chris Hilken.</p></div></article>
+    <article class="ch" style="--pos:50% 60%;--s:.4;--w:14ch"><picture><source media="(max-width:860px)" srcset="rays-p.webp"><img src="rays.webp" width="2400" height="1591" alt="Sun rays breaking through clouds over the ocean" loading="lazy"></picture><div class="words"><h3>Just months later</h3><p class="say">I stumbled into my first opportunities to preach.</p></div></article>
+    <article class="ch last" style="--pos:50% 0%;--s:.24;--w:21ch"><picture><source media="(max-width:860px)" srcset="cloud-p.webp"><img src="cloud.webp" width="2400" height="1592" alt="A bright white cloud in a clear blue sky" loading="lazy"></picture><div class="words"><h3>College Ave Church</h3><p class="say">Now I help teach at the church down the street from my old house.</p><p class="ref">As a pastoral resident, learning under Dr.&nbsp;Chris Hilken.</p></div></article>
     <div class="road" id="road" aria-hidden="true"><strong>Just down the road</strong>
       <div class="way"><svg viewBox="0 0 1200 56" preserveAspectRatio="none"><path d="M0 44C140 44 230 10 400 16S640 50 800 36 1080 8 1200 14"/></svg><div class="lit"><svg viewBox="0 0 1200 56" preserveAspectRatio="none"><path d="M0 44C140 44 230 10 400 16S640 50 800 36 1080 8 1200 14"/></svg></div><i style="left:0;top:78.6%"></i><i style="left:33.33%;top:28.6%"></i><i style="left:66.66%;top:64.3%"></i></div>
       <ol><li>A fraternity house at SDSU</li><li>Just months later</li><li>College Ave Church</li></ol></div>
